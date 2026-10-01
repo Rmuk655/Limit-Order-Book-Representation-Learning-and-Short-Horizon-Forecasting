@@ -1,0 +1,38 @@
+# Private / personal material -- never push
+private/
+*chat*.md
+*chat*.txt
+*Chats*.zip
+
+# Data (download with scripts/download_data.py; see data/README.md)
+data/raw/
+data/processed/
+!data/README.md
+
+# Third-party PDFs (papers + course handouts) -- links are in resources.txt
+*.pdf
+
+# Model artifacts / logs
+checkpoints/
+runs/
+lightning_logs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

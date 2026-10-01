@@ -1,0 +1,9 @@
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.3
+torch>=2.1          # install the CUDA build from https://pytorch.org if you have a GPU
+captum>=0.7         # integrated gradients / attribution for interpretability
+pyyaml>=6.0
+matplotlib>=3.8
+tqdm>=4.66
+pytest>=8.0
