@@ -1,21 +1,15 @@
-# DeepLOB on FI-2010 (setup CF_7: train days 1-7, test days 8-10).
-# Run:  python scripts/train.py --config configs/fi2010_deeplob.yaml
-dataset: fi2010
-horizon: 10            # events ahead; one of 10, 20, 30, 50, 100
-levels: 10             # LOB depth used as input (ablation: 1, 2, 5, 10)
-window: 100            # history length T (ablation: 10, 20, 50, 100)
-val_fraction: 0.2      # last 20% of the training days, chronological, purged
-
-model: deeplob         # deeplob | mlp | lstm
-model_kwargs: {}
-
+# DeepLOB on FI-2010 (train days 1-7, test days 8-10).
+# python scripts/train.py --config configs/fi2010_deeplob.yaml [--set levels=5 window=50 ...]
+horizon: 10              # events ahead: 10, 20, 30, 50 or 100
+levels: 10               # LOB depth used (ablation: 1, 2, 5, 10)
+window: 100              # history length T (ablation: 10, 20, 50, 100)
+val_fraction: 0.2        # last 20% of training days, chronological + purged
+model: deeplob           # deeplob | mlp | lstm
 class_weighted_loss: true
 batch_size: 64
 lr: 1.0e-4
 epochs: 50
-patience: 8            # early stopping on validation macro-F1
-num_workers: 0
+patience: 8              # early stopping on validation macro-F1
 seed: 0
-max_train_samples: null  # set e.g. 20000 for a quick smoke run on a laptop
-
+max_train_samples: null  # e.g. 20000 for a quick laptop run
 out_dir: results/runs

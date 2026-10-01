@@ -11,7 +11,7 @@ Full plan: [docs/PLAN.md](docs/PLAN.md). Datasets, papers and code links: [resou
 
 ```bash
 pip install -r requirements.txt          # install the CUDA build of torch from pytorch.org if you have a GPU
-python scripts/download_data.py          # FI-2010 (~1 GB unzipped), LOBench panel (56 MB), LOBSTER samples (~0.6 GB), papers
+python scripts/download_data.py          # all; or e.g. `fi2010 papers`. FI-2010 (~1 GB unzipped), LOBench panel (56 MB), LOBSTER samples (~0.6 GB), papers
 python -m pytest -q tests                # sanity checks
 ```
 
@@ -28,19 +28,14 @@ Each run writes `results/runs/<run>/metrics.json` (config, training curve, test 
 ## Layout
 
 ```
-configs/      experiment configs (YAML)
-src/lobrl/    reusable package (the benchmark artifact)
-  data/       FI-2010 / LOBSTER / LOBench loaders, labels, purged splits, normalisation, windowed dataset
-  features/   hand-crafted order-flow features (OFI, imbalance, micro-price)
-  models/     DeepLOB (any number of levels), MLP, LSTM
-  evaluation/ metrics (macro-F1, MCC, kappa, per-class)
-scripts/      download, train / evaluate
-notebooks/    exploration only
-tests/        sanity checks for transformations
-data/         data/README.md (raw data is git-ignored)
-results/      lightweight metrics, figures, tables
-docs/         plan and notes (course PDFs kept locally, not pushed)
-references/   papers (PDFs kept locally, not pushed)
+src/lobrl/data.py       loaders (FI-2010, LOBSTER, LOBench), labels, purged splits, z-score, windowed dataset
+src/lobrl/features.py   hand-crafted order-flow features (OFI, imbalance, micro-price) -- baseline
+src/lobrl/models.py     DeepLOB (any number of levels), MLP, LSTM
+scripts/                download_data.py, train.py
+configs/                experiment configs (YAML)
+tests/                  sanity checks
+notebooks/              exploration and plots only (import from src/lobrl)
+data/  results/  docs/  data is git-ignored; docs/PLAN.md has the full plan
 ```
 
 ## Conventions

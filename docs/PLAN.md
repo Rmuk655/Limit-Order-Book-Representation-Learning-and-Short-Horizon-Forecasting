@@ -86,12 +86,13 @@ All runs use 3 seeds and report mean ± std. Each split is chronological and pur
 
 ## 4. Repository and current state
 
-- `scripts/download_data.py`: reproducible data and paper download.
-- `src/lobrl/data/`: loaders for FI-2010, LOBSTER and LOBench; label schemes; purged splits; normalisers; windowed dataset.
-- `src/lobrl/features/orderflow.py`: OFI, imbalance and micro-price (baseline R0).
-- `src/lobrl/models/`: DeepLOB (any $L$), MLP, LSTM.
-- `scripts/train.py` and `configs/fi2010_deeplob.yaml`: an end-to-end FI-2010 run, with metrics saved to `results/runs/`.
-- `tests/`: sanity checks for labels, splits, normalisation, OFI and model shapes. All pass.
+The code is deliberately small (~450 lines). It is a starting point, not a framework.
+
+- `src/lobrl/data.py`: loaders for FI-2010, LOBSTER and LOBench; three label schemes; purged chronological split; feature-wise and global z-score; windowed dataset.
+- `src/lobrl/features.py`: OFI, volume imbalance and micro-price (baseline R0).
+- `src/lobrl/models.py`: DeepLOB (any $L$), MLP and LSTM, each with `encode()` to expose the representation.
+- `scripts/train.py` and `configs/fi2010_deeplob.yaml`: an end-to-end FI-2010 run with metrics saved to `results/runs/`.
+- `tests/test_basic.py`: sanity checks. All pass.
 
 ## 5. Timeline (today is 1 Oct 2026)
 
