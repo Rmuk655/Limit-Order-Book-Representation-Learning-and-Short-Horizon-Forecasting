@@ -36,14 +36,25 @@ signal transfers to unseen stocks.
 % =====================================================================
 \section{Literature survey}
 
-\subsection{Problem, motivation and formulation}
-We forecast whether the mid-price goes up, stays flat or goes down over the next $h$ order-book events, from the
-last $T$ snapshots of an $L$-level book (a $T \times 4L$ input). The LOB is the most detailed public view of supply
-and demand, and such forecasts feed execution and market making. Published results are hard to compare because
-labelling, normalisation and splits differ, and it is unclear whether models learn general microstructure or
-memorise one stock. Section~\ref{sec:problem} gives the formal problem.
+\subsection{Problem and motivation}
+A limit order book lists, at every instant, the outstanding buy (bid) and sell (ask) orders at each price level.
+It is the most detailed public view of supply and demand, and changes in it precede price moves by milliseconds to
+seconds. Short-horizon forecasts from the book are used for order execution, market making and intraday risk
+control.
 
-\subsection{Related work}
+We forecast whether the mid-price goes up, stays flat or goes down over the next $h$ order-book events. Deep models
+report strong scores on this task, but the scores are hard to compare: papers differ in labelling, normalisation
+and data splits, and some protocols leak future information. It is also unclear whether a model learns general
+market microstructure or memorises one stock. The course therefore asks us to study representation, horizon,
+generalisation and interpretability, not leaderboard accuracy.
+
+\subsection{Mathematical formulation in brief}
+The input is the last $T$ snapshots of an $L$-level book, a $T \times 4L$ matrix holding ask price, ask volume, bid
+price and bid volume per level. The target is the sign of the relative mid-price change over the next $h$ events,
+with changes smaller than a threshold $\alpha$ labelled flat. A classifier is trained with class-weighted
+cross-entropy and scored on later, unseen days. Section~\ref{sec:problem} gives the full formulation.
+
+\subsection{Survey of related work}
 
 \begin{table}[H]
 \centering\small
@@ -65,34 +76,76 @@ Zhong et al.\ (2025), LOBench \cite{zhong2025} & Representation learning separat
 Xiao et al.\ (2025), LiT \cite{xiao2025} & Transformer on level $\times$ time patches; fine-tuning handles shift & Transfer by fine-tuning\\
 \bottomrule
 \end{tabularx}
+\caption{Core literature.}
 \end{table}
 
-\noindent\textbf{Gap.} Headline F1 depends heavily on label smoothing, thresholds and splits (LOBCAST, Briola et
-al.). Evidence on transfer to unseen stocks is mixed (Sirignano and Cont vs.\ LOBCAST). Few studies compare
-hand-crafted, raw and learned representations under one protocol. We therefore build a leakage-safe benchmark
-rather than a new architecture.
+\paragraph{Hand-crafted order flow.} Cont, Kukanov and Stoikov \cite{cont2014} show that order-flow imbalance (OFI),
+the net change in queue sizes at the best bid and ask, explains short-term price changes through a linear relation
+whose slope falls with market depth. Kolm, Turiel and Westray \cite{kolm2023} find that deep networks fed OFI
+outperform the same networks fed raw book states, because OFI is closer to stationary. This makes OFI both a strong
+baseline and a reference point for what a learned representation should capture.
 
-\subsection{Datasets and codebases}
+\paragraph{End-to-end deep models.} Tsantekidis et al.\ \cite{tsantekidis2017} treat a window of snapshots as an
+image and show that a CNN beats SVMs and MLPs on FI-2010. DeepLOB \cite{zhang2019} adds an Inception module and an
+LSTM: convolutions first combine price and volume within each level, then across levels, and the LSTM models time.
+It reports strong results on FI-2010 and on a year of London Stock Exchange data, including stocks not seen in
+training. TransLOB \cite{wallbridge2020} replaces the LSTM with self-attention, and LiT \cite{xiao2025} drops
+convolutions in favour of a transformer on level $\times$ time patches, finding that narrow time patches and deep
+level coverage work best and that fine-tuning the last layers handles distribution shift.
+
+\paragraph{Benchmarks and reproducibility.} FI-2010 \cite{ntakaris2018} made the field comparable but fixed choices
+that later work inherited: labels average the next $k$ mid-prices, and three normalisations are provided. LOBCAST
+\cite{prata2024} re-implements 15 models under one protocol and finds that published rankings change and
+performance drops sharply on new data. Briola et al.\ \cite{briola2024} show that predictability depends on a
+stock's microstructure, such as its tick size, and that high accuracy need not mean a usable signal.
+
+\paragraph{Representation learning and transfer.} Sirignano and Cont \cite{sirignano2019} train one LSTM on hundreds
+of US stocks and find that it beats stock-specific models, even on stocks outside training, suggesting a
+``universal'' price-formation mechanism. LOBench \cite{zhong2025} separates representation learning from the
+downstream task: encoders are trained without labels (for example by reconstruction) and then evaluated on several
+tasks. It also shows that per-feature z-scoring breaks the price ordering across levels, while a global z-score
+keeps it.
+
+\paragraph{Gap.} These works use different labels, normalisations and splits, so their conclusions are hard to
+combine. Few compare hand-crafted, raw and learned representations under one protocol, and evidence on transfer to
+unseen stocks is mixed. We therefore build a leakage-safe benchmark rather than a new architecture, and use it to
+answer the research questions below.
+
+\subsection{Datasets}
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\textwidth}{@{}p{3.4cm}Lp{4.0cm}@{}}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}LLp{3.0cm}@{}}
 \toprule
-\textbf{Dataset} & \textbf{Contents} & \textbf{Role}\\
+\textbf{Dataset} & \textbf{Contents} & \textbf{Size used} & \textbf{Role}\\
 \midrule
-FI-2010 \cite{ntakaris2018} & 5 Helsinki stocks, 10 days, 10 levels; 394k events & Main benchmark\\
-LOBench panel \cite{zhong2025} & 50 de-identified Shenzhen stocks, 3-s snapshots & Transfer to unseen stocks\\
-LOBSTER samples & 5 Nasdaq stocks, one day, full message stream & Second market\\
+FI-2010 \cite{ntakaris2018} & 5 Helsinki stocks, 10 days in 2010, 10 levels, event time; labels at 10--100 events & 254,750 train and 139,587 test events & Main benchmark\\
+LOBench panel \cite{zhong2025} & 50 de-identified Shenzhen stocks, 2019, 10 levels, 3-s snapshots & 279,815 windows of $100 \times 40$ & Transfer to unseen stocks\\
+LOBSTER samples & 5 Nasdaq stocks, 21 June 2012, 10 levels, full message stream & 148k--669k events per stock & Second market\\
 \bottomrule
 \end{tabularx}
+\caption{Datasets (about 1.4\,GB in total; larger sources are not used).}
 \end{table}
 
-\noindent We build on the DeepLOB authors' code, LOBCAST (reference implementations), LOBench (self-supervised
-encoders) and Captum (attribution).
+\noindent The classes are imbalanced and the balance drifts: in FI-2010 at $h = 10$, the flat class is 60.5\% of
+training labels but 67--73\% of test labels.
+
+\subsection{Codebases}
+\begin{itemize}
+  \item \textbf{DeepLOB authors' code}: reference implementation and the preprocessed FI-2010 files.
+  \item \textbf{LOBCAST}: reference implementations of 15 LOB models, used to cross-check our numbers.
+  \item \textbf{LOBench}: self-supervised encoders and the 50-stock panel.
+  \item \textbf{Captum}: attribution methods for PyTorch, including Integrated Gradients.
+\end{itemize}
 
 \subsection{Baselines}
-Majority class; logistic regression on OFI features; MLP and LSTM on raw windows; DeepLOB.
+\begin{itemize}
+  \item \textbf{Majority class}: the floor any model must beat.
+  \item \textbf{Logistic regression on OFI features}: the hand-crafted representation \cite{cont2014,kolm2023}.
+  \item \textbf{MLP and LSTM on raw windows}: generic models with little structure for levels or time.
+  \item \textbf{DeepLOB}: the standard deep LOB model \cite{zhang2019}.
+\end{itemize}
 
 \subsection{Research questions}
 \begin{enumerate}
@@ -108,35 +161,51 @@ Krishnan: data pipeline and benchmark. Karthikay: models. Adishesh: evaluation, 
 % =====================================================================
 \section{Problem statement}\label{sec:problem}
 
-At event $t$ the input is the window of the last $T$ snapshots, each holding ask price, ask volume, bid price and
-bid volume for $L$ levels. The target compares the mid-price $h$ events ahead with a threshold $\alpha$:
+At event $t$ the book has $L$ price levels on each side, each with a price and a volume. The input is the window of
+the last $T$ snapshots, and the mid-price is the average of the best ask and best bid:
 \begin{equation}
-X_t \in \mathbb{R}^{T \times 4L}, \quad m_t = \tfrac12\big(a_t^{(1)} + b_t^{(1)}\big), \quad
-r_t = \frac{m_{t+h} - m_t}{m_t}, \quad
-y_t = \begin{cases}\text{up} & r_t > \alpha\\ \text{flat} & |r_t| \le \alpha\\ \text{down} & r_t < -\alpha\end{cases}
+X_t = [x_{t-T+1}, \dots, x_t] \in \mathbb{R}^{T \times 4L}, \qquad m_t = \tfrac12\big(a_t^{(1)} + b_t^{(1)}\big).
 \end{equation}
-FI-2010 and DeepLOB smooth the label by averaging the next $h$ mid-prices; we compare both definitions. A
-classifier $p_\theta(y \mid X)$ minimises class-weighted cross-entropy, where $n_k$ is the number of training
-samples in class $k$:
+The label compares a future price with the current one. We study three definitions, the first from the course
+handbook and the other two from FI-2010 and DeepLOB:
+\begin{equation}
+r^{\text{point}}_t = \frac{m_{t+h} - m_t}{m_t}, \qquad
+r^{\text{FI}}_t = \frac{\bar m^{+}_t - m_t}{m_t}, \qquad
+r^{\text{DL}}_t = \frac{\bar m^{+}_t - \bar m^{-}_t}{\bar m^{-}_t},
+\end{equation}
+where $\bar m^{+}_t$ and $\bar m^{-}_t$ are the means of the next and the last $h$ mid-prices. The class is up if
+$r_t > \alpha$, down if $r_t < -\alpha$ and flat otherwise. A classifier $p_\theta(y \mid X)$ minimises
+class-weighted cross-entropy, where $n_k$ is the number of training samples in class $k$:
 \begin{equation}
 \mathcal{L}(\theta) = -\sum_t \sum_k w_k \, \mathbb{1}\{y_t = k\} \log p_\theta(k \mid X_t), \qquad w_k = \frac{N}{K n_k}.
 \end{equation}
-Models are scored on later, held-out days with macro-F1 and the Matthews correlation coefficient (MCC), because
-most labels are ``flat'' and accuracy rewards predicting it.
+Models are scored on later, held-out days. Because most labels are flat, we use macro-F1, the unweighted mean of
+per-class F1 scores, and the Matthews correlation coefficient (MCC), which is 0 for any constant prediction:
+\begin{equation}
+\text{macro-F1} = \frac{1}{K} \sum_{k=1}^{K} \frac{2 P_k R_k}{P_k + R_k},
+\end{equation}
+where $P_k$ and $R_k$ are the precision and recall of class $k$.
 
 \paragraph{Mathematical challenges.}
 \begin{itemize}
-  \item \textbf{Label definition.} $\alpha$ and smoothing change the class balance and how predictable the problem looks.
-  \item \textbf{Dependent, non-stationary samples.} Overlapping windows share data, and the label mix shifts between days.
-  \item \textbf{Normalisation.} Per-feature scaling breaks the price ordering across levels; a global scaling keeps it.
-  \item \textbf{Domain shift.} Stocks differ in tick size, price level and liquidity, which transfer must overcome.
+  \item \textbf{Label definition.} $\alpha$ and the smoothing window decide what counts as a move. They change the
+        class balance and how predictable the problem looks; smoothed labels make long horizons look easier.
+  \item \textbf{Dependent, non-stationary samples.} Neighbouring windows share $T - 1$ snapshots, so samples are not
+        independent and naive error estimates are too optimistic. The label mix also shifts from day to day.
+  \item \textbf{Normalisation.} Prices and volumes differ in scale by orders of magnitude. Per-feature scaling breaks
+        the ordering $a^{(1)} < a^{(2)} < \dots$ of a valid book; a global scaling keeps it.
+  \item \textbf{Domain shift.} Stocks differ in tick size, price level and liquidity. A representation that transfers
+        must be invariant to these differences.
 \end{itemize}
 
 \paragraph{Engineering challenges.}
 \begin{itemize}
-  \item \textbf{Leakage.} Splits must be chronological, with a gap of $T + h$ events at each boundary.
-  \item \textbf{Heterogeneous data.} Three datasets with different layouts, units and sampling.
-  \item \textbf{Compute.} One DeepLOB epoch takes about 4.5 minutes on our laptop GPU, so ablations need a budget.
+  \item \textbf{Leakage.} Labels look $h$ events ahead and windows overlap, so a random split leaks the future. Splits
+        must be chronological, with a gap of $T + h$ events at each boundary.
+  \item \textbf{Heterogeneous data.} The three datasets use different column orders, units and sampling, and must be
+        mapped to one layout.
+  \item \textbf{Compute.} One DeepLOB epoch on FI-2010 takes about 4.5 minutes on our laptop GPU, so ablations over
+        several settings and seeds need a budget.
 \end{itemize}
 
 % =====================================================================
@@ -144,15 +213,36 @@ most labels are ``flat'' and accuracy rewards predicting it.
 
 \subsection{Approach and methodology}
 
-\paragraph{Codebases and libraries.} Python with PyTorch, scikit-learn and Captum. Our repository already has data
-loaders, label variants, purged splits, OFI features, DeepLOB, MLP and LSTM.
+\paragraph{Codebases and libraries.} Python 3.12 with PyTorch 2.5 (CUDA), scikit-learn and Captum. Our repository
+already has data loaders for all three datasets, the three label definitions, purged splits, both normalisations,
+OFI features, DeepLOB, MLP and LSTM, config-driven training and unit tests.
 
-\paragraph{Data and splits.} All datasets are mapped to one snapshot layout, and normalisation is fitted on
-training data only. FI-2010 uses its standard split: train on days 1--7, test on days 8, 9 and 10, validate on the
-last 20\% of training.
+\paragraph{Preprocessing.}
+\begin{enumerate}
+  \item Map every dataset to one layout: per level, ask price, ask volume, bid price and bid volume.
+  \item Clean LOBSTER data: rescale prices, and drop crossed books, missing quotes and trading halts.
+  \item Normalise using training data only: per-feature z-score, or a global z-score with one mean and standard
+        deviation for all prices and one for all volumes. FI-2010's provided decimal-precision scaling keeps the
+        level ordering and is used as given.
+  \item Compute labels for each definition and horizon $h \in \{10, 50, 100\}$; choose $\alpha$ on training data.
+\end{enumerate}
 
-\paragraph{Models.} Hand-crafted OFI features with logistic regression; MLP; LSTM; DeepLOB; and a self-supervised
-encoder (masked reconstruction, as in LOBench) evaluated with a linear probe.
+\paragraph{Train, validation and test construction.} All splits are chronological. FI-2010 uses its standard
+anchored setup: train on days 1--7 and test on days 8, 9 and 10 separately; the last 20\% of the training days is
+the validation set. For LOBench we use the dataset's own time-ordered splits per stock. At every boundary we drop
+$T + h$ events so that no window or label crosses it.
+
+\paragraph{Models.} Each model is a different representation of the same input:
+\begin{itemize}
+  \item \textbf{R0}: hand-crafted OFI (per level, summed over 10, 50 and 100 events), volume imbalance and
+        relative spread, with logistic regression.
+  \item \textbf{R1, R2}: the raw window, flattened for an MLP or as a sequence for an LSTM.
+  \item \textbf{R3}: the window as a level $\times$ time image for DeepLOB, adapted to accept any number of levels.
+  \item \textbf{R4}: a self-supervised encoder trained by masked reconstruction (as in LOBench), frozen, and
+        evaluated with a linear probe.
+\end{itemize}
+
+\paragraph{Experiments.} Each experiment changes one factor and keeps the rest fixed.
 
 \begin{table}[H]
 \centering\small
@@ -165,22 +255,41 @@ E1 & Baselines & All models on FI-2010 at $h = 10, 50, 100$\\
 E2 & RQ1 & DeepLOB with $L = 1, 2, 5, 10$ levels and $T = 10, 20, 50, 100$ snapshots\\
 E3 & RQ3 & Per-feature vs.\ global normalisation\\
 E4 & RQ3 & Point vs.\ smoothed labels; weighted vs.\ unweighted loss\\
-E5 & RQ2 & LOBench: train on 40 stocks, test on 10 unseen ones; LOBSTER: leave one stock out\\
+E5 & RQ2 & LOBench: train on 40 stocks, test on 10 unseen ones (zero-shot, linear probe, fine-tune); LOBSTER: leave one stock out\\
 E6 & Interpretability & Integrated Gradients over levels $\times$ time; comparison with OFI\\
 \bottomrule
 \end{tabularx}
+\caption{Planned experiments.}
 \end{table}
 
-\paragraph{Solution concepts and mathematical tools.} Class-weighted cross-entropy; purged chronological validation
-\cite{lopezdeprado2018}; OFI as a linear price-impact model \cite{cont2014}; linear probing of frozen
-representations; Integrated Gradients \cite{sundararajan2017} for attribution. Results are averaged over 3 seeds.
+\paragraph{Solution concepts and mathematical tools.}
+\begin{itemize}
+  \item \textbf{Order-flow imbalance} \cite{cont2014}. At event $n$, with best bid and ask prices $P^b, P^a$ and queue
+        sizes $q^b, q^a$:
+        \[
+        e_n = q^b_n \mathbb{1}\{P^b_n \ge P^b_{n-1}\} - q^b_{n-1} \mathbb{1}\{P^b_n \le P^b_{n-1}\}
+              - q^a_n \mathbb{1}\{P^a_n \le P^a_{n-1}\} + q^a_{n-1} \mathbb{1}\{P^a_n \ge P^a_{n-1}\}.
+        \]
+  \item \textbf{Purged chronological validation} \cite{lopezdeprado2018}: time-ordered splits with gaps, so that
+        validation scores are not inflated by leakage.
+  \item \textbf{Linear probing}: a logistic regression on a frozen representation measures what it encodes
+        linearly, separating representation quality from classifier capacity.
+  \item \textbf{Integrated Gradients} \cite{sundararajan2017}: attribution along a straight path from a baseline input
+        $x'$ to the input $x$, summed over time to rank levels and over levels to rank time steps:
+        \[
+        \mathrm{IG}_i(x) = (x_i - x'_i) \int_0^1 \frac{\partial F\big(x' + \beta (x - x')\big)}{\partial x_i}\, d\beta.
+        \]
+  \item \textbf{Statistics}: every result is a mean $\pm$ standard deviation over 3 seeds and the 3 test days; a
+        difference counts only if it exceeds the seed-to-seed spread.
+\end{itemize}
 
 \subsection{Outcome}
 \begin{enumerate}
-  \item A reproducible, leakage-safe LOB forecasting benchmark (code and scripts).
-  \item RQ1: how performance changes with book depth and history length.
-  \item RQ2: how well models trained on some stocks work on unseen ones.
+  \item A reproducible, leakage-safe LOB forecasting benchmark: code, configs and one script per result table.
+  \item RQ1: macro-F1 as a function of book depth and history length, for each horizon.
+  \item RQ2: performance on unseen stocks and an unseen market, compared with same-stock training.
   \item RQ3: which conclusions survive changes in normalisation, labels and loss weighting.
+  \item Attribution maps showing which levels and time steps the deep models use, compared with OFI.
 \end{enumerate}
 
 \subsection{Work allocation}\label{sec:work}
@@ -192,14 +301,13 @@ representations; Integrated Gradients \cite{sundararajan2017} for attribution. R
 \toprule
 \textbf{Member} & \textbf{Responsibility} & \textbf{Experiments}\\
 \midrule
-Krishnan  & Data pipeline, labels, splits, normalisation & E3, E4\\
-Karthikay & Models and self-supervised encoder & E1, E2\\
-Adishesh  & Transfer and interpretability & E5, E6\\
+Krishnan  & Data pipeline, labels, splits, normalisation, reproducibility & E3, E4\\
+Karthikay & Models: baselines, DeepLOB, self-supervised encoder & E1, E2\\
+Adishesh  & Evaluation: transfer and interpretability & E5, E6\\
 \bottomrule
 \end{tabularx}
+\caption{Work allocation. All three share the literature review, report and presentation.}
 \end{table}
-
-\noindent All three share the literature review, report and presentation.
 
 % =====================================================================
 \section{Declaration of LLM use}
@@ -208,7 +316,7 @@ ran everything ourselves. \emph{Team to confirm before submission.}
 
 % =====================================================================
 \begingroup
-\small
+\footnotesize
 \renewcommand{\section}[2]{\subsection*{References}}
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{briola2024} A.~Briola, S.~Bartolucci, T.~Aste. Deep Limit Order Book Forecasting. arXiv, 2024.
