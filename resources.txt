@@ -75,8 +75,8 @@ Hand-crafted microstructure features (baseline representation)
        https://doi.org/10.1111/mafi.12413
 [LINK] Stoikov (2018). The Micro-Price: A High-Frequency Estimator of Future Prices.
        https://doi.org/10.1080/14697688.2018.1489139
-[LINK] Tsantekidis et al. (2017). Using Deep Learning to Detect Price Change Indications in Financial Markets (CNN on LOB).
-       https://doi.org/10.23919/EUSIPCO.2017.8081663
+[LINK] Tsantekidis et al. (2017). Forecasting Stock Prices from the Limit Order Book Using Convolutional Neural Networks.
+       https://doi.org/10.1109/CBI.2017.23
 
 Interpretability
 [LINK] Sundararajan, Taly, Yan (2017). Axiomatic Attribution for Deep Networks (Integrated Gradients).
