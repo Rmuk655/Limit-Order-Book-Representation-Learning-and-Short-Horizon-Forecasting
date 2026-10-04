@@ -5,7 +5,6 @@
 """
 import argparse
 import json
-import sys
 import time
 from pathlib import Path
 
@@ -16,10 +15,10 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, matthews
 from torch import nn
 from torch.utils.data import DataLoader, Subset
 
+from lobrl.data import LOBWindows, chronological_split, load_fi2010
+from lobrl.models import build_model
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from lobrl.data import LOBWindows, chronological_split, load_fi2010  # noqa: E402
-from lobrl.models import build_model  # noqa: E402
 
 
 @torch.no_grad()

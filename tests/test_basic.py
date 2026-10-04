@@ -1,14 +1,10 @@
 """Sanity checks for labels, splits, normalisation, OFI and model shapes."""
-import sys
-from pathlib import Path
-
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from lobrl.data import chronological_split, direction_labels, zscore  # noqa: E402
-from lobrl.features import ofi  # noqa: E402
-from lobrl.models import DeepLOB  # noqa: E402
+from lobrl.data import chronological_split, direction_labels, zscore
+from lobrl.features import ofi
+from lobrl.models import DeepLOB
 
 
 def test_labels():
