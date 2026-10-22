@@ -39,6 +39,25 @@ def load_fi2010(horizon: int = 10, norm: str = "DecPre"):
     return out
 
 
+# ---------------------------------------------------------------- FI-2010 full release, one file per day
+# Day 1 = Train_CF_1, day d = Test_CF_{d-1} (built by scripts/download_data.py fi2010_full).
+# Every file holds the 5 stocks one after another, always in the same order.
+FI_DAYS = range(1, 11)
+
+
+def fi2010_day(day: int, norm: str = "DecPre") -> np.ndarray:
+    """(N, 149) array for one trading day, all 5 stocks."""
+    name = "Train_Dst_NoAuction_{}_CF_1" if day == 1 else f"Test_Dst_NoAuction_{{}}_CF_{day - 1}"
+    return np.load(CACHE / "fi2010_full" / f"{name.format(norm)}.npy", mmap_mode="r")
+
+
+def stock_bounds(lob: np.ndarray, jump: float = 0.05) -> np.ndarray:
+    """Row offsets [0, b1, .., b4, N] of the stock blocks: the stocks trade at different price
+    levels, so a block change shows up as a >5% mid-price jump between consecutive rows."""
+    mid = mid_price(lob)
+    return np.r_[0, np.flatnonzero(np.abs(np.diff(mid)) / mid[:-1] > jump) + 1, len(mid)]
+
+
 # ---------------------------------------------------------------- LOBSTER
 # Prices are USD * 10_000; empty levels hold +-9999999999.
 def load_lobster(ticker: str, levels: int = 10, date: str = "2012-06-21"):

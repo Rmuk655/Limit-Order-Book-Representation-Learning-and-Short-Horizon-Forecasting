@@ -2,6 +2,7 @@
 
     python scripts/download_data.py                  # everything
     python scripts/download_data.py fi2010 papers    # selected
+    python scripts/download_data.py fi2010_full      # official FI-2010 release (not in the default set)
 """
 import json
 import sys
@@ -34,6 +35,53 @@ def fi2010():  # 56 MB zip from the DeepLOB repo
           "/master/data/data.zip", z)
     if not any(z.parent.glob("*.txt")):
         zipfile.ZipFile(z).extractall(z.parent)
+
+
+FULL_ID = "73eb48d7-4dbc-4a10-a52a-da745b47a649"  # Etsin id of the official FI-2010 release
+
+
+def fi2010_full():  # official release (1.86 GB zip); keeps NoAuction DecPre + ZScore, one file per day
+    import hashlib, mmap, struct, zlib
+    import numpy as np
+    import pandas as pd
+    out, cache = RAW / "fi2010_full", ROOT / "data" / "processed" / "fi2010_full"
+    z = out / "BenchmarkDatasets.zip"
+    want = [f"{s}_Dst_NoAuction_{n}_CF_{i}.txt" for n in ("DecPre", "ZScore")
+            for s, i in [("Train", 1), *[("Test", i) for i in range(1, 10)]]] + ["Train_Dst_NoAuction_ZScore_CF_7.txt"]
+    if not all((out / w).exists() for w in want) and not z.exists():
+        body = json.dumps({"cr_id": FULL_ID, "file": "/published/BenchmarkDatasets/BenchmarkDatasets.zip"}).encode()
+        req = urllib.request.Request("https://etsin.fairdata.fi/api/download/authorize", body, {"Content-Type": "application/json"})
+        url = json.load(urllib.request.urlopen(req))["url"]
+        out.mkdir(parents=True, exist_ok=True)
+        print("get", url.split("?")[0])
+        try:  # the server drops long transfers and cannot resume; the files we need come before the cut
+            with urllib.request.urlopen(url) as r, open(z, "wb") as f:
+                while chunk := r.read(1 << 22):
+                    f.write(chunk)
+        except Exception as e:
+            print("download stopped early:", e)
+    if z.exists():  # walk local headers so a truncated zip still works; CRC-check every file
+        with open(z, "rb") as f:
+            mm, pos = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ), 0
+            while (i := mm.find(b"PK\x03\x04", pos)) >= 0:
+                _, _, meth, _, _, crc, cs, us, nl, el = struct.unpack("<HHHHHIIIHH", mm[i + 4:i + 30])
+                name = Path(mm[i + 30:i + 30 + nl].decode()).name
+                s = i + 30 + nl + el
+                pos = max(s + cs, i + 4)
+                if name in want and not (out / name).exists() and s + cs <= len(mm):
+                    data = zlib.decompress(mm[s:s + cs], -15) if meth == 8 else mm[s:s + cs]
+                    assert zlib.crc32(data) == crc and len(data) == us, f"CRC mismatch: {name}"
+                    (out / name).write_bytes(data)
+    missing = [w for w in want if not (out / w).exists()]
+    assert not missing, f"missing after extraction: {missing}"
+    cache.mkdir(parents=True, exist_ok=True)
+    sums = []
+    for w in want:
+        npy = cache / w.replace(".txt", ".npy")
+        if not npy.exists():  # file is (149, N): one feature per line
+            np.save(npy, pd.read_csv(out / w, sep=r"\s+", header=None, dtype=np.float64).to_numpy().T)
+        sums.append(f"{hashlib.sha256((out / w).read_bytes()).hexdigest()}  {w}")
+    (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
 
 
 def lobench():  # ~56 MB, 50 de-identified SZSE stocks
