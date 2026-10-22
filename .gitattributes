@@ -1,0 +1,4 @@
+*.pdf binary
+*.zip binary
+*.npy binary
+*.npz binary
