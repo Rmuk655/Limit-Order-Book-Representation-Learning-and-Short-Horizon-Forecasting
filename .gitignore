@@ -3,6 +3,8 @@ private/
 *chat*.md
 *chat*.txt
 *Chats*.zip
+AI in Finance.zip
+Files/
 
 # Data (download with scripts/download_data.py; see data/README.md)
 data/raw/
@@ -11,7 +13,7 @@ data/processed/
 
 # Third-party PDFs (papers + course handouts) -- links are in resources.txt
 *.pdf
-!docs/midterm_report.pdf
+!docs/papers/*.pdf
 
 # Model artifacts / logs
 checkpoints/
