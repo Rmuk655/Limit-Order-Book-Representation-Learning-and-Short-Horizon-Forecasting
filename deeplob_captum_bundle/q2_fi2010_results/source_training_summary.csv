@@ -1,0 +1,6 @@
+source_stock,best_epoch,best_val_loss,checkpoint,n_train,n_val
+stock_0,2,0.9042378581232495,model_trained_on_stock_0.pt,18569,4569
+stock_1,3,0.8193681701052961,model_trained_on_stock_1.pt,35800,8876
+stock_2,2,0.8258402142204156,model_trained_on_stock_2.pt,30740,7611
+stock_3,2,0.7646156296133995,model_trained_on_stock_3.pt,43641,10836
+stock_4,2,0.7822137372472238,model_trained_on_stock_4.pt,74553,18565

@@ -1,4 +1,4 @@
-"""Train/evaluate a LOB classifier on FI-2010.
+"""Train/evaluate a LOB classifier on FI-2010 (days 1-7 train, day 8 validation, days 9-10 test).
 
     python scripts/train.py --config configs/fi2010_deeplob.yaml
     python scripts/train.py --config configs/fi2010_deeplob.yaml --set levels=5 window=50
@@ -8,14 +8,12 @@ import json
 import time
 from pathlib import Path
 
-import numpy as np
 import torch
 import yaml
-from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, matthews_corrcoef
 from torch import nn
-from torch.utils.data import DataLoader, Subset
 
-from lobrl.data import LOBWindows, chronological_split, load_fi2010
+from lobrl.data import class_weights, get_fi2010
+from lobrl.metrics import classification_scores
 from lobrl.models import build_model
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,10 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def evaluate(model, loader, device):
     model.eval()
     ys, ps = zip(*[(y, model(x.to(device)).argmax(1).cpu()) for x, y in loader])
-    y, p = torch.cat(ys).numpy(), torch.cat(ps).numpy()
-    # macro-F1 / MCC are the headline numbers: accuracy rewards always predicting "stationary"
-    return {"accuracy": accuracy_score(y, p), "macro_f1": f1_score(y, p, average="macro"),
-            "mcc": matthews_corrcoef(y, p), "confusion": confusion_matrix(y, p, labels=[0, 1, 2]).tolist()}
+    return classification_scores(torch.cat(ys).numpy(), torch.cat(ps).numpy())
 
 
 def main():
@@ -43,22 +38,18 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     T, L, h = cfg["window"], cfg["levels"], cfg["horizon"]
 
-    data = load_fi2010(h)
-    full = LOBWindows(*data["train"], T, L)
-    tr, va = chronological_split(len(full), (1 - cfg["val_fraction"], cfg["val_fraction"]), purge=T + h)
-    if cfg.get("max_train_samples"):
-        tr, va = tr[-cfg["max_train_samples"]:], va[: cfg["max_train_samples"] // 4]
-    kw = dict(batch_size=cfg["batch_size"], pin_memory=device == "cuda")
-    train_loader = DataLoader(Subset(full, tr), shuffle=True, **kw)
-    val_loader = DataLoader(Subset(full, va), **kw)
+    data = get_fi2010(h, L, T, cfg["norm"], cfg["batch_size"], label_shift=cfg["label_shift"], pin_memory=device == "cuda")
+    if cfg.get("max_train_samples"):  # quick laptop runs: most recent training windows only
+        n = cfg["max_train_samples"]
+        data["train"].dataset.ends, data["val"].dataset.ends = data["train"].dataset.ends[-n:], data["val"].dataset.ends[: n // 4]
+        data["class_weights"] = class_weights(data["train"].dataset)
+    train_loader, val_loader = data["train"], data["val"]
 
     model = build_model(cfg["model"], T, L).to(device)
-    counts = np.bincount(full.y[full.ends[tr]].numpy(), minlength=3)
-    weight = torch.tensor(len(tr) / (3 * np.maximum(counts, 1)), dtype=torch.float32, device=device)
-    loss_fn = nn.CrossEntropyLoss(weight=weight if cfg["class_weighted_loss"] else None)
+    loss_fn = nn.CrossEntropyLoss(weight=data["class_weights"].to(device) if cfg["class_weighted_loss"] else None)
     opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"])
 
-    out = ROOT / cfg["out_dir"] / f"{cfg['model']}_h{h}_L{L}_T{T}_{time.strftime('%Y%m%d-%H%M%S')}"
+    out = ROOT / cfg["out_dir"] / f"{cfg['model']}_h{h}_L{L}_T{T}_{cfg['norm']}_s{cfg['label_shift']}_{time.strftime('%Y%m%d-%H%M%S')}"
     out.mkdir(parents=True, exist_ok=True)
     best, bad, history = -1.0, 0, []
     for epoch in range(cfg["epochs"]):
@@ -79,9 +70,9 @@ def main():
 
     model.load_state_dict(torch.load(out / "best.pt", map_location=device, weights_only=True))
     results = {"config": cfg, "history": history, "test": {}}
-    for day in ("day8", "day9", "day10"):
-        results["test"][day] = evaluate(model, DataLoader(LOBWindows(*data[day], T, L), **kw), device)
-        print(day, {k: round(v, 4) for k, v in results["test"][day].items() if k != "confusion"})
+    for day in ("day9", "day10"):
+        results["test"][day] = evaluate(model, data[day], device)
+        print(day, {k: round(v, 4) for k, v in results["test"][day].items() if not isinstance(v, list)})
     (out / "metrics.json").write_text(json.dumps(results, indent=2, default=float))
 
 

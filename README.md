@@ -5,7 +5,8 @@ sequences and forecast short-horizon mid-price movement, spread and volatility. 
 representations, LOB levels and horizons carry stable predictive information**, and whether that information
 **transfers across instruments**.
 
-- Midterm report: [docs/midterm_report.pdf](docs/midterm_report.pdf) (LaTeX source: [docs/midterm_report.tex](docs/midterm_report.tex))
+- FI-2010 data pipeline: [docs/DATA.md](docs/DATA.md); data audit: [results/data_audit.md](results/data_audit.md)
+- Papers: [docs/papers/](docs/papers/)
 - Plan: [docs/PLAN.md](docs/PLAN.md)
 - Datasets, papers and code links: [resources.txt](resources.txt)
 
@@ -14,6 +15,8 @@ representations, LOB levels and horizons carry stable predictive information**, 
 ```bash
 pip install -e ".[dev]"                  # installs the lobrl package + dependencies; use the CUDA build of torch from pytorch.org for a GPU
 python scripts/download_data.py          # all; or e.g. `fi2010 papers`. FI-2010 (~1 GB unzipped), LOBench panel (56 MB), LOBSTER samples (~0.6 GB), papers
+python scripts/download_data.py fi2010_full   # official FI-2010 release, one file per day (needed for the pipeline below)
+python scripts/prepare_fi2010.py         # -> data/processed/fi2010.npz
 python -m pytest                         # sanity checks
 ```
 
@@ -22,6 +25,7 @@ python -m pytest                         # sanity checks
 ## Reproduce
 
 ```bash
+python scripts/audit_fi2010.py           # layout, sanity, normalisation and label checks -> results/data_audit.md
 python scripts/baselines.py              # majority + OFI logistic regression -> results/tables/baselines.json
 bash scripts/run_e1.sh                   # preliminary queue: baselines, DeepLOB/LSTM/MLP, level ablation (~5 h on an RTX 4050)
 python scripts/train.py --config configs/fi2010_deeplob.yaml --set levels=5 window=50 horizon=50
@@ -38,22 +42,24 @@ README.md                    problem, setup, data instructions, headline results
 pyproject.toml, requirements.txt
 configs/                     experiment configuration files (YAML)
 src/lobrl/                   reusable package (the benchmark artifact)
-  data.py                    loaders (FI-2010, LOBSTER, LOBench), labels, purged splits, z-score, windowed dataset
+  data.py                    loaders (FI-2010, LOBSTER, LOBench), leakage-safe FI-2010 pipeline (get_fi2010), labels, z-score, windows
   features.py                hand-crafted order-flow features (OFI, imbalance, micro-price)
   models.py                  DeepLOB (any number of levels), MLP, LSTM
+  metrics.py                 accuracy, macro P/R/F1, MCC, per-class recall, confusion matrix
 scripts/                     download, baselines, train/evaluate, experiment queues
 notebooks/                   exploratory analysis only
 tests/                       sanity checks for transformations and financial identities
 data/README.md               source, license, download/preparation instructions (data itself is git-ignored)
 results/                     machine-readable metrics and lightweight final figures/tables
-docs/                        plan, midterm report (.tex + .pdf)
+docs/                        plan, data pipeline (DATA.md), reference papers
 ```
 
 ## Conventions
 
 - Snapshot columns per level: `[ask_price, ask_volume, bid_price, bid_volume]`.
 - Labels: `0 = up, 1 = stationary, 2 = down`.
-- Splits are always chronological, with a purge gap of `window + horizon`.
+- FI-2010 split (midterm): days 1-7 train, day 8 validation, days 9 and 10 test. Normalisation uses training days only,
+  and a window never crosses a (stock, day) boundary. See [docs/DATA.md](docs/DATA.md).
 
 ## Team
 

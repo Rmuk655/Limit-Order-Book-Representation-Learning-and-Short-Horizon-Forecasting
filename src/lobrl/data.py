@@ -24,7 +24,8 @@ FI_HORIZONS = (10, 20, 30, 50, 100)
 
 
 def load_fi2010(horizon: int = 10, norm: str = "DecPre"):
-    """Return {"train": (lob, y), "day8": ..., "day9": ..., "day10": ...}."""
+    """Return {"train": (lob, y), "day8": ..., "day9": ..., "day10": ...} from the DeepLOB-repo files.
+    Legacy: the training file is stock-major, so use get_fi2010 / fi2010_arrays for experiments."""
     def load(name):
         cached = CACHE / f"{name}.npy"
         if not cached.exists():
@@ -156,3 +157,95 @@ class LOBWindows(Dataset):
     def __getitem__(self, i):
         t = int(self.ends[i])
         return self.x[t - self.window + 1 : t + 1].unsqueeze(0), self.y[t]
+
+
+# ---------------------------------------------------------------- FI-2010 leakage-safe pipeline (midterm §3.1.1)
+# All 10 days stacked day by day (stocks in file order inside a day), DecPre prices/volumes and the
+# released labels. Splits are by whole days; normalisation is fitted on the training days only; a window
+# never crosses a (stock, day) segment, because the files put different stocks and days side by side.
+FI_SPLIT = {"train": (1, 2, 3, 4, 5, 6, 7), "val": (8,), "day9": (9,), "day10": (10,)}
+FI_NORMS = ("train", "train_global", "released", "none")
+
+
+def build_fi2010(path: Path = CACHE / "fi2010.npz") -> Path:
+    """Write fi2010.npz: lob (N, 40) DecPre, y (N, 5) released labels for k = 10..100 events,
+    stock and day (N,) ids. Needs `python scripts/download_data.py fi2010_full`."""
+    parts = []
+    for d in FI_DAYS:
+        a, b = fi2010_day(d), stock_bounds(fi2010_day(d))
+        assert len(b) == 6, f"day {d}: expected 5 stocks"
+        parts += [(a[b[s]:b[s + 1]], s + 1, d) for s in range(5)]
+    np.savez(path, lob=np.concatenate([p[:, :40] for p, _, _ in parts]),
+             y=np.concatenate([p[:, 144:149] for p, _, _ in parts]).astype(np.int8) - 1,
+             stock=np.concatenate([np.full(len(p), s, np.int8) for p, s, _ in parts]),
+             day=np.concatenate([np.full(len(p), d, np.int8) for p, _, d in parts]))
+    return path
+
+
+def window_ends(segment: np.ndarray, history: int, horizon_rows: int = 0) -> np.ndarray:
+    """True where a window of `history` rows ending at that row is usable: it stays inside one segment
+    (e.g. FI-2010 stock-day), the row is not the first of its segment (the released label of a segment's
+    first row is a placeholder, always stationary), and `horizon_rows` further rows exist in the same segment
+    (what happens to released labels whose horizon runs past the segment end is unknown, see the audit)."""
+    n, idx = len(segment), np.arange(len(segment))
+    change = segment[1:] != segment[:-1]
+    first = np.maximum.accumulate(np.where(np.r_[True, change], idx, 0))
+    last = np.minimum.accumulate(np.where(np.r_[change, True], idx, n)[::-1])[::-1]
+    return (idx - first >= max(history - 1, 1)) & (last - idx >= horizon_rows)
+
+
+def fi2010_arrays(norm: str = "train", split: dict = FI_SPLIT):
+    """{split: (x (n, 40) float32, y (n, 5), stock, day)} with normalisation fitted on split["train"].
+
+    train        : per-column z-score, mean/std of the training days, all stocks pooled (for days 1-8
+                   this equals the released ZScore files exactly, see results/data_audit.md)
+    train_global : one mean/std for all prices and one for all volumes (keeps level ordering)
+    released     : like "train", but each test day as released (day d uses days 1..d-1 statistics)
+    none         : raw DecPre
+    """
+    path = CACHE / "fi2010.npz"
+    z = np.load(path if path.exists() else build_fi2010(path))
+    lob, day = z["lob"].astype(np.float64), z["day"]
+    tr = np.isin(day, split["train"])
+    if norm not in FI_NORMS:
+        raise ValueError(norm)
+    if norm != "none":
+        lob = zscore(lob[tr], lob, mode="global" if norm == "train_global" else "feature")[1]
+    if norm == "released":  # rows of day d are stored in that day's file order
+        for d in np.setdiff1d(np.unique(day), split["train"]):
+            lob[day == d] = fi2010_day(d, "ZScore")[:, :40]
+    return {name: (lob[m].astype(np.float32), z["y"][m], z["stock"][m], day[m])
+            for name, days in split.items() for m in [np.isin(day, days)]}
+
+
+def class_weights(ds: LOBWindows) -> torch.Tensor:
+    """w_k = n / (3 n_k) over the windows of `ds` (midterm Eq. 5); call it on the training windows only."""
+    y = ds.y[ds.ends].numpy()
+    return torch.tensor(len(y) / (3 * np.bincount(y, minlength=3)), dtype=torch.float32)
+
+
+def get_fi2010(horizon: int = 10, levels: int = 10, history: int = 100, norm: str = "train",
+               batch_size: int = 64, split: dict = FI_SPLIT, label_shift: int = 0, **loader_kw):
+    """Leakage-safe FI-2010 DataLoaders for every split (train shuffled, the rest in time order) and the
+    class weights of the training windows. horizon is in events (1 row = 10 events).
+
+    label_shift = s >= 0 attaches to the window ending at row t the released label stored at row t + s, i.e. the
+    label of a *later* row; s = 0 is the released alignment and the only one for reproduction results. Negative
+    shifts are not supported. Why s = 1 is of interest: the released label of row t is best explained by the move
+    from row t-1 into the rows starting at t (results/data_audit.md section 4), so it overlaps the input window.
+    Shifted-label results are a diagnostic, never a reproduction result, and s must not be chosen by score.
+    Windows whose label (horizon plus shift) would leave their stock-day are dropped, so a shift cannot move a
+    label across a stock or day boundary."""
+    from torch.utils.data import DataLoader
+
+    if label_shift < 0:
+        raise ValueError("label_shift must be >= 0")
+    k = FI_HORIZONS.index(horizon)
+    out = {}
+    for name, (x, y, stock, day) in fi2010_arrays(norm, split).items():
+        yk = np.roll(y[:, k].astype(np.int64), -label_shift)  # rows that wrapped round are dropped by `valid`
+        valid = window_ends(stock.astype(int) * 100 + day, history, horizon // 10 + label_shift)
+        out[name] = DataLoader(LOBWindows(x, yk, history, levels, valid=valid), batch_size=batch_size,
+                               shuffle=name == "train", **loader_kw)
+    out["class_weights"] = class_weights(out["train"].dataset)
+    return out

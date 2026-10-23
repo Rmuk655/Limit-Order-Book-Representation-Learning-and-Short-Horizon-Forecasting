@@ -47,7 +47,7 @@ def fi2010_full():  # official release (1.86 GB zip); keeps NoAuction DecPre + Z
     out, cache = RAW / "fi2010_full", ROOT / "data" / "processed" / "fi2010_full"
     z = out / "BenchmarkDatasets.zip"
     want = [f"{s}_Dst_NoAuction_{n}_CF_{i}.txt" for n in ("DecPre", "ZScore")
-            for s, i in [("Train", 1), *[("Test", i) for i in range(1, 10)]]] + ["Train_Dst_NoAuction_ZScore_CF_7.txt"]
+            for s, i in [("Train", 1), *[("Test", i) for i in range(1, 10)]]] + [f"Train_Dst_NoAuction_ZScore_CF_{i}.txt" for i in (7, 8, 9)]
     if not all((out / w).exists() for w in want) and not z.exists():
         body = json.dumps({"cr_id": FULL_ID, "file": "/published/BenchmarkDatasets/BenchmarkDatasets.zip"}).encode()
         req = urllib.request.Request("https://etsin.fairdata.fi/api/download/authorize", body, {"Content-Type": "application/json"})
@@ -78,7 +78,9 @@ def fi2010_full():  # official release (1.86 GB zip); keeps NoAuction DecPre + Z
     sums = []
     for w in want:
         npy = cache / w.replace(".txt", ".npy")
-        if not npy.exists():  # file is (149, N): one feature per line
+        # the cumulative Train_CF_8/9 files (~0.8 GB each) are only read line by line by the audit
+        if not npy.exists() and w not in ("Train_Dst_NoAuction_ZScore_CF_8.txt", "Train_Dst_NoAuction_ZScore_CF_9.txt"):
+            # file is (149, N): one feature per line
             np.save(npy, pd.read_csv(out / w, sep=r"\s+", header=None, dtype=np.float64).to_numpy().T)
         sums.append(f"{hashlib.sha256((out / w).read_bytes()).hexdigest()}  {w}")
     (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
