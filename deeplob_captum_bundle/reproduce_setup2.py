@@ -381,7 +381,7 @@ def run_one_horizon(
     test_metrics, y_test, prob_test = probabilities_and_metrics(model, test_loader, device)
     y_pred = prob_test.argmax(axis=1)
     report = classification_report(y_test, y_pred, labels=[0, 1, 2],
-                                   target_names=["down", "stationary", "up"],
+                                   target_names=["up", "stationary", "down"],
                                    output_dict=True, zero_division=0)
     pd.DataFrame(report).T.to_csv(out_dir / f"classification_report_horizon_{horizon}.csv")
     pd.DataFrame(confusion_matrix(y_test, y_pred, labels=[0, 1, 2]),
@@ -475,7 +475,7 @@ def main() -> None:
         "max_epochs_cap": args.max_epochs,
         "seed": args.seed,
         "device": str(device),
-        "label_mapping": {"source_1": "down (0)", "source_2": "stationary (1)", "source_3": "up (2)"},
+        "label_mapping": {"source_1": "up (0)", "source_2": "stationary (1)", "source_3": "down (2)"},
         "notes": [
             "DeepLOB in this script is the reference PyTorch notebook architecture.",
             "Raw logits plus CrossEntropyLoss are mathematically equivalent to softmax categorical cross entropy.",

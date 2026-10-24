@@ -10,7 +10,7 @@ Provide one entry per instrument:
         ...
     }
 Each loader yields (x, y), with x shaped [B, 1, T, 40] and integer labels
-0=down, 1=stationary, 2=up. Use chronological, instrument-specific splits.
+0=up, 1=stationary, 2=down. Use chronological, instrument-specific splits.
 
 The main experiment trains one model per source instrument and evaluates each
 source-trained model on every target instrument. The output is an NxN matrix:
