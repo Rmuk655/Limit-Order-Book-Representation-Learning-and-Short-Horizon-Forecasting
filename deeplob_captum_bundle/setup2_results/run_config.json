@@ -25,9 +25,9 @@
   "seed": 123,
   "device": "cuda",
   "label_mapping": {
-    "source_1": "down (0)",
+    "source_1": "up (0)",
     "source_2": "stationary (1)",
-    "source_3": "up (2)"
+    "source_3": "down (2)"
   },
   "notes": [
     "DeepLOB in this script is the reference PyTorch notebook architecture.",
