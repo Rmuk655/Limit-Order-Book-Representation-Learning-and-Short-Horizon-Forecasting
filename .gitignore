@@ -50,3 +50,10 @@ desktop.ini
 
 # Logs
 *.log
+
+# Tooling / assistant / knowledge-graph output (local only)
+.claude/
+.graphify/
+.graphifyignore
+graphify-out/
+.tools/
