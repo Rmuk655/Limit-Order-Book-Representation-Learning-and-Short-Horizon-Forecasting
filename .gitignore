@@ -57,6 +57,7 @@ desktop.ini
 .graphifyignore
 graphify-out/
 .tools/
+CLAUDE.md
 
 # Raw benchmark data (large)
 IndividualBenchmarkDatasets/
