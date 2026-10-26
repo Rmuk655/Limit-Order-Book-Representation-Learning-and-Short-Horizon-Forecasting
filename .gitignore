@@ -57,3 +57,6 @@ desktop.ini
 .graphifyignore
 graphify-out/
 .tools/
+
+# Raw benchmark data (large)
+IndividualBenchmarkDatasets/
