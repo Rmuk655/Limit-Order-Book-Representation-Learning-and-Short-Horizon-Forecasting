@@ -1,0 +1,67 @@
+[
+  {
+    "ticker":"AAPL",
+    "raw_orderbook_rows":400391,
+    "sampled_rows_before_filtering":40039,
+    "sampled_valid_rows":40039,
+    "valid_coverage_after_sampling":1.0,
+    "first_valid_original_row":9,
+    "last_valid_original_row":400389,
+    "price_min_dollars":577.3400268555,
+    "price_max_dollars":588.3499755859,
+    "source_train_file":"C:\\Users\\rmuku\\Personal\\IITH\\Semester 5\\AI4403 - AI in Finance\\Project\\data\\processed\\Train_Dst_NoAuction_DecPre_CF_7.npy",
+    "calibration_method":"groupwise_mean_std_match"
+  },
+  {
+    "ticker":"AMZN",
+    "raw_orderbook_rows":269748,
+    "sampled_rows_before_filtering":26974,
+    "sampled_valid_rows":26974,
+    "valid_coverage_after_sampling":1.0,
+    "first_valid_original_row":9,
+    "last_valid_original_row":269739,
+    "price_min_dollars":220.3899993896,
+    "price_max_dollars":229.4299926758,
+    "source_train_file":"C:\\Users\\rmuku\\Personal\\IITH\\Semester 5\\AI4403 - AI in Finance\\Project\\data\\processed\\Train_Dst_NoAuction_DecPre_CF_7.npy",
+    "calibration_method":"groupwise_mean_std_match"
+  },
+  {
+    "ticker":"GOOG",
+    "raw_orderbook_rows":147916,
+    "sampled_rows_before_filtering":14791,
+    "sampled_valid_rows":14791,
+    "valid_coverage_after_sampling":1.0,
+    "first_valid_original_row":9,
+    "last_valid_original_row":147909,
+    "price_min_dollars":563.4699707031,
+    "price_max_dollars":589.2600097656,
+    "source_train_file":"C:\\Users\\rmuku\\Personal\\IITH\\Semester 5\\AI4403 - AI in Finance\\Project\\data\\processed\\Train_Dst_NoAuction_DecPre_CF_7.npy",
+    "calibration_method":"groupwise_mean_std_match"
+  },
+  {
+    "ticker":"INTC",
+    "raw_orderbook_rows":624040,
+    "sampled_rows_before_filtering":62404,
+    "sampled_valid_rows":62404,
+    "valid_coverage_after_sampling":1.0,
+    "first_valid_original_row":9,
+    "last_valid_original_row":624039,
+    "price_min_dollars":26.5200004578,
+    "price_max_dollars":27.6900005341,
+    "source_train_file":"C:\\Users\\rmuku\\Personal\\IITH\\Semester 5\\AI4403 - AI in Finance\\Project\\data\\processed\\Train_Dst_NoAuction_DecPre_CF_7.npy",
+    "calibration_method":"groupwise_mean_std_match"
+  },
+  {
+    "ticker":"MSFT",
+    "raw_orderbook_rows":668765,
+    "sampled_rows_before_filtering":66876,
+    "sampled_valid_rows":66876,
+    "valid_coverage_after_sampling":1.0,
+    "first_valid_original_row":9,
+    "last_valid_original_row":668759,
+    "price_min_dollars":29.9699993134,
+    "price_max_dollars":31.2399997711,
+    "source_train_file":"C:\\Users\\rmuku\\Personal\\IITH\\Semester 5\\AI4403 - AI in Finance\\Project\\data\\processed\\Train_Dst_NoAuction_DecPre_CF_7.npy",
+    "calibration_method":"groupwise_mean_std_match"
+  }
+]
