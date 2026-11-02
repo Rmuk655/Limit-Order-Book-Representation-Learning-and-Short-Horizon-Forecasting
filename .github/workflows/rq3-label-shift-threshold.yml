@@ -1,0 +1,192 @@
+name: RQ3 - DeepLOB label temporal composition and threshold
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_train_samples:
+        description: "Stratified train cap per condition (0 = all valid train references)"
+        required: false
+        default: "30000"
+        type: string
+      epochs:
+        description: "Maximum epochs per condition"
+        required: false
+        default: "20"
+        type: string
+  push:
+    branches:
+      - main
+      - experiment/rq3-label-shift-threshold
+    paths:
+      - "scripts/experiment_rq3_labels.py"
+      - ".github/workflows/rq3-label-shift-threshold.yml"
+      - "src/lobrl/models.py"
+      - "src/lobrl/data.py"
+      - "scripts/download_data.py"
+      - "scripts/prepare_fi2010.py"
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+  MAX_TRAIN_SAMPLES: ${{ inputs.max_train_samples || '30000' }}
+  MAX_EPOCHS: ${{ inputs.epochs || '20' }}
+
+jobs:
+  prepare-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pandas scikit-learn pyyaml matplotlib tqdm
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . --no-deps
+      - name: Download official FI-2010 day files
+        run: python scripts/download_data.py fi2010_full
+      - name: Build stock/day-indexed FI-2010 arrays
+        run: python scripts/prepare_fi2010.py
+      - name: Upload prepared dataset for matrix jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: rq3-fi2010-prepared
+          path: data/processed/fi2010.npz
+          if-no-files-found: error
+          retention-days: 7
+
+  train-six-conditions:
+    needs: prepare-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        q: [0, 5, 10]
+        threshold_ticks: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pandas scikit-learn pyyaml matplotlib tqdm
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . --no-deps
+      - name: Download prepared FI-2010 arrays
+        uses: actions/download-artifact@v4
+        with:
+          name: rq3-fi2010-prepared
+          path: data/processed
+      - name: Run DeepLOB condition
+        run: |
+          python scripts/experiment_rq3_labels.py \
+            --data-file data/processed/fi2010.npz \
+            --out-dir results/rq3_label_shift_jobs \
+            --q ${{ matrix.q }} \
+            --threshold-ticks ${{ matrix.threshold_ticks }} \
+            --tick-size 0.01 \
+            --seed 1234 \
+            --history 100 --levels 10 --batch-size 128 \
+            --learning-rate 0.0001 --epochs "$MAX_EPOCHS" --patience 5 \
+            --max-train-samples "$MAX_TRAIN_SAMPLES" --cpu-threads 2 --force-cpu
+      - name: Upload condition checkpoint and metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: rq3-q${{ matrix.q }}-threshold-${{ matrix.threshold_ticks }}
+          path: results/rq3_label_shift_jobs/q${{ matrix.q }}_threshold_${{ matrix.threshold_ticks }}tick/
+          if-no-files-found: error
+          retention-days: 30
+
+  aggregate:
+    needs: train-six-conditions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install aggregation dependencies
+        run: python -m pip install numpy pandas matplotlib
+      - name: Download all six condition results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rq3-q*-threshold-*
+          path: results/rq3_label_shift_jobs
+      - name: Aggregate metrics and generate plots
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+          import matplotlib
+          matplotlib.use("Agg")
+          import matplotlib.pyplot as plt
+
+          root = Path("results/rq3_label_shift_jobs")
+          out = Path("results/rq3_label_shift_aggregate")
+          out.mkdir(parents=True, exist_ok=True)
+          files = sorted(root.rglob("summary.csv"))
+          if len(files) != 6:
+              raise SystemExit(f"Expected 6 condition summaries, found {len(files)}")
+          df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+          df = df.sort_values(["threshold_ticks", "q"]).reset_index(drop=True)
+          if set(df["q"].astype(int)) != {0, 5, 10} or set(df["threshold_ticks"].astype(int)) != {0, 1}:
+              raise SystemExit("Incomplete q x threshold experiment grid")
+
+          # A wider symmetric flat band cannot reduce the flat-class proportion.
+          for q, g in df.groupby("q"):
+              zero = float(g.loc[g.threshold_ticks == 0, "test_flat_pct"].iloc[0])
+              one = float(g.loc[g.threshold_ticks == 1, "test_flat_pct"].iloc[0])
+              if one + 1e-8 < zero:
+                  raise SystemExit(f"Flat share fell after increasing threshold for q={q}: {zero:.2f}% -> {one:.2f}%")
+
+          df.to_csv(out / "rq3_label_shift_threshold_summary.csv", index=False)
+          cols = ["q", "threshold_ticks", "train_down_pct", "train_flat_pct", "train_up_pct",
+                  "test_down_pct", "test_flat_pct", "test_up_pct"]
+          df[cols].to_csv(out / "rq3_train_test_class_proportions.csv", index=False)
+
+          fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
+          for threshold, g in df.groupby("threshold_ticks"):
+              g = g.sort_values("q")
+              label = "0-tick threshold" if int(threshold) == 0 else "1-tick threshold"
+              axes[0].plot(g.q, g.test_macro_f1, marker="o", label=label)
+              axes[1].plot(g.q, g.test_mcc, marker="o", label=label)
+          for ax, title, ylabel in [(axes[0], "Test macro-F1 vs q", "Macro-F1"),
+                                    (axes[1], "Test MCC vs q", "MCC")]:
+              ax.set_title(title); ax.set_xlabel("q: historical rows in 10-row label interval")
+              ax.set_ylabel(ylabel); ax.set_xticks([0, 5, 10]); ax.grid(True, alpha=.25); ax.legend()
+          fig.suptitle("DeepLOB: label temporal composition and threshold sensitivity")
+          fig.tight_layout(); fig.savefig(out / "rq3_macro_f1_mcc_vs_q.png", dpi=180); plt.close(fig)
+
+          fig, axes = plt.subplots(2, 1, figsize=(12, 7), sharex=True)
+          labels = [f"q={int(r.q)}, threshold={int(r.threshold_ticks)}t" for r in df.itertuples()]
+          xpos = list(range(len(df)))
+          for ax, split in [(axes[0], "train"), (axes[1], "test")]:
+              bottom = [0.0] * len(df)
+              for cls, color in [("down", "#d95f5f"), ("flat", "#a5a5a5"), ("up", "#4b80c8")]:
+                  vals = df[f"{split}_{cls}_pct"].tolist()
+                  ax.bar(xpos, vals, bottom=bottom, label=cls.title(), color=color)
+                  bottom = [b+v for b, v in zip(bottom, vals)]
+              ax.set_title(f"{split.title()} label distribution")
+              ax.set_ylabel("Class proportion (%)"); ax.set_ylim(0, 100); ax.grid(axis="y", alpha=.2)
+          axes[1].set_xticks(xpos, labels); axes[1].legend(ncol=3, loc="upper center")
+          fig.tight_layout(); fig.savefig(out / "rq3_train_test_class_proportions.png", dpi=180); plt.close(fig)
+          print(df[["q","threshold_ticks","test_macro_f1","test_mcc","train_flat_pct","test_flat_pct"]].to_string(index=False))
+          PY
+      - name: Upload final RQ3 report
+        uses: actions/upload-artifact@v4
+        with:
+          name: rq3-label-shift-threshold-final
+          path: results/rq3_label_shift_aggregate/
+          if-no-files-found: error
+          retention-days: 90
