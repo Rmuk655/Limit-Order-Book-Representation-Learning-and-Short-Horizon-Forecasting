@@ -1,5 +1,7 @@
 # Data
 
+For a simple explanation of the downloaded FI-2010 files, features, labels, and folds, read the [FI-2010 dataset guide](FI2010_README.md).
+
 Raw and processed data are **git-ignored**. Recreate them with:
 
 ```bash

@@ -1,0 +1,9 @@
+Levels,Lookback,Features,Depth sweep,History sweep
+1,100,4,True,False
+2,100,8,True,False
+5,100,20,True,False
+10,1,40,False,True
+10,10,40,False,True
+10,20,40,False,True
+10,50,40,False,True
+10,100,40,True,True

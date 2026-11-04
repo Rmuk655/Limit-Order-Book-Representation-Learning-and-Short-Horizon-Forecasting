@@ -10,6 +10,7 @@ Files/
 data/raw/
 data/processed/
 !data/README.md
+data/published/
 
 # Third-party PDFs (papers + course handouts) -- links are in resources.txt
 *.pdf
