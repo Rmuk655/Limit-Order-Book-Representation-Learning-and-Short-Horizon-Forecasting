@@ -368,20 +368,6 @@ def predict_head(head, scaler, z, device, batch_size=4096):
     return np.concatenate(preds) if preds else np.empty(0, np.int64)
 
 
-def summary_text(df: pd.DataFrame, group_cols: list[str], model_col: str) -> str:
-    agg = df.groupby([*group_cols, model_col], as_index=False).agg(
-        accuracy=("accuracy", "mean"), precision=("precision_weighted", "mean"),
-        f1=("f1_weighted", "mean"), macro_f1=("macro_f1", "mean"), mcc=("mcc", "mean"),
-        n_tickers=("ticker" if "ticker" in df.columns else "heldout_ticker", "nunique"),
-    )
-    lines = [f"{'protocol':<37} {'h':>3} {'model':<31} {'acc%':>8} {'prec%':>8} {'F1%':>8} {'macroF1%':>10} {'MCC':>8}"]
-    for _, r in agg.iterrows():
-        protocol = str(r[group_cols[0]]) if group_cols else ""
-        h = int(r["horizon"])
-        lines.append(f"{protocol:<37} {h:>3} {str(r[model_col]):<31} {100*r.accuracy:>8.2f} {100*r.precision:>8.2f} {100*r.f1:>8.2f} {100*r.macro_f1:>10.2f} {r.mcc:>8.4f}")
-    return "\n".join(lines)
-
-
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data-dir", type=Path, default=Path(r"..\data\raw\lobster"))
