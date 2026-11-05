@@ -33,6 +33,10 @@ python scripts/train.py --config configs/fi2010_deeplob.yaml --set levels=5 wind
 
 Each training run writes `results/runs/<run>/metrics.json` (config, training curve, test metrics per day).
 
+Multi-seed reruns (DeepLOB, leave-one-stock-out, LOBSTER transfer, RQ3 sweeps) are launched with `run_seeds.sh` and
+`run_seeds_extra.sh` and aggregated into mean ± std tables with `python scripts/aggregate_seeds.py`
+(output: `results/tables/seed_aggregate/`, see [results/README.md](results/README.md)).
+
 ## Layout
 
 Follows the course handbook's suggested repository standard (Appendix A).

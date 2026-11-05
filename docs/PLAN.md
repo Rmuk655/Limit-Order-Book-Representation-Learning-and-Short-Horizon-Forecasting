@@ -75,7 +75,7 @@ representation is *general* or tied to one task, which is the LOBench argument.
 | E7 | Interpretability | Integrated Gradients (Captum) over the level × time grid; permutation importance per level; correlation of learned features with OFI |
 | E8 | Other targets | Spread and realised volatility at horizon $h$ (regression) with the same encoders |
 
-All runs use 3 seeds and report mean ± std. Each split is chronological and purged.
+Reruns use 3-4 seeds (DeepLOB Setup 2 and leave-one-stock-out: 4; LOBSTER transfer: 3; RQ3 sweeps: 4) and report mean ± std. Each split is chronological and purged.
 
 ### 3.3 Metrics
 
