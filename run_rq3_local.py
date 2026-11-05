@@ -314,17 +314,22 @@ def evaluate(model, loader, device, amp: bool):
     return metric_dict(yt, yp), yt, yp
 
 
-def train_one_q(q: int, parts: dict, split_data: dict, args, root_out: Path, logger: TeeLogger, device):
+def train_one_run(tag: str, start_msg: str, run_dir: Path, ckpt_meta: dict, summary_head: dict,
+                  parts: dict, split_data: dict, args, logger: TeeLogger, device):
+    """Train DeepLOB on one label variant and write its metrics.
+
+    Shared by the q sweep (train_one_q) and the horizon-k sweep (run_rq3_horizon_local.train_one_k).
+    tag is the log prefix (e.g. "q=10"); ckpt_meta and summary_head are the variant-specific leading
+    fields of the checkpoint and of metrics.json.
+    """
     seed_everything(args.seed)
     logger.log("\n" + "=" * 76)
-    logger.log(f"START q={q}: {('all past' if q == 10 else 'past + future' if q == 5 else 'all future')}")
-
-    run_dir = root_out / f"q{q}"
+    logger.log(start_msg)
     run_dir.mkdir(parents=True, exist_ok=True)
 
     train_y = split_data["train"][1]
     if len(np.unique(train_y)) != 3:
-        raise RuntimeError(f"q={q}: training labels do not contain all 3 classes; refusing to train")
+        raise RuntimeError(f"{tag}: training labels do not contain all 3 classes; refusing to train")
 
     datasets = {}
     for split_name, part in parts.items():
@@ -351,7 +356,7 @@ def train_one_q(q: int, parts: dict, split_data: dict, args, root_out: Path, log
     best_state = None
     history = []
     start_time = time.time()
-    logger.log(f"q={q}: device={device}; batch={args.batch_size}; AMP={amp}; "
+    logger.log(f"{tag}: device={device}; batch={args.batch_size}; AMP={amp}; "
                f"train_windows={len(datasets['train']):,}; val_windows={len(datasets['val']):,}; "
                f"test_windows={len(datasets['day9']) + len(datasets['day10']):,}")
     if device.type == "cuda":
@@ -376,28 +381,28 @@ def train_one_q(q: int, parts: dict, split_data: dict, args, root_out: Path, log
             loss_sum += float(loss.detach().item()) * len(y)
             seen += len(y)
             if args.log_every and batch_idx % args.log_every == 0:
-                logger.log(f"q={q} epoch={epoch} batch={batch_idx}/{len(train_loader)} loss={loss.item():.5f}")
+                logger.log(f"{tag} epoch={epoch} batch={batch_idx}/{len(train_loader)} loss={loss.item():.5f}")
 
         val_metrics, _, _ = evaluate(model, eval_loaders["val"], device, amp)
         row = {"epoch": epoch, "train_loss": loss_sum / max(seen, 1),
                "val_macro_f1": val_metrics["macro_f1"], "val_mcc": val_metrics["mcc"]}
         history.append(row)
-        logger.log(f"q={q} epoch={epoch}/{args.epochs} train_loss={row['train_loss']:.6f} "
+        logger.log(f"{tag} epoch={epoch}/{args.epochs} train_loss={row['train_loss']:.6f} "
                    f"val_macro_f1={row['val_macro_f1']:.5f} val_mcc={row['val_mcc']:.5f}")
         if row["val_macro_f1"] > best_f1 + 1e-8:
             best_f1, best_epoch, stale = row["val_macro_f1"], epoch, 0
             best_state = copy.deepcopy(model.state_dict())
-            torch.save({"state_dict": best_state, "q": q, "seed": args.seed,
+            torch.save({"state_dict": best_state, **ckpt_meta, "seed": args.seed,
                         "best_epoch": best_epoch, "best_val_macro_f1": best_f1,
                         "class_map": CLASS_NAMES, "config": vars(args)}, run_dir / "best_deeplob.pt")
         else:
             stale += 1
             if stale >= args.patience:
-                logger.log(f"q={q}: early stopping after {epoch} epochs; best epoch={best_epoch}")
+                logger.log(f"{tag}: early stopping after {epoch} epochs; best epoch={best_epoch}")
                 break
 
     if best_state is None:
-        raise RuntimeError(f"q={q}: no best checkpoint was produced")
+        raise RuntimeError(f"{tag}: no best checkpoint was produced")
     model.load_state_dict(best_state)
     metrics_rows = []
     y_all, p_all = [], []
@@ -418,8 +423,7 @@ def train_one_q(q: int, parts: dict, split_data: dict, args, root_out: Path, log
     pd.DataFrame(history).to_csv(run_dir / "training_history.csv", index=False)
 
     summary = {
-        "q": q, "q_interpretation": {10: "all_past", 5: "half_past_half_future", 0: "all_future"}[q],
-        "horizon": args.horizon, "norm": args.norm,
+        **summary_head,
         "threshold_price_units": args.threshold_price_units,
         "zero_tolerance_relative": args.zero_tolerance,
         "seed": args.seed, "history": args.history, "levels": args.levels,
@@ -434,8 +438,16 @@ def train_one_q(q: int, parts: dict, split_data: dict, args, root_out: Path, log
     }
     (run_dir / "metrics.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     logger.log(json.dumps(summary, indent=2, default=str))
-    logger.log(f"q={q} checkpoint={run_dir / 'best_deeplob.pt'}")
+    logger.log(f"{tag} checkpoint={run_dir / 'best_deeplob.pt'}")
     return summary
+
+
+def train_one_q(q: int, parts: dict, split_data: dict, args, root_out: Path, logger: TeeLogger, device):
+    name = "all past" if q == 10 else "past + future" if q == 5 else "all future"
+    head = {"q": q, "q_interpretation": {10: "all_past", 5: "half_past_half_future", 0: "all_future"}[q],
+            "horizon": args.horizon, "norm": args.norm}
+    return train_one_run(f"q={q}", f"START q={q}: {name}", root_out / f"q{q}", {"q": q}, head,
+                         parts, split_data, args, logger, device)
 
 
 def make_combined_plots(summaries, output: Path, logger: TeeLogger):

@@ -16,31 +16,21 @@ Data split, normalisation, model and training loop are identical to run_rq3_loca
 from __future__ import annotations
 
 import argparse
-import copy
 import json
 import sys
-import time
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
-from sklearn.metrics import confusion_matrix
-from torch import nn
-from torch.utils.data import DataLoader
 
 from run_rq3_local import (
     CLASS_NAMES,
     ROOT,
-    DeepLOB,
     TeeLogger,
-    WindowDataset,
     ensure_prepared_data,
-    evaluate,
     load_raw_splits,
-    metric_dict,
-    proportions,
-    seed_everything,
+    train_one_run,
 )
 
 H = 10
@@ -134,121 +124,9 @@ def prepare_all_labels(parts: dict, args, label_dir: Path, logger: TeeLogger):
 
 
 def train_one_k(k: int, parts: dict, split_data: dict, args, root_out: Path, logger: TeeLogger, device):
-    seed_everything(args.seed)
-    logger.log("\n" + "=" * 76)
-    logger.log(f"START k={k}: all-past label over {k} rows, horizon h={H}")
-
-    run_dir = root_out / f"k{k}"
-    run_dir.mkdir(parents=True, exist_ok=True)
-
-    train_y = split_data["train"][1]
-    datasets = {name: WindowDataset(part["x"], split_data[name][0], split_data[name][1], args.history)
-                for name, part in parts.items()}
-    pin = device.type == "cuda"
-    generator = torch.Generator().manual_seed(args.seed)
-    train_loader = DataLoader(datasets["train"], batch_size=args.batch_size, shuffle=True,
-                              num_workers=0, pin_memory=pin, generator=generator, drop_last=False)
-    eval_loaders = {name: DataLoader(datasets[name], batch_size=args.batch_size * 2, shuffle=False,
-                                     num_workers=0, pin_memory=pin)
-                    for name in ("val", "day9", "day10")}
-
-    counts = np.bincount(train_y, minlength=3)
-    weights = len(train_y) / (3.0 * np.maximum(counts, 1))
-    weight_tensor = torch.tensor(weights, dtype=torch.float32, device=device)
-    model = DeepLOB(levels=args.levels, n_classes=3).to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
-    criterion = nn.CrossEntropyLoss(weight=weight_tensor)
-    amp = bool(device.type == "cuda" and not args.no_amp)
-    scaler = torch.amp.GradScaler("cuda", enabled=amp)
-
-    best_f1, best_epoch, stale = -1.0, 0, 0
-    best_state = None
-    history = []
-    start_time = time.time()
-    logger.log(f"k={k}: device={device}; batch={args.batch_size}; AMP={amp}; "
-               f"train_windows={len(datasets['train']):,}; val_windows={len(datasets['val']):,}; "
-               f"test_windows={len(datasets['day9']) + len(datasets['day10']):,}")
-    if device.type == "cuda":
-        torch.cuda.reset_peak_memory_stats(device)
-
-    for epoch in range(1, args.epochs + 1):
-        model.train()
-        loss_sum = 0.0
-        seen = 0
-        for batch_idx, (x, y) in enumerate(train_loader, start=1):
-            x = x.to(device, non_blocking=True)
-            y = y.to(device, non_blocking=True)
-            optimizer.zero_grad(set_to_none=True)
-            with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=amp):
-                logits = model(x)
-                loss = criterion(logits, y)
-            scaler.scale(loss).backward()
-            scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-            scaler.step(optimizer)
-            scaler.update()
-            loss_sum += float(loss.detach().item()) * len(y)
-            seen += len(y)
-            if args.log_every and batch_idx % args.log_every == 0:
-                logger.log(f"k={k} epoch={epoch} batch={batch_idx}/{len(train_loader)} loss={loss.item():.5f}")
-
-        val_metrics, _, _ = evaluate(model, eval_loaders["val"], device, amp)
-        row = {"epoch": epoch, "train_loss": loss_sum / max(seen, 1),
-               "val_macro_f1": val_metrics["macro_f1"], "val_mcc": val_metrics["mcc"]}
-        history.append(row)
-        logger.log(f"k={k} epoch={epoch}/{args.epochs} train_loss={row['train_loss']:.6f} "
-                   f"val_macro_f1={row['val_macro_f1']:.5f} val_mcc={row['val_mcc']:.5f}")
-        if row["val_macro_f1"] > best_f1 + 1e-8:
-            best_f1, best_epoch, stale = row["val_macro_f1"], epoch, 0
-            best_state = copy.deepcopy(model.state_dict())
-            torch.save({"state_dict": best_state, "k": k, "h": H, "seed": args.seed,
-                        "best_epoch": best_epoch, "best_val_macro_f1": best_f1,
-                        "class_map": CLASS_NAMES, "config": vars(args)}, run_dir / "best_deeplob.pt")
-        else:
-            stale += 1
-            if stale >= args.patience:
-                logger.log(f"k={k}: early stopping after {epoch} epochs; best epoch={best_epoch}")
-                break
-
-    if best_state is None:
-        raise RuntimeError(f"k={k}: no best checkpoint was produced")
-    model.load_state_dict(best_state)
-    metrics_rows = []
-    y_all, p_all = [], []
-    for split_name in ("val", "day9", "day10"):
-        metrics, yt, yp = evaluate(model, eval_loaders[split_name], device, amp)
-        metrics_rows.append({"split": split_name, **metrics,
-                             **proportions(yt, "true"), **proportions(yp, "pred")})
-        if split_name in ("day9", "day10"):
-            y_all.append(yt); p_all.append(yp)
-        cm = confusion_matrix(yt, yp, labels=[0, 1, 2])
-        pd.DataFrame(cm, index=["true_down", "true_flat", "true_up"],
-                     columns=["pred_down", "pred_flat", "pred_up"]).to_csv(run_dir / f"confusion_{split_name}.csv")
-    y_test, p_test = np.concatenate(y_all), np.concatenate(p_all)
-    test_metrics = metric_dict(y_test, p_test)
-    metrics_rows.append({"split": "test_day9_day10_combined", **test_metrics,
-                         **proportions(y_test, "true"), **proportions(p_test, "pred")})
-    pd.DataFrame(metrics_rows).to_csv(run_dir / "metrics_by_split.csv", index=False)
-    pd.DataFrame(history).to_csv(run_dir / "training_history.csv", index=False)
-
-    summary = {
-        "k": k, "h": H, "label": LABEL_NAME,
-        "threshold_price_units": args.threshold_price_units,
-        "zero_tolerance_relative": args.zero_tolerance,
-        "seed": args.seed, "history": args.history, "levels": args.levels,
-        "best_epoch": best_epoch, "best_val_macro_f1": best_f1,
-        **{f"test_{m}": v for m, v in test_metrics.items()},
-        **proportions(train_y, "train"), **proportions(split_data["val"][1], "val"),
-        **proportions(y_test, "test"), **proportions(p_test, "pred_test"),
-        "train_windows": len(train_y), "val_windows": len(split_data["val"][1]),
-        "test_windows": len(y_test), "runtime_seconds": time.time() - start_time,
-        "device": str(device), "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU",
-        "amp": amp, "peak_gpu_memory_mb": (torch.cuda.max_memory_allocated(device) / (1024**2) if device.type == "cuda" else 0.0),
-    }
-    (run_dir / "metrics.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
-    logger.log(json.dumps(summary, indent=2, default=str))
-    logger.log(f"k={k} checkpoint={run_dir / 'best_deeplob.pt'}")
-    return summary
+    return train_one_run(f"k={k}", f"START k={k}: all-past label over {k} rows, horizon h={H}",
+                         root_out / f"k{k}", {"k": k, "h": H}, {"k": k, "h": H, "label": LABEL_NAME},
+                         parts, split_data, args, logger, device)
 
 
 def make_combined_plots(summaries, output: Path, logger: TeeLogger):
