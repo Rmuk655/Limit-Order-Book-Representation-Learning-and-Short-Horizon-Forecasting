@@ -12,8 +12,7 @@ export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONPATH="$P
 P="nice -n 10 python3"
 PAT='python3 (reproduce_setup2|run_q2_fi2010|run_rq3|run_class_balance|lobster_transfer_combined|visualize_all_attributions)'
 
-echo "[$(date +%T)] waiting for run_seeds.sh stage 1"
-until grep -q "stage 1 done" logs/run_seeds.log 2>/dev/null; do sleep 60; done
+echo "[$(date +%T)] start: fills free slots (total python jobs <= $MAXJOBS) while run_seeds.sh runs"
 
 running () { pgrep -u "$USER" -f "$PAT" | wc -l; }
 launch () {  # $1=job name  $2=command string
