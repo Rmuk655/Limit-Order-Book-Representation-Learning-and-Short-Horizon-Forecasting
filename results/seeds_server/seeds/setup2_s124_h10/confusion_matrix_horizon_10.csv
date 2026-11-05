@@ -1,0 +1,4 @@
+,pred_down,pred_stationary,pred_up
+true_down,10886,8617,1624
+true_stationary,2365,93929,2308
+true_up,1225,8046,10488

@@ -1,0 +1,127 @@
+{
+  "fingerprint": {
+    "script_version": "class_balance_sensitivity_v1",
+    "condition": "flat_rare",
+    "seed": 1237,
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "optimizer": "Adam",
+    "lr_schedule": "constant",
+    "grad_clip_max_norm": 1.0,
+    "amp": true,
+    "history": 100,
+    "levels": 10,
+    "label": "all_past q=10 k=10",
+    "zero_tolerance": 1e-12,
+    "threshold_price_units": 0.0,
+    "class_map": {
+      "0": "down",
+      "1": "flat",
+      "2": "up"
+    },
+    "targets_by_name": {
+      "up": 0.475,
+      "flat": 0.05,
+      "down": 0.475
+    },
+    "omega": [
+      1.1860486202887606,
+      0.25119456995481626,
+      1.1861311239193084
+    ],
+    "train_counts": [
+      100637,
+      50018,
+      100630
+    ],
+    "split_sha": {
+      "train": "d6dbd91de205ab2dcfade9169ef96e96b6503cbaba3832380d7c1bbfb1bf200b",
+      "val": "e07765ba65895bf0ae34fba9fe3b102e2c4f6e07150c46fb5e0b9ca1643ba660",
+      "day9": "e4fb64b0aa382c23801d768bf6d34c8f4dfb8265c61d49343ff28f9e94b0cfae",
+      "day10": "2a320091adf4ca035124b1f596fcf0d05f553097f9162d27b4bbb3d282bf7e7c"
+    },
+    "test_sha": "45b40523a60fd3174d168506f92d2577b0809f54228bcd38658a8b0a2b6631e9",
+    "data_sha": "eb86cb7fd4b99f8e466e18aebf2674ad3e98eb571b7911f2989114604565ad7e",
+    "label_fn_sha": "f601803a30f3041c2ecbe1c396b8d2ef9cc83b894b290f31bd88c494ad58ec47",
+    "checkpoint": "final epoch (no best-epoch selection)"
+  },
+  "weights": {
+    "counts": [
+      100637,
+      50018,
+      100630
+    ],
+    "p": [
+      0.4004894840519729,
+      0.19904888871202023,
+      0.4004616272360069
+    ],
+    "q": [
+      0.475,
+      0.05,
+      0.475
+    ],
+    "omega": [
+      1.1860486202887606,
+      0.25119456995481626,
+      1.1861311239193084
+    ],
+    "p_times_omega": [
+      0.47500000000000003,
+      0.05,
+      0.47500000000000003
+    ]
+  },
+  "split_counts": [
+    {
+      "split": "train",
+      "n": 251285,
+      "down_count": 100637,
+      "flat_count": 50018,
+      "up_count": 100630,
+      "down_prop": 0.4004894840519729,
+      "flat_prop": 0.19904888871202023,
+      "up_prop": 0.4004616272360069
+    },
+    {
+      "split": "val",
+      "n": 54983,
+      "down_count": 18021,
+      "flat_count": 21216,
+      "up_count": 15746,
+      "down_prop": 0.3277558518087409,
+      "flat_prop": 0.38586472182310894,
+      "up_prop": 0.28637942636815017
+    },
+    {
+      "split": "day9",
+      "n": 51677,
+      "down_count": 17199,
+      "flat_count": 17419,
+      "up_count": 17059,
+      "down_prop": 0.33281730750624067,
+      "flat_prop": 0.337074520579755,
+      "up_prop": 0.3301081719140043
+    },
+    {
+      "split": "day10",
+      "n": 31442,
+      "down_count": 12109,
+      "flat_count": 8651,
+      "up_count": 10682,
+      "down_prop": 0.3851218115895935,
+      "flat_prop": 0.27514153043699513,
+      "up_prop": 0.33973665797341135
+    }
+  ],
+  "init_weights_sha256": "d84fe88a20ec97fd806f77a011ebc255a80977a0537c33ebcc7962d0fe566cd5",
+  "batch_order_sha256": "c3351f575add633f957059d37f0d715d1ca7f539464ee1ec4ed444e33656a17b",
+  "test_sample_ids_sha256": "45b40523a60fd3174d168506f92d2577b0809f54228bcd38658a8b0a2b6631e9",
+  "optimizer_steps": 39265,
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A5000",
+  "runtime_seconds": 1048.8722279071808,
+  "finished": "2026-11-05T21:31:52",
+  "note": "Targets change effective loss contributions, not dataset class counts."
+}

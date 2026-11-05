@@ -1,0 +1,6 @@
+ticker,raw_orderbook_rows,sampled_rows_before_filtering,sampled_valid_rows,valid_coverage_after_sampling,first_valid_original_row,last_valid_original_row,price_min_dollars,price_max_dollars,source_train_file,calibration_method
+AAPL,400391,40039,40039,1.0,9,400389,577.3400268554688,588.3499755859375,/data/cs24btech11036/lob/data/processed/Train_Dst_NoAuction_DecPre_CF_7.npy,groupwise_mean_std_match
+AMZN,269748,26974,26974,1.0,9,269739,220.38999938964844,229.42999267578125,/data/cs24btech11036/lob/data/processed/Train_Dst_NoAuction_DecPre_CF_7.npy,groupwise_mean_std_match
+GOOG,147916,14791,14791,1.0,9,147909,563.469970703125,589.260009765625,/data/cs24btech11036/lob/data/processed/Train_Dst_NoAuction_DecPre_CF_7.npy,groupwise_mean_std_match
+INTC,624040,62404,62404,1.0,9,624039,26.520000457763672,27.690000534057617,/data/cs24btech11036/lob/data/processed/Train_Dst_NoAuction_DecPre_CF_7.npy,groupwise_mean_std_match
+MSFT,668765,66876,66876,1.0,9,668759,29.969999313354492,31.239999771118164,/data/cs24btech11036/lob/data/processed/Train_Dst_NoAuction_DecPre_CF_7.npy,groupwise_mean_std_match
