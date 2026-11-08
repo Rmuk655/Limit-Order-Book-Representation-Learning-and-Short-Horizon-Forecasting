@@ -74,6 +74,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--grid", required=True)
     ap.add_argument("--loso", required=True)
+    ap.add_argument("--loso-norm", default=None, help="per-stock normalised LOSO folder (run_loso_norm.py output)")
     ap.add_argument("--out", default="results/tables")
     a = ap.parse_args()
     out = ROOT / a.out
@@ -128,6 +129,19 @@ def main():
                  ms([x["macro_f1"] for x in allv]), ms([x["nll"] for x in allv])])
     (out / "loso_summary.md").write_text("# Leave-one-stock-out (train and validate on 4 stocks, test on the 5th)\n\n" +
                                          md_table(["Held-out stock", "Seeds", "Accuracy", "Balanced acc.", "Macro-F1", "NLL"], rows) + "\n")
+    if a.loso_norm:
+        def per_stock(d):
+            g = defaultdict(list)
+            for f in sorted((ROOT / d).glob("fold*/result.json")):
+                r = json.loads(f.read_text())
+                g[r["held_out_stock"]].append(r)
+            return g
+        old, new = per_stock(a.loso), per_stock(a.loso_norm)
+        rows = [[s, ms([x["accuracy"] for x in old[s]]), ms([x["accuracy"] for x in new[s]]),
+                 ms([x["macro_f1"] for x in old[s]]), ms([x["macro_f1"] for x in new[s]])] for s in sorted(new)]
+        (out / "loso_norm_comparison.md").write_text(
+            "# LOSO: DecPre inputs vs per-stock normalised inputs (mean ± std over seeds)\n\n" +
+            md_table(["Held-out stock", "Acc. original", "Acc. per-stock norm", "Macro-F1 original", "Macro-F1 per-stock norm"], rows) + "\n")
     diag = sorted((ROOT / "results/loso_diag").glob("fold*/diagnose.json"))
     if diag:
         rows = []

@@ -1,0 +1,23 @@
+{
+  "n_test": 6111,
+  "accuracy": 0.8615611192930781,
+  "balanced_accuracy": 0.6930635192908731,
+  "macro_f1": 0.7169204355711051,
+  "nll": 0.3875146215930728,
+  "class_0_fraction": 0.48208149239077075,
+  "class_1_fraction": 0.06365570283096056,
+  "class_2_fraction": 0.4542628047782687,
+  "held_out_stock": 0,
+  "seed": 125,
+  "best_epoch": 10,
+  "best_val_loss": 0.36567297527070364,
+  "n_train": 184734,
+  "minutes": 30.335828336079917,
+  "T": 100,
+  "horizon_index": 4,
+  "lr": 0.0001,
+  "batch_size": 64,
+  "patience": 5,
+  "epochs": 30,
+  "norm": "stock"
+}
