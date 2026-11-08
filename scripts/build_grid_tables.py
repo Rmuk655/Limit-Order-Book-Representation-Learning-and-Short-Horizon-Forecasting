@@ -128,6 +128,18 @@ def main():
                  ms([x["macro_f1"] for x in allv]), ms([x["nll"] for x in allv])])
     (out / "loso_summary.md").write_text("# Leave-one-stock-out (train and validate on 4 stocks, test on the 5th)\n\n" +
                                          md_table(["Held-out stock", "Seeds", "Accuracy", "Balanced acc.", "Macro-F1", "NLL"], rows) + "\n")
+    diag = sorted((ROOT / "results/loso_diag").glob("fold*/diagnose.json"))
+    if diag:
+        rows = []
+        for f in diag:
+            d = json.loads(f.read_text())
+            t, v, fs = d["test_heldout"], d["val_train_stocks"], d["feature_shift"]
+            rows.append([d["fold"], d["seed"], f"{t['accuracy']:.3f}", t["true_fraction"], t["predicted_fraction"], t["recall_per_class"],
+                         f"{v['accuracy']:.3f}", f"{fs['mean_abs_shift_in_train_std']:.2f}", f"{fs['std_ratio_test_over_train_median']:.2f}"])
+        (out / "loso_diagnostics.md").write_text(
+            "# LOSO diagnostics (retrained folds, classes: down / flat / up)\n\n" +
+            md_table(["Held-out stock", "Seed", "Test acc.", "True mix", "Predicted mix", "Recall per class", "Val acc. (4 train stocks)",
+                      "Mean feature shift (train std)", "Test/train std ratio"], rows) + "\n")
     print(f"grid runs {len(runs)}, settings {len(summary)}, loso runs {len(loso)} -> {out}")
 
 

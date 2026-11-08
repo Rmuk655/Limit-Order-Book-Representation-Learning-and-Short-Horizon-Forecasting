@@ -13,17 +13,7 @@ on:
         required: false
         default: "20"
         type: string
-  push:
-    branches:
-      - main
-      - experiment/rq3-label-shift-threshold
-    paths:
-      - "scripts/experiment_rq3_labels.py"
-      - ".github/workflows/rq3-label-shift-threshold.yml"
-      - "src/lobrl/models.py"
-      - "src/lobrl/data.py"
-      - "scripts/download_data.py"
-      - "scripts/prepare_fi2010.py"
+  # The push trigger was removed on purpose (2026-11-08): this workflow now runs only when started by hand.
 
 permissions:
   contents: read
