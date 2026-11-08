@@ -1,0 +1,6 @@
+PASS header is ID,Label
+PASS 227783 data rows
+PASS ID order equals sample.csv
+PASS train IDs carry train.csv labels
+PASS row count equals out/submission_va4d2b69nr_1seeds_FULLFORMAT.csv
+PASS ID order equals out/submission_va4d2b69nr_1seeds_FULLFORMAT.csv

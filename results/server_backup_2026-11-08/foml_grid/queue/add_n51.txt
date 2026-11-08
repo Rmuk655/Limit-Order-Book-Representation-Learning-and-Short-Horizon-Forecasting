@@ -1,0 +1,10 @@
+s101_uf0|./n50_beam_ck ext/data/n51u_split101_trn0.tsv ext/data/n51u_split101_fold0.tsv ext/n50/split101_uf0 64 10 1 10 0 26 && echo DONE
+s101_uf1|./n50_beam_ck ext/data/n51u_split101_trn1.tsv ext/data/n51u_split101_fold1.tsv ext/n50/split101_uf1 64 10 1 10 0 26 && echo DONE
+s101_uf2|./n50_beam_ck ext/data/n51u_split101_trn2.tsv ext/data/n51u_split101_fold2.tsv ext/n50/split101_uf2 64 10 1 10 0 26 && echo DONE
+s101_uf3|./n50_beam_ck ext/data/n51u_split101_trn3.tsv ext/data/n51u_split101_fold3.tsv ext/n50/split101_uf3 64 10 1 10 0 26 && echo DONE
+s101_uf4|./n50_beam_ck ext/data/n51u_split101_trn4.tsv ext/data/n51u_split101_fold4.tsv ext/n50/split101_uf4 64 10 1 10 0 26 && echo DONE
+s101_urb64s1|./n50_beam_ck ext/data/n50ur_split101_fit.tsv ext/data/n50ur_split101_target.tsv ext/n50/split101_urb64s1 64 10 1 10 0 26 && echo DONE
+full_ub64s1|./n50_beam_ck ext/data/n50u_full_fit.tsv ext/data/n50u_full_target.tsv ext/n50/full_ub64s1 64 10 1 10 0 26 && echo DONE
+full_uf0|./n50_beam_ck ext/data/n51u_full_trn0.tsv ext/data/n51u_full_fold0.tsv ext/n50/full_uf0 64 10 1 10 0 26 && echo DONE
+full_uf1|./n50_beam_ck ext/data/n51u_full_trn1.tsv ext/data/n51u_full_fold1.tsv ext/n50/full_uf1 64 10 1 10 0 26 && echo DONE
+full_urb64s1|./n50_beam_ck ext/data/n50ur_full_fit.tsv ext/data/n50ur_full_target.tsv ext/n50/full_urb64s1 64 10 1 10 0 26 && echo DONE

@@ -1,0 +1,2 @@
+s101_g3b64s1|./n50_beam_ck ext/data/n50g3_split101_fit.tsv ext/data/n50g3_split101_target.tsv ext/n50/split101_g3b64s1 64 10 1 10 0 26 && echo DONE
+s101_g3rb64s1|./n50_beam_ck ext/data/n50g3r_split101_fit.tsv ext/data/n50g3r_split101_target.tsv ext/n50/split101_g3rb64s1 64 10 1 10 0 26 && echo DONE

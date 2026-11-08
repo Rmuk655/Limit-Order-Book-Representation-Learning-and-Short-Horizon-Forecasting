@@ -1,0 +1,2 @@
+full_g3b64s1|./n50_beam_ck ext/data/n50g3_full_fit.tsv ext/data/n50g3_full_target.tsv ext/n50/full_g3b64s1 64 10 1 10 0 26 && echo DONE
+full_g3rb64s1|./n50_beam_ck ext/data/n50g3r_full_fit.tsv ext/data/n50g3r_full_target.tsv ext/n50/full_g3rb64s1 64 10 1 10 0 26 && echo DONE

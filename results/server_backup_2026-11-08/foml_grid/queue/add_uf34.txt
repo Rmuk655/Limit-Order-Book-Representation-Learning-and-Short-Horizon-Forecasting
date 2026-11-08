@@ -1,0 +1,2 @@
+full_uf3|./n50_beam_ck ext/data/n51u_full_trn3.tsv ext/data/n51u_full_fold3.tsv ext/n50/full_uf3 64 10 1 10 0 26 && echo DONE
+full_uf4|./n50_beam_ck ext/data/n51u_full_trn4.tsv ext/data/n51u_full_fold4.tsv ext/n50/full_uf4 64 10 1 10 0 26 && echo DONE

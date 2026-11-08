@@ -1,0 +1,28 @@
+{
+  "k_values_order": [
+    5,
+    10,
+    20,
+    50
+  ],
+  "h": 50,
+  "class_map": {
+    "0": "down",
+    "1": "flat",
+    "2": "up"
+  },
+  "formula": "t=e+h; mean(mid[t-k+1 .. t]) / mid[t] - 1",
+  "input": "past-only DeepLOB history window of 100 rows ending at e",
+  "split": "days1-7 train, day8 validation, days9-10 test; stock/day segments isolated",
+  "normalization": "per-feature z-score fitted on days1-7 only",
+  "threshold_price_units": 0.0,
+  "zero_tolerance_relative": 1e-12,
+  "best_checkpoint": "highest validation macro-F1",
+  "seed": 1236,
+  "epochs": 20,
+  "patience": 5,
+  "batch_size": 32,
+  "learning_rate": 0.0001,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA RTX A5000"
+}

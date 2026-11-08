@@ -1,0 +1,177 @@
+SETUP train 12439 fit 11439 dev 1000 devtok 16843
+A dupgroups 417 sents_in_groups 1215 extra_copies 798 tokens_in_groups 9247 mean_len_dup 9.6331 mean_len_train 16.2946
+A dup 1-3 groups 174 group_tokens 330 pair_LASagree 0.9976 pair_headagree 0.9976 pair_relagree 0.9976 maj_share 0.9966 groups_all_identical 0.9943
+A dup 4-6 groups 48 group_tokens 233 pair_LASagree 1.0 pair_headagree 1.0 pair_relagree 1.0 maj_share 1.0 groups_all_identical 1.0
+A dup 7-10 groups 59 group_tokens 507 pair_LASagree 0.9941 pair_headagree 1.0 pair_relagree 0.9941 maj_share 0.9973 groups_all_identical 0.9492
+A dup 11-20 groups 78 group_tokens 1229 pair_LASagree 0.9928 pair_headagree 0.9934 pair_relagree 0.9953 maj_share 0.9964 groups_all_identical 0.9359
+A dup 21+ groups 58 group_tokens 1718 pair_LASagree 0.9942 pair_headagree 0.9988 pair_relagree 0.9953 maj_share 0.9973 groups_all_identical 0.8621
+A dup ALL groups 417 group_tokens 4017 pair_LASagree 0.9944 pair_headagree 0.9973 pair_relagree 0.9956 maj_share 0.9971 groups_all_identical 0.9592
+A dev_exact_copy_in_fit sents 104 tokens 1001 copyLAS 0.998
+A neardup(n>=5,1 token differs) pairs 27 sents 43 agree_other_tokens 0.9961 agree_changed_token 0.9259 head_agree_all 1.0 by_len {'5-10': (125, 0.992), '11-20': (17, 1.0), '21+': (112, 1.0)}
+B insample window 1 full [thr,coverage,maj_share,entropy_bits] [(2, 0.9496, 0.3877, 2.7693), (5, 0.8752, 0.3747, 2.9109), (20, 0.7405, 0.3745, 3.0122)]
+B insample window 1 rel [thr,coverage,maj_share,entropy_bits] [(2, 0.9496, 0.708, 1.1354), (5, 0.8752, 0.7138, 1.1577), (20, 0.7405, 0.7498, 1.0601)]
+B insample window 1 head [thr,coverage,maj_share,entropy_bits] [(2, 0.9496, 0.4312, 2.3906), (5, 0.8752, 0.4186, 2.5074), (20, 0.7405, 0.4159, 2.59)]
+B insample window 3 full [thr,coverage,maj_share,entropy_bits] [(2, 0.2342, 0.6897, 0.9474), (5, 0.0865, 0.565, 1.6415), (20, 0.0238, 0.4513, 2.3849)]
+B insample window 3 rel [thr,coverage,maj_share,entropy_bits] [(2, 0.2342, 0.9228, 0.2088), (5, 0.0865, 0.9236, 0.2651), (20, 0.0238, 0.9343, 0.2559)]
+B insample window 3 head [thr,coverage,maj_share,entropy_bits] [(2, 0.2342, 0.7057, 0.8939), (5, 0.0865, 0.5839, 1.5514), (20, 0.0238, 0.469, 2.2658)]
+B insample window 5 full [thr,coverage,maj_share,entropy_bits] [(2, 0.0476, 0.8216, 0.4583), (5, 0.0083, 0.7122, 1.002), (20, 0.0007, 0.7185, 1.2531)]
+B insample window 5 rel [thr,coverage,maj_share,entropy_bits] [(2, 0.0476, 0.9783, 0.0512), (5, 0.0083, 0.9786, 0.0668), (20, 0.0007, 0.9852, 0.0695)]
+B insample window 5 head [thr,coverage,maj_share,entropy_bits] [(2, 0.0476, 0.8281, 0.4417), (5, 0.0083, 0.7226, 0.9668), (20, 0.0007, 0.7333, 1.1886)]
+B insample window 7 full [thr,coverage,maj_share,entropy_bits] [(2, 0.0745, 0.3348, 4.1265), (5, 0.0599, 0.1961, 5.0853), (20, 0.059, 0.1867, 5.1534)]
+B lookup fit->dev window 1 coverage 0.9468 acc_on_covered 0.3466
+B lookup fit->dev window 3 coverage 0.2775 acc_on_covered 0.6282
+B lookup fit->dev window 5 coverage 0.1071 acc_on_covered 0.8869
+B backoff 5g>3g>word on IV tokens 15947 acc 0.4314
+C duplicate srv:stackrel_0 = srv:dynst3_11
+C duplicate lap:dyn_11 = srv:dyn_11
+C duplicate lap:dynbase_23 = srv:dynbase_23
+C duplicate lap:dynbase_37 = srv:dynbase_37
+C duplicate lap:dynbase_47 = srv:dynbase_47
+C duplicate lap:dynmiram3_11 = lap:dynmira_11
+C duplicate lap:dynnm_11 = srv:dynnm_11
+C duplicate lap:dynnm_37 = srv:dynnm_37
+C duplicate lap:dynnm_59 = srv:dynnm_59
+C duplicate lap:dynprune1_11 = srv:dyn_11
+C loadfail lap:graph_11 ModuleNotFoundError("No module named 'numpy._core'")
+C loadfail lap:nn_0 ModuleNotFoundError("No module named 'numpy._core'")
+C duplicate lap:stackf_11 = srv:stackf_11
+C duplicate lap:stackfnm_11 = srv:stackfnm_11
+C duplicate lap:stackfnm_23 = srv:stackfnm_23
+C duplicate lap:stackfnm_37 = srv:stackfnm_37
+C loadfail lap:stackrel_0 ModuleNotFoundError("No module named 'numpy._core'")
+C loadfail lap:stackrelpn_0 ModuleNotFoundError("No module named 'numpy._core'")
+C score srv:nn_zc_0 0.8498 0.8138
+C score srv:stackfnmzrelzc_0 0.8486 0.8127
+C score srv:nn_relz_0 0.8491 0.8119
+C score srv:stackfnmz_11 0.8497 0.8116
+C score srv:stackfnmzrelz_0 0.8486 0.8113
+C score srv:nn_stackfnmz_0 0.8491 0.8111
+C score srv:stackfnmzc_11 0.847 0.8103
+C score srv:stackfnmzE_11 0.8484 0.8098
+C score srv:stackfnmzrel_0 0.8475 0.8096
+C score srv:nn_stackfnm_0 0.846 0.8087
+C score srv:stackfnmz_73 0.8468 0.8087
+C score srv:stackfnmz_59 0.8467 0.8081
+C score srv:stackfnmz_41 0.8469 0.8081
+C score srv:stackfnmzzt_11 0.8466 0.808
+C score srv:stackfnmz_53 0.8458 0.8078
+C score srv:stackfnmrel_0 0.8449 0.8076
+C score srv:stackfnmz_71 0.8464 0.8075
+C score srv:stack3_11 0.846 0.8074
+C score srv:stackfnmt_11 0.8462 0.8069
+C score srv:stackfnmz_61 0.8449 0.8067
+C score srv:stackfnm_11 0.8456 0.806
+C score srv:stackfnm_37 0.8449 0.8058
+C score srv:stackfnmz_37 0.8451 0.8057
+C score srv:stackfnmz_23 0.8443 0.8054
+C score srv:stackf_11 0.8436 0.8053
+C score srv:stackfnmz_67 0.8431 0.8053
+C score srv:stackfnm1_11 0.8441 0.8052
+C score srv:stackfnmzt_11 0.8434 0.8052
+C score srv:stackfnmz3_11 0.8449 0.8051
+C score srv:stackfnmz_79 0.8445 0.8051
+C score lap:stackfreat_0 0.8438 0.805
+C score srv:dynzt_11 0.8431 0.805
+C score srv:stackfnm_23 0.8439 0.8047
+C score srv:stackfnmzz_11 0.8426 0.8045
+C score srv:stackfnmz_47 0.8439 0.8044
+C score lap:dynst1_11 0.8408 0.804
+C score srv:dynst3_11 0.8408 0.8037
+C score srv:graph2_11 0.8422 0.8035
+C score lap:stack_23 0.8429 0.8027
+C score lap:stack_11 0.8412 0.8018
+C score srv:dynnm_59 0.8409 0.8015
+C score lap:dynst2f_11 0.8398 0.8008
+C score srv:dynz_11 0.8393 0.8006
+C score lap:dynf_11 0.8398 0.8006
+C score lap:stack_37 0.8399 0.8005
+C score lap:dynnm_23 0.8405 0.8
+C score srv:dynnm_37 0.8405 0.7999
+C score lap:pp_11 0.8389 0.7997
+C score srv:dyng3_11 0.8404 0.7995
+C score srv:dynbase_37 0.838 0.7991
+C score srv:dyn_11 0.8387 0.7987
+C score lap:dynmira_11 0.839 0.7983
+C score srv:dyng4_11 0.8387 0.7983
+C score srv:dyng1_11 0.8385 0.7981
+C score srv:dyng7_11 0.8374 0.7981
+C score srv:dynbase_47 0.8363 0.7979
+C score srv:dynnm_11 0.8386 0.7978
+C score lap:dynprune2_11 0.838 0.7978
+C score lap:dynprune3_11 0.8377 0.7974
+C score srv:dyng2_11 0.8382 0.7968
+C score lap:dyn9_11 0.8358 0.7968
+C score srv:dynbase_23 0.8363 0.7964
+C score srv:dyng8_11 0.8355 0.7954
+C score srv:dyng6_11 0.8355 0.7946
+C score srv:dyng5_11 0.8333 0.7944
+C score lap:dynprune5_11 0.8348 0.7943
+C score lap:dynprune10_11 0.8298 0.7893
+C score lap:dynfix_0 0.829 0.7886
+C score lap:static_11 0.8259 0.7839
+C score lap:hyb_11 0.823 0.779
+C score lap:beam_11 0.8104 0.7686
+C FINAL srv:nn_zc_0 (0.8497892299471591, 0.8138098913495221)
+D FINAL errors 3136 of 16843 label_only_errors 606 head_errors 2530
+D OOV(exact) tokens 896 share 0.0532 FINAL_LAS 0.6641 UAS 0.7321 errors 301 share_of_errors 0.096
+D IV(exact) tokens 15947 share 0.9468 FINAL_LAS 0.8222 UAS 0.8564 errors 2835 share_of_errors 0.904
+D OOV(lower) tokens 688 share 0.0408 FINAL_LAS 0.6715 UAS 0.7398 errors 226 share_of_errors 0.0721
+D tag_correct tokens 13583 share 0.8064 FINAL_LAS 0.9142 UAS 0.9194 errors 1166 share_of_errors 0.3718
+D tag_wrong tokens 3260 share 0.1936 FINAL_LAS 0.3957 UAS 0.5598 errors 1970 share_of_errors 0.6282
+D tag&headtag_correct tokens 8050 share 0.4779 FINAL_LAS 0.9573 UAS 0.9604 errors 344 share_of_errors 0.1097
+D tag_or_headtag_wrong tokens 8793 share 0.5221 FINAL_LAS 0.6825 UAS 0.7485 errors 2792 share_of_errors 0.8903
+D IV&tag&headtag_correct tokens 7734 share 0.4592 FINAL_LAS 0.9588 UAS 0.9617 errors 319 share_of_errors 0.1017
+D nonproj_arc tokens 26 share 0.0015 FINAL_LAS 0.0769 UAS 0.0769 errors 24 share_of_errors 0.0077
+D lifted(projectivization) tokens 26 share 0.0015 FINAL_LAS 0.0769 UAS 0.0769 errors 24 share_of_errors 0.0077
+D sentlen1-10 tokens 1954 share 0.116 FINAL_LAS 0.8639 UAS 0.8915 errors 266 share_of_errors 0.0848
+D sentlen11-20 tokens 4888 share 0.2902 FINAL_LAS 0.8369 UAS 0.8705 errors 797 share_of_errors 0.2541
+D sentlen21-30 tokens 4207 share 0.2498 FINAL_LAS 0.8075 UAS 0.8441 errors 810 share_of_errors 0.2583
+D sentlen31-40 tokens 3160 share 0.1876 FINAL_LAS 0.7968 UAS 0.831 errors 642 share_of_errors 0.2047
+D sentlen41-60 tokens 1684 share 0.1 FINAL_LAS 0.7933 UAS 0.8379 errors 348 share_of_errors 0.111
+D sentlen61-999 tokens 950 share 0.0564 FINAL_LAS 0.7126 UAS 0.7663 errors 273 share_of_errors 0.0871
+D dist>7 tokens 1428 share 0.0848 FINAL_LAS 0.6296 UAS 0.6576 errors 529 share_of_errors 0.1687
+D rare_rel(fit<200) tokens 82 share 0.0049 FINAL_LAS 0.6098 UAS 0.6951 errors 32 share_of_errors 0.0102
+D exact_copy_sents tokens 1001 share 0.0594 FINAL_LAS 0.994 UAS 0.995 errors 6 share_of_errors 0.0019
+D gold_nonproj_sents 24 FINAL_nonproj_arcs 30
+D gold_root_count!=1 0 FINAL_root!=1 0
+D tag_acc_dev 0.8064
+D class_PP tokens 1279 share 0.0759 FINAL_LAS 0.7115 UAS 0.7662 errors 369 share_of_errors 0.1177
+D class_clausal tokens 1162 share 0.069 FINAL_LAS 0.6196 UAS 0.7418 errors 442 share_of_errors 0.1409
+D class_coord tokens 1284 share 0.0762 FINAL_LAS 0.7227 UAS 0.7352 errors 356 share_of_errors 0.1135
+D class_core-arg tokens 2297 share 0.1364 FINAL_LAS 0.8502 UAS 0.8964 errors 344 share_of_errors 0.1097
+D class_function tokens 4333 share 0.2573 FINAL_LAS 0.9185 UAS 0.9363 errors 353 share_of_errors 0.1126
+D class_modifier tokens 2250 share 0.1336 FINAL_LAS 0.8076 UAS 0.852 errors 433 share_of_errors 0.1381
+D class_mwe/compound tokens 915 share 0.0543 FINAL_LAS 0.7421 UAS 0.7945 errors 236 share_of_errors 0.0753
+D class_obl/nmod-bare tokens 208 share 0.0123 FINAL_LAS 0.625 UAS 0.7692 errors 78 share_of_errors 0.0249
+D class_odd tokens 150 share 0.0089 FINAL_LAS 0.7133 UAS 0.7733 errors 43 share_of_errors 0.0137
+D class_other tokens 27 share 0.0016 FINAL_LAS 0.6667 UAS 0.7407 errors 9 share_of_errors 0.0029
+D class_punct tokens 1938 share 0.1151 FINAL_LAS 0.8148 UAS 0.8179 errors 359 share_of_errors 0.1145
+D class_root tokens 1000 share 0.0594 FINAL_LAS 0.886 UAS 0.886 errors 114 share_of_errors 0.0364
+E pool ALL size 71 tok_oracle_LAS 0.9105 tok_oracle_UAS 0.9381 sent_oracle_LAS 0.8776 hard 1508 0.0895 fixable 1628 0.0967 fixable_by_>=half 140 hard_no_head_anywhere 1043
+E ALL hard by_class(count,share_of_FINAL_errors_in_class) [('modifier', 239, 0.552), ('clausal', 225, 0.509), ('function', 194, 0.5496), ('core-arg', 167, 0.4855), ('PP', 152, 0.4119), ('coord', 145, 0.4073), ('punct', 136, 0.3788), ('mwe/compound', 127, 0.5381), ('obl/nmod-bare', 48, 0.6154), ('odd', 34, 0.7907), ('root', 34, 0.2982), ('other', 7, 0.7778)]
+E ALL hard top_rels [('punct', 136), ('conj', 107), ('advmod', 98), ('obl', 86), ('nsubj', 85), ('compound', 82), ('amod', 72), ('case', 72), ('nmod', 68), ('advcl', 63), ('obj', 50), ('parataxis', 46), ('appos', 44), ('det', 42)]
+E ALL hard attrs headwrong 1199 oov 159 tagwrong 1082 tag_or_headtag_wrong 1416 nonproj 22 dist>7 254 sentlen>40 292
+E ALL fixable by_class(count,share_of_FINAL_errors_in_class) [('punct', 223, 0.6212), ('clausal', 217, 0.491), ('PP', 217, 0.5881), ('coord', 211, 0.5927), ('modifier', 194, 0.448), ('core-arg', 177, 0.5145), ('function', 159, 0.4504), ('mwe/compound', 109, 0.4619), ('root', 80, 0.7018), ('obl/nmod-bare', 30, 0.3846), ('odd', 9, 0.2093), ('other', 2, 0.2222)]
+E ALL fixable top_rels [('punct', 223), ('conj', 165), ('obl', 107), ('nmod', 105), ('root', 80), ('advmod', 79), ('nsubj', 76), ('compound', 76), ('amod', 73), ('obj', 71), ('case', 58), ('advcl', 57), ('cc', 46), ('acl:relcl', 36)]
+E ALL fixable attrs headwrong 1331 oov 142 tagwrong 888 tag_or_headtag_wrong 1376 nonproj 2 dist>7 275 sentlen>40 329
+E pool DIV size 19 tok_oracle_LAS 0.8867 tok_oracle_UAS 0.9201 sent_oracle_LAS 0.8592 hard 1909 0.1133 fixable 1227 0.0728 fixable_by_>=half 71 hard_no_head_anywhere 1345
+E DIV hard by_class(count,share_of_FINAL_errors_in_class) [('modifier', 294, 0.679), ('clausal', 274, 0.6199), ('function', 240, 0.6799), ('core-arg', 216, 0.6279), ('punct', 199, 0.5543), ('PP', 194, 0.5257), ('coord', 183, 0.514), ('mwe/compound', 155, 0.6568), ('obl/nmod-bare', 58, 0.7436), ('root', 50, 0.4386), ('odd', 37, 0.8605), ('other', 9, 1.0)]
+E DIV hard top_rels [('punct', 199), ('conj', 134), ('advmod', 116), ('nsubj', 108), ('obl', 105), ('amod', 97), ('compound', 96), ('case', 89), ('nmod', 89), ('advcl', 78), ('obj', 63), ('parataxis', 54), ('appos', 50), ('root', 50)]
+E DIV hard attrs headwrong 1512 oov 195 tagwrong 1344 tag_or_headtag_wrong 1783 nonproj 23 dist>7 311 sentlen>40 362
+E DIV fixable by_class(count,share_of_FINAL_errors_in_class) [('PP', 175, 0.4743), ('coord', 173, 0.486), ('clausal', 168, 0.3801), ('punct', 160, 0.4457), ('modifier', 139, 0.321), ('core-arg', 128, 0.3721), ('function', 113, 0.3201), ('mwe/compound', 81, 0.3432), ('root', 64, 0.5614), ('obl/nmod-bare', 20, 0.2564), ('odd', 6, 0.1395)]
+E DIV fixable top_rels [('punct', 160), ('conj', 138), ('obl', 88), ('nmod', 84), ('root', 64), ('compound', 62), ('advmod', 61), ('obj', 58), ('nsubj', 53), ('amod', 48), ('advcl', 42), ('case', 41), ('cc', 35), ('acl:relcl', 29)]
+E DIV fixable attrs headwrong 1018 oov 106 tagwrong 626 tag_or_headtag_wrong 1009 nonproj 1 dist>7 218 sentlen>40 259
+E pool STRONG>=.79 size 66 tok_oracle_LAS 0.9022 tok_oracle_UAS 0.9298 sent_oracle_LAS 0.8738 hard 1648 0.0978 fixable 1488 0.0883 fixable_by_>=half 141 hard_no_head_anywhere 1183
+E pool SEEDS12 size 12 tok_oracle_LAS 0.8498 tok_oracle_UAS 0.8834 sent_oracle_LAS 0.8393 hard 2530 0.1502 fixable 606 0.036 fixable_by_>=half 97 hard_no_head_anywhere 1964
+E pool FINAL+graph2 size 2 tok_oracle_LAS 0.8382 tok_oracle_UAS 0.8745 sent_oracle_LAS 0.8285 hard 2726 0.1618 fixable 410 0.0243 fixable_by_>=half 410 hard_no_head_anywhere 2114
+E seeds_all_agree tokens 14720 0.874 FINAL_LAS_there 0.877 errors_there 1810 | disagree tokens 2123 FINAL_LAS_there 0.3754 errors_there 1326
+E FINAL_vs_graph2 both_right 13124 FINAL_only 583 graph2_only 410 both_wrong 2726
+F s1 folds(80%fit) [(0.8192, 0.7752), (0.8165, 0.7769), (0.8275, 0.7859), (0.8208, 0.7819), (0.8266, 0.7858)] meanLAS 0.7811 | dev(100%fit) dyn_11 [(0.8387, 0.7987)]
+F s1nm folds(80%fit) [(0.8207, 0.7776), (0.8179, 0.7784), (0.8314, 0.7888), (0.8206, 0.7806), (0.8273, 0.7864)] meanLAS 0.7824 | dev(100%fit) dynnm_11 [(0.8386, 0.7978)]
+F s1z folds(80%fit) [(0.8225, 0.7779), (0.8225, 0.7822), (0.8291, 0.7854), (0.8231, 0.7831), (0.8272, 0.788)] meanLAS 0.7833 | dev(100%fit) dynz_11 [(0.8393, 0.8006)]
+F s1zt folds(80%fit) [(0.8247, 0.7799), (0.8201, 0.7806), (0.8319, 0.7887), (0.8256, 0.7854), (0.8313, 0.7901)] meanLAS 0.7849 | dev(100%fit) dynzt_11 [(0.8431, 0.805)]
+F datafrac 0.125 sents 1429 dev_OOV 0.162 word_lookup_acc_all_tokens 0.279
+F datafrac 0.25 sents 2859 dev_OOV 0.1157 word_lookup_acc_all_tokens 0.2969
+F datafrac 0.5 sents 5719 dev_OOV 0.0804 word_lookup_acc_all_tokens 0.3154
+F datafrac 1.0 sents 11439 dev_OOV 0.0532 word_lookup_acc_all_tokens 0.3282
+DONE 28.1 s

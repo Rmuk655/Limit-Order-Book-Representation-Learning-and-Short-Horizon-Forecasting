@@ -1,0 +1,397 @@
+2026-11-06_13:11:46 RUNNER START pid 3629239
+2026-11-06_13:13:46 START n35_23: python3 n35_run.py split101 23 12
+2026-11-06_13:13:56 START n35_37: python3 n35_run.py split101 37 12
+2026-11-06_13:30:06 START n35_41: python3 n35_run.py split101 41 12
+2026-11-06_13:31:16 START n40_rtl_37: python3 n40_rtl.py split101 37 20
+2026-11-06_13:40:26 START n40_rtl_41: python3 n40_rtl.py split101 41 20
+2026-11-06_13:41:36 START n44: python3 n44_relabel.py split101 && NN_ARM=n44vnn python3 n11_neardup.py split101 n44v && NN_ARM=n44vknn python3 n11_neardup.py split101 n44vk && NN_ARM=n44ann python3 n11_neardup.py split101 n44a && NN_ARM=n44aknn python3 n11_neardup.py split101 n44ak && python3 n44_eval.py split101 n44v pred_split101_stackfnmzrelzc_0.pkl n44vnn pred_split101_nn_zc_0.pkl n44vknn pred_split101_nn_zc_0.pkl n44a pred_split101_nnarbd_h1.pkl n44ann pred_split101_nnarbd_h1.pkl n44aknn pred_split101_nnarbd_h1.pkl
+2026-11-06_13:45:46 START n42_rich_11: python3 n42_run.py split101 11 20
+2026-11-06_13:55:56 START n42_rich_23: python3 n42_run.py split101 23 20
+2026-11-06_14:06:06 START n42_rich_37: python3 n42_run.py split101 37 20
+2026-11-06_14:07:17 START n43_g2jk_f0: python3 n43_graph2_jk.py split101 0 8 11
+2026-11-06_14:16:27 START n43_g2jk_f1: python3 n43_graph2_jk.py split101 1 8 11
+2026-11-06_14:40:37 START n43_g2jk_f2: python3 n43_graph2_jk.py split101 2 8 11
+2026-11-06_14:43:47 START n43_g2jk_f3: python3 n43_graph2_jk.py split101 3 8 11
+2026-11-06_14:47:57 START n43_g2jk_f4: python3 n43_graph2_jk.py split101 4 8 11
+2026-11-06_14:53:07 START n43_stackg2_11: for i in $(seq 360); do [ -e out/s1g_split101_fold0.pkl ] && [ -e out/s1g_split101_fold1.pkl ] && [ -e out/s1g_split101_fold2.pkl ] && [ -e out/s1g_split101_fold3.pkl ] && [ -e out/s1g_split101_fold4.pkl ] && break; sleep 120; done; python3 n43_leak.py split101; python3 n43_run.py split101 11 20
+2026-11-06_14:53:17 START n43_stackg2_23: for i in $(seq 360); do [ -e out/s1g_split101_fold0.pkl ] && [ -e out/s1g_split101_fold1.pkl ] && [ -e out/s1g_split101_fold2.pkl ] && [ -e out/s1g_split101_fold3.pkl ] && [ -e out/s1g_split101_fold4.pkl ] && break; sleep 120; done; python3 n43_run.py split101 23 20
+2026-11-06_14:53:27 START n41_orc_11: python3 n41_run.py split101 11 20
+2026-11-06_14:57:37 START n41_orc_23: python3 n41_run.py split101 23 20
+2026-11-06_15:14:48 START n41_orc_37: python3 n41_run.py split101 37 20
+2026-11-06_15:18:58 START n40_rtlfull_11: python3 n40_rtl.py full 11 20
+2026-11-06_15:23:08 START n40_rtlfull_23: python3 n40_rtl.py full 23 20
+2026-11-06_16:06:19 QUEUE EMPTY + idle, exit
+2026-11-06_16:34:55 RUNNER START pid 3655973
+2026-11-06_16:34:55 START n40_stage2_r1: bash n40_stage2.sh 11,23,37,41
+2026-11-06_16:35:05 START n40_rtlfull_37: python3 n40_rtl.py full 37 20
+2026-11-06_16:35:15 START n40_rtlfull_41: python3 n40_rtl.py full 41 20
+2026-11-06_16:35:25 START g2jkfull_f0: python3 n43_graph2_jk.py full 0 8 11
+2026-11-06_16:35:35 START g2jkfull_f1: python3 n43_graph2_jk.py full 1 8 11
+2026-11-06_16:35:45 START g2jkfull_f2: python3 n43_graph2_jk.py full 2 8 11
+2026-11-06_16:35:55 START g2jkfull_f3: python3 n43_graph2_jk.py full 3 8 11
+2026-11-06_16:36:05 START g2jkfull_f4: python3 n43_graph2_jk.py full 4 8 11
+2026-11-06_16:36:15 START g2jkfull_dev: python3 n43_graph2_jk.py full dev 8 11
+2026-11-06_16:36:25 START n35full_11: python3 n35_run.py full 11 20
+2026-11-06_16:36:35 START n35full_23: python3 n35_run.py full 23 20
+2026-11-06_16:36:45 START n35full_37: python3 n35_run.py full 37 20
+2026-11-06_16:36:55 START n35full_41: python3 n35_run.py full 41 20
+2026-11-06_16:37:05 START n43_stackg2_37: python3 n43_run.py split101 37 20
+2026-11-06_16:37:15 START n35_47: python3 n35_run.py split101 47 12
+2026-11-06_16:37:25 START n35_53: python3 n35_run.py split101 53 12
+2026-11-06_16:38:35 START n35_59: python3 n35_run.py split101 59 12
+2026-11-06_16:54:55 RUNNER START pid 3662132
+2026-11-06_16:54:55 START n35_61: python3 n35_run.py split101 61 12
+2026-11-06_16:55:05 START n40_rtl_47: python3 n40_rtl.py split101 47 20
+2026-11-06_17:07:15 START n40_rtl_53: python3 n40_rtl.py split101 53 20
+2026-11-06_17:07:25 START n43_stackg2full_11: for i in $(seq 720); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n43_run.py full 11 20
+2026-11-06_17:07:35 START n43_stackg2full_23: for i in $(seq 720); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n43_run.py full 23 20
+2026-11-06_17:07:45 START n45_ltr_11: python3 n45_run.py split101 11 20 ltr
+2026-11-06_17:08:55 START n45_ltr_23: python3 n45_run.py split101 23 20 ltr
+2026-11-06_17:18:05 START n48_ext: EXT=1 MARGINS=0.6,1.0,1.5 python3 n48_relabel.py split101 stackfnmz 11,23,37,41,47,53,59,61
+2026-11-06_17:19:15 START n45_ltr_37: python3 n45_run.py split101 37 20 ltr
+2026-11-06_17:20:25 START n45_ltr_41: python3 n45_run.py split101 41 20 ltr
+2026-11-06_17:22:35 START n45_rtl_11: python3 n45_run.py split101 11 20 rtl
+2026-11-06_17:22:45 START n45_rtl_23: python3 n45_run.py split101 23 20 rtl
+2026-11-06_17:22:55 START n45_rtl_37: python3 n45_run.py split101 37 20 rtl
+2026-11-06_17:23:05 START n45_rtl_41: python3 n45_run.py split101 41 20 rtl
+2026-11-06_17:24:15 START n46_jk_0: python3 n46_jk.py split101 0 12
+2026-11-06_17:24:25 START n46_jk_1: python3 n46_jk.py split101 1 12
+2026-11-06_17:25:35 START n46_jk_2: python3 n46_jk.py split101 2 12
+2026-11-06_17:25:45 START n46_jk_3: python3 n46_jk.py split101 3 12
+2026-11-06_17:26:55 START n46_jk_4: python3 n46_jk.py split101 4 12
+2026-11-06_17:27:05 START n47_stackaug_11: TAG=stackaug LC1=0.1 LCALL=0.03 WD=0.25 python3 n47_run.py split101 11 20
+2026-11-06_17:27:15 START n47_stackgw_11: TAG=stackgw GW=1 python3 n47_run.py split101 11 20
+2026-11-06_17:33:26 START n47_stacktri_11: TAG=stacktri PSEUDO=nnarbd_h1,rtl_11,stackg2_11 python3 n47_run.py split101 11 20
+2026-11-06_17:36:36 START n47_stackall_11: TAG=stackall LC1=0.1 LCALL=0.03 WD=0.25 GW=1 PSEUDO=nnarbd_h1,rtl_11,stackg2_11 python3 n47_run.py split101 11 20
+2026-11-06_17:38:46 START n47_stackaug_23: TAG=stackaug LC1=0.1 LCALL=0.03 WD=0.25 python3 n47_run.py split101 23 20
+2026-11-06_17:38:56 START n47_stackgw_23: TAG=stackgw GW=1 python3 n47_run.py split101 23 20
+2026-11-06_17:40:06 START n47_stacktri_23: TAG=stacktri PSEUDO=nnarbd_h1,rtl_11,stackg2_11 python3 n47_run.py split101 23 20
+2026-11-06_17:50:16 START n47_stackall_23: TAG=stackall LC1=0.1 LCALL=0.03 WD=0.25 GW=1 PSEUDO=nnarbd_h1,rtl_11,stackg2_11 python3 n47_run.py split101 23 20
+2026-11-06_18:11:26 START n47_stackaug_37: TAG=stackaug LC1=0.1 LCALL=0.03 WD=0.25 python3 n47_run.py split101 37 20
+2026-11-06_18:12:37 START n47_stackgw_37: TAG=stackgw GW=1 python3 n47_run.py split101 37 20
+2026-11-06_18:29:47 START n47_stacktri_37: TAG=stacktri PSEUDO=nnarbd_h1,rtl_11,stackg2_11 python3 n47_run.py split101 37 20
+2026-11-06_18:32:57 START n47_stackall_37: TAG=stackall LC1=0.1 LCALL=0.03 WD=0.25 GW=1 PSEUDO=nnarbd_h1,rtl_11,stackg2_11 python3 n47_run.py split101 37 20
+2026-11-06_18:37:07 START n47_score: for i in $(seq 1440); do ls out/pred_split101_stackaug_11.pkl out/pred_split101_stackaug_23.pkl out/pred_split101_stackaug_37.pkl out/pred_split101_stackgw_11.pkl out/pred_split101_stackgw_23.pkl out/pred_split101_stackgw_37.pkl out/pred_split101_stacktri_11.pkl out/pred_split101_stacktri_23.pkl out/pred_split101_stacktri_37.pkl out/pred_split101_stackall_11.pkl out/pred_split101_stackall_23.pkl out/pred_split101_stackall_37.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n47_score.py PAIR stackfnmz stackaug 11,23,37; python3 n47_score.py PAIR stackfnmz stackgw 11,23,37; python3 n47_score.py PAIR stackfnmz stacktri 11,23,37; python3 n47_score.py PAIR stackfnmz stackall 11,23,37; python3 n47_score.py stackfnmzrelzc_0 nn_zc_0 nnarbd_h1
+2026-11-06_18:37:17 START n46_run_11: for i in $(seq 1440); do ls out/s1gf_split101_fold0.pkl out/s1gf_split101_fold1.pkl out/s1gf_split101_fold2.pkl out/s1gf_split101_fold3.pkl out/s1gf_split101_fold4.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 30; python3 n46_run.py split101 11 20
+2026-11-06_18:37:27 START n46_run_23: for i in $(seq 1440); do ls out/s1gf_split101_fold0.pkl out/s1gf_split101_fold1.pkl out/s1gf_split101_fold2.pkl out/s1gf_split101_fold3.pkl out/s1gf_split101_fold4.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 30; python3 n46_run.py split101 23 20
+2026-11-06_18:37:37 START n46_run_37: for i in $(seq 1440); do ls out/s1gf_split101_fold0.pkl out/s1gf_split101_fold1.pkl out/s1gf_split101_fold2.pkl out/s1gf_split101_fold3.pkl out/s1gf_split101_fold4.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 30; python3 n46_run.py split101 37 20
+2026-11-06_18:39:47 START n46_run_41: for i in $(seq 1440); do ls out/s1gf_split101_fold0.pkl out/s1gf_split101_fold1.pkl out/s1gf_split101_fold2.pkl out/s1gf_split101_fold3.pkl out/s1gf_split101_fold4.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 30; python3 n46_run.py split101 41 20
+2026-11-06_18:39:57 START rtlfull_47: python3 n40_rtl.py full 47 20
+2026-11-06_18:41:07 START rtlfull_53: python3 n40_rtl.py full 53 20
+2026-11-06_18:41:17 START n35full_47: python3 n35_run.py full 47 20
+2026-11-06_18:48:27 START n35full_53: python3 n35_run.py full 53 20
+2026-11-06_18:49:37 START n43_stackg2full_37: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n43_run.py full 37 20
+2026-11-06_18:49:47 START n43_stackg2full_41: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n43_run.py full 41 20
+2026-11-06_18:49:57 START n43_stackg2full_47: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n43_run.py full 47 20
+2026-11-06_18:59:08 START n48_rtlg2c: MARGINS=0.3,0.6,1.0 MARGIN=0.6 python3 n48_relabel.py split101 rtlg2c 11,23,37,41
+2026-11-06_19:00:18 START n50_g2b64s1: ./n50_beam ext/data/n50g_split101_fit.tsv ext/data/n50g_split101_target.tsv ext/n50/split101_g2b64s1 64 30 1 10,15,20,25,30 0 26
+2026-11-06_19:00:28 START n50_grb64s1: ./n50_beam ext/data/n50gr_split101_fit.tsv ext/data/n50gr_split101_target.tsv ext/n50/split101_grb64s1 64 30 1 10,15,20,25,30 0 26
+2026-11-06_19:00:38 START n45full_ltr_11: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n45_run.py full 11 20 ltr
+2026-11-06_19:00:48 START n45full_rtl_11: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n45_run.py full 11 20 rtl
+2026-11-06_19:00:58 START n45full_ltr_23: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n45_run.py full 23 20 ltr
+2026-11-06_19:27:08 START n50u_b64s1: ./n50_beam ext/data/n50u_split101_fit.tsv ext/data/n50u_split101_target.tsv ext/n50/split101_ub64s1 64 12 1 8,10,12 0 26
+2026-11-06_19:27:18 START n35full_59: python3 n35_run.py full 59 20
+2026-11-06_19:28:47 STOP file, exit
+2026-11-06_19:29:28 STOP file, exit
+2026-11-06_19:29:31 RUNNER2 START pid 3733314 MAX 19
+2026-11-06_19:47:31 START n35full_61: python3 n35_run.py full 61 20
+2026-11-06_19:47:41 START n45full_rtl_23: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n45_run.py full 23 20 rtl
+2026-11-06_19:47:52 START n45full_rtl_37: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n45_run.py full 37 20 rtl
+2026-11-06_19:48:02 START n45full_rtl_41: for i in $(seq 1440); do ls out/s1g_full_fold0.pkl out/s1g_full_fold1.pkl out/s1g_full_fold2.pkl out/s1g_full_fold3.pkl out/s1g_full_fold4.pkl out/s1g_full_target.pkl >/dev/null 2>&1 && break; sleep 60; done; sleep 60; python3 n45_run.py full 41 20 rtl
+2026-11-06_19:48:12 START n45full_ltr_37: python3 n45_run.py full 37 20 ltr
+2026-11-06_19:51:22 START n45full_ltr_41: python3 n45_run.py full 41 20 ltr
+2026-11-06_20:51:33 QUEUE EMPTY + idle, exit
+2026-11-06_22:36:37 RUNNER START pid 3781131 MAX 8
+2026-11-06_22:36:37 START full_n35_47: python3 n35_run.py full 47 20
+2026-11-06_22:36:47 START full_n35_53: python3 n35_run.py full 53 20
+2026-11-06_22:36:57 START full_n35_59: python3 n35_run.py full 59 20
+2026-11-06_22:37:07 START full_rtl_11: python3 n45_run.py full 11 20 rtl
+2026-11-06_22:37:17 START full_rtl_23: python3 n45_run.py full 23 20 rtl
+2026-11-06_22:37:27 START full_rtl_37: python3 n45_run.py full 37 20 rtl
+2026-11-06_22:37:37 START full_rtl_41: python3 n45_run.py full 41 20 rtl
+2026-11-06_22:37:47 START full_ltr_11: python3 n45_run.py full 11 20 ltr
+2026-11-06_22:49:45 RUNNER start HI 12 LO 2 SHARE 20
+2026-11-06_22:49:55 START full_ltr_23: python3 n45_run.py full 23 20 ltr
+2026-11-06_22:50:10 START full_ltr_37: python3 n45_run.py full 37 20 ltr
+2026-11-06_22:50:25 START full_g2b64s1: ./n50_beam_ck ext/data/n50g_full_fit.tsv ext/data/n50g_full_target.tsv ext/n50/full_g2b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-06_22:50:41 START full_grb64s1: ./n50_beam_ck ext/data/n50gr_full_fit.tsv ext/data/n50gr_full_target.tsv ext/n50/full_grb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-06_23:01:57 START chk_v50b_split: MODE=split101 TAG=chk bash final_v50b.sh && echo DONE
+2026-11-06_23:28:16 START full_b64s2: ./n50_beam_ck ext/data/n50_full_fit.tsv ext/data/n50_full_target.tsv ext/n50/full_b64s2 64 10 2 10 0 26 && echo DONE
+2026-11-06_23:28:31 START full_g2b64s2: ./n50_beam_ck ext/data/n50g_full_fit.tsv ext/data/n50g_full_target.tsv ext/n50/full_g2b64s2 64 10 2 10 0 26 && echo DONE
+2026-11-06_23:28:46 START full_grb64s2: ./n50_beam_ck ext/data/n50gr_full_fit.tsv ext/data/n50gr_full_target.tsv ext/n50/full_grb64s2 64 10 2 10 0 26 && echo DONE
+2026-11-06_23:33:02 START t52_ckens: bash t52_ckens.sh && echo DONE
+2026-11-06_23:44:18 RUNNER exit: queue empty, no jobs
+2026-11-07_03:15:03 RUNNER start HI 12 LO 2 SHARE 20
+2026-11-07_03:15:13 START s101_uf0: ./n50_beam_ck ext/data/n51u_split101_trn0.tsv ext/data/n51u_split101_fold0.tsv ext/n50/split101_uf0 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:15:28 START s101_uf1: ./n50_beam_ck ext/data/n51u_split101_trn1.tsv ext/data/n51u_split101_fold1.tsv ext/n50/split101_uf1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:15:43 START s101_uf2: ./n50_beam_ck ext/data/n51u_split101_trn2.tsv ext/data/n51u_split101_fold2.tsv ext/n50/split101_uf2 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:15:58 START s101_uf3: ./n50_beam_ck ext/data/n51u_split101_trn3.tsv ext/data/n51u_split101_fold3.tsv ext/n50/split101_uf3 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:16:14 START s101_uf4: ./n50_beam_ck ext/data/n51u_split101_trn4.tsv ext/data/n51u_split101_fold4.tsv ext/n50/split101_uf4 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:16:29 START s101_urb64s1: ./n50_beam_ck ext/data/n50ur_split101_fit.tsv ext/data/n50ur_split101_target.tsv ext/n50/split101_urb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:16:44 START full_ub64s1: ./n50_beam_ck ext/data/n50u_full_fit.tsv ext/data/n50u_full_target.tsv ext/n50/full_ub64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:16:59 START full_uf0: ./n50_beam_ck ext/data/n51u_full_trn0.tsv ext/data/n51u_full_fold0.tsv ext/n50/full_uf0 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:17:14 START full_uf1: ./n50_beam_ck ext/data/n51u_full_trn1.tsv ext/data/n51u_full_fold1.tsv ext/n50/full_uf1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:17:29 START full_urb64s1: ./n50_beam_ck ext/data/n50ur_full_fit.tsv ext/data/n50ur_full_target.tsv ext/n50/full_urb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:26:45 RUNNER exit: queue empty, no jobs
+2026-11-07_03:27:28 RUNNER start HI 12 LO 2 SHARE 20
+2026-11-07_03:27:38 START as_g2: ./n53_beam_as ext/data/n50g_split101_fit.tsv ext/data/n50g_split101_target.tsv ext/n50/split101_asg2b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:27:53 START tri_b: ./n50_beam_ck ext/data/n54_split101_fit.tsv ext/data/n54_split101_target.tsv ext/n50/split101_tribb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:28:08 START tri_g: ./n50_beam_ck ext/data/n54g_split101_fit.tsv ext/data/n54g_split101_target.tsv ext/n50/split101_trigb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:28:23 START tri_gr: ./n50_beam_ck ext/data/n54gr_split101_fit.tsv ext/data/n54gr_split101_target.tsv ext/n50/split101_trigrb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:28:38 START full_uf2: ./n50_beam_ck ext/data/n51u_full_trn2.tsv ext/data/n51u_full_fold2.tsv ext/n50/full_uf2 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:28:53 START full_uf3: ./n50_beam_ck ext/data/n51u_full_trn3.tsv ext/data/n51u_full_fold3.tsv ext/n50/full_uf3 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:29:08 START full_uf4: ./n50_beam_ck ext/data/n51u_full_trn4.tsv ext/data/n51u_full_fold4.tsv ext/n50/full_uf4 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:33:24 START full_as_g2: ./n53_beam_as ext/data/n50g_full_fit.tsv ext/data/n50g_full_target.tsv ext/n50/full_asg2b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:33:39 START full_tri_b: ./n50_beam_ck ext/data/n54_full_fit.tsv ext/data/n54_full_target.tsv ext/n50/full_tribb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:33:54 START full_tri_g: ./n50_beam_ck ext/data/n54g_full_fit.tsv ext/data/n54g_full_target.tsv ext/n50/full_trigb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:34:09 START full_tri_gr: ./n50_beam_ck ext/data/n54gr_full_fit.tsv ext/data/n54gr_full_target.tsv ext/n50/full_trigrb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:34:24 START s101_g3b64s1: ./n50_beam_ck ext/data/n50g3_split101_fit.tsv ext/data/n50g3_split101_target.tsv ext/n50/split101_g3b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:36:40 START s101_g3rb64s1: ./n50_beam_ck ext/data/n50g3r_split101_fit.tsv ext/data/n50g3r_split101_target.tsv ext/n50/split101_g3rb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:47:56 RUNNER exit: queue empty, no jobs
+2026-11-07_03:58:03 RUNNER start HI 12 LO 2 SHARE 20
+2026-11-07_03:58:13 START full_g3b64s1: ./n50_beam_ck ext/data/n50g3_full_fit.tsv ext/data/n50g3_full_target.tsv ext/n50/full_g3b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_03:58:28 START full_g3rb64s1: ./n50_beam_ck ext/data/n50g3r_full_fit.tsv ext/data/n50g3r_full_target.tsv ext/n50/full_g3rb64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_04:09:45 RUNNER exit: queue empty, no jobs
+2026-11-07_08:03:26 RUNNER start HI 12 LO 2 SHARE 20
+2026-11-07_08:03:36 START n52_addrel_s101: python3 n52_addrel.py split101 && echo DONE
+2026-11-07_08:03:51 START n52_lab_s101: ./n52_n50_beam_lab ext/data/n52g_split101_fit.tsv ext/data/n52g_split101_target.tsv ext/n50/split101_labg2b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_08:04:06 START n52_fin_s101: bash n52_finish.sh split101 && echo DONE
+2026-11-07_08:04:21 START n52_addrel_full: python3 n52_addrel.py full && echo DONE
+2026-11-07_08:04:37 START n52_lab_full: ./n52_n50_beam_lab ext/data/n52g_full_fit.tsv ext/data/n52g_full_target.tsv ext/n50/full_labg2b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_08:04:52 START n52_fin_full: bash n52_finish.sh full && echo DONE
+2026-11-07_08:15:08 START n57_rtl_11: python3 n57_run.py split101 11 20 rtl && echo DONE
+2026-11-07_08:15:23 START n57_ltr_11: python3 n57_run.py split101 11 20 ltr && echo DONE
+2026-11-07_08:15:38 START n57_rtl_23: python3 n57_run.py split101 23 20 rtl && echo DONE
+2026-11-07_08:15:53 START n57_ltr_23: python3 n57_run.py split101 23 20 ltr && echo DONE
+2026-11-07_08:16:08 START n57_rtl_37: python3 n57_run.py split101 37 20 rtl && echo DONE
+2026-11-07_08:16:23 START n57_ltr_37: python3 n57_run.py split101 37 20 ltr && echo DONE
+2026-11-07_08:16:38 START n57_rtl_41: python3 n57_run.py split101 41 20 rtl && echo DONE
+2026-11-07_08:16:53 START n57_ltr_41: python3 n57_run.py split101 41 20 ltr && echo DONE
+2026-11-07_08:28:10 START n52g3_addrel_s101: python3 n52g3_addrel.py split101 && echo DONE
+2026-11-07_08:28:25 START n52g3_lab_s101: ./n52_n50_beam_lab ext/data/n52g3_split101_fit.tsv ext/data/n52g3_split101_target.tsv ext/n50/n52g3_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_08:28:40 START n52g3r_lab_s101: ./n52_n50_beam_lab ext/data/n52g3r_split101_fit.tsv ext/data/n52g3r_split101_target.tsv ext/n50/n52g3r_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_08:29:55 START n52g3_addrel_full: python3 n52g3_addrel.py full && echo DONE
+2026-11-07_08:30:10 START n52g3_lab_full: ./n52_n50_beam_lab ext/data/n52g3_full_fit.tsv ext/data/n52g3_full_target.tsv ext/n50/n52g3_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_08:32:26 START n52g3r_lab_full: ./n52_n50_beam_lab ext/data/n52g3r_full_fit.tsv ext/data/n52g3r_full_target.tsv ext/n50/n52g3r_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_08:41:42 START n52g3_fin_full: bash n52g3_finish.sh full && echo DONE
+2026-11-07_09:14:01 RUNNER exit: queue empty, no jobs
+2026-11-07_13:02:51 RUNNER start HI 12 LO 2 SHARE 20
+2026-11-07_13:03:01 START n57full_rtl_11: python3 n57_run.py full 11 20 rtl && echo DONE
+2026-11-07_13:03:16 START n57full_ltr_11: python3 n57_run.py full 11 20 ltr && echo DONE
+2026-11-07_13:03:31 START n57full_rtl_23: python3 n57_run.py full 23 20 rtl && echo DONE
+2026-11-07_13:03:46 START n57full_ltr_23: python3 n57_run.py full 23 20 ltr && echo DONE
+2026-11-07_13:04:02 START n57full_rtl_37: python3 n57_run.py full 37 20 rtl && echo DONE
+2026-11-07_13:04:17 START n57full_ltr_37: python3 n57_run.py full 37 20 ltr && echo DONE
+2026-11-07_13:04:32 START n57full_rtl_41: python3 n57_run.py full 41 20 rtl && echo DONE
+2026-11-07_13:04:47 START n57full_ltr_41: python3 n57_run.py full 41 20 ltr && echo DONE
+2026-11-07_13:21:03 START n56g3_split101: ./n56_n50_beam_graph ext/data/n50g3_split101_fit.tsv ext/data/n50g3_split101_target.tsv ext/n56/split101_g3 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_13:22:19 START n56u_split101: ./n56_n50_beam_graph ext/data/n50u_split101_fit.tsv ext/data/n50u_split101_target.tsv ext/n56/split101_u 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_13:22:34 START n56g3_full: ./n56_n50_beam_graph ext/data/n50g3_full_fit.tsv ext/data/n50g3_full_target.tsv ext/n56/full_g3 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_13:22:49 START n56u_full: ./n56_n50_beam_graph ext/data/n50u_full_fit.tsv ext/data/n50u_full_target.tsv ext/n56/full_u 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_13:27:05 PAUSE n56u_full: others 0.7 cores, jobs 13, target 12 (requeued at front)
+2026-11-07_13:30:06 PAUSE n56g3_full: others 0.3 cores, jobs 14, target 12 (requeued at front)
+2026-11-07_13:31:06 START n56g3_full: ./n56_n50_beam_graph ext/data/n50g3_full_fit.tsv ext/data/n50g3_full_target.tsv ext/n56/full_g3 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_13:31:21 START n56u_full: ./n56_n50_beam_graph ext/data/n50u_full_fit.tsv ext/data/n50u_full_target.tsv ext/n56/full_u 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_13:35:36 PAUSE n56u_full: others 0.2 cores, jobs 13, target 12 (requeued at front)
+2026-11-07_13:36:37 START n56u_full: ./n56_n50_beam_graph ext/data/n50u_full_fit.tsv ext/data/n50u_full_target.tsv ext/n56/full_u 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_13:39:52 START n52xb_lab_s101: ./n52_n50_beam_lab ext/data/n52xb_split101_fit.tsv ext/data/n52xb_split101_target.tsv ext/n50/n52xb_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_13:43:08 PAUSE n52xb_lab_s101: others 0.1 cores, jobs 13, target 12 (requeued at front)
+2026-11-07_13:44:08 START n52xb_lab_s101: ./n52_n50_beam_lab ext/data/n52xb_split101_fit.tsv ext/data/n52xb_split101_target.tsv ext/n50/n52xb_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_13:47:24 START n52xgr_lab_s101: ./n52_n50_beam_lab ext/data/n52xgr_split101_fit.tsv ext/data/n52xgr_split101_target.tsv ext/n50/n52xgr_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_13:50:40 START n52xu_lab_s101: ./n52_n50_beam_lab ext/data/n52xu_split101_fit.tsv ext/data/n52xu_split101_target.tsv ext/n50/n52xu_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_13:52:55 START n59uf0_split101: ./n56_n50_beam_graph ext/data/n51u_split101_trn0.tsv ext/data/n51u_split101_fold0.tsv ext/n56/split101_uf0 15 1 10,15 0 24 && echo DONE
+2026-11-07_13:57:11 START n59uf1_split101: ./n56_n50_beam_graph ext/data/n51u_split101_trn1.tsv ext/data/n51u_split101_fold1.tsv ext/n56/split101_uf1 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:01:26 START n59uf2_split101: ./n56_n50_beam_graph ext/data/n51u_split101_trn2.tsv ext/data/n51u_split101_fold2.tsv ext/n56/split101_uf2 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:02:42 START n59uf3_split101: ./n56_n50_beam_graph ext/data/n51u_split101_trn3.tsv ext/data/n51u_split101_fold3.tsv ext/n56/split101_uf3 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:02:57 START n59uf4_split101: ./n56_n50_beam_graph ext/data/n51u_split101_trn4.tsv ext/data/n51u_split101_fold4.tsv ext/n56/split101_uf4 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:03:12 START n59uf0_full: ./n56_n50_beam_graph ext/data/n51u_full_trn0.tsv ext/data/n51u_full_fold0.tsv ext/n56/full_uf0 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:03:27 START n59uf1_full: ./n56_n50_beam_graph ext/data/n51u_full_trn1.tsv ext/data/n51u_full_fold1.tsv ext/n56/full_uf1 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:03:42 START n59uf2_full: ./n56_n50_beam_graph ext/data/n51u_full_trn2.tsv ext/data/n51u_full_fold2.tsv ext/n56/full_uf2 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:03:57 START n59uf3_full: ./n56_n50_beam_graph ext/data/n51u_full_trn3.tsv ext/data/n51u_full_fold3.tsv ext/n56/full_uf3 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:04:13 START n59uf4_full: ./n56_n50_beam_graph ext/data/n51u_full_trn4.tsv ext/data/n51u_full_fold4.tsv ext/n56/full_uf4 15 1 10,15 0 24 && echo DONE
+2026-11-07_14:04:28 START n52xb_lab_full: ./n52_n50_beam_lab ext/data/n52xb_full_fit.tsv ext/data/n52xb_full_target.tsv ext/n50/n52xb_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_14:04:43 START n52xgr_lab_full: ./n52_n50_beam_lab ext/data/n52xgr_full_fit.tsv ext/data/n52xgr_full_target.tsv ext/n50/n52xgr_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_14:04:58 START n52xu_lab_full: ./n52_n50_beam_lab ext/data/n52xu_full_fit.tsv ext/data/n52xu_full_target.tsv ext/n50/n52xu_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_14:16:14 START n59sl_lab_split101: ./n52_n50_beam_lab ext/data/n59sl_split101_fit.tsv ext/data/n59sl_split101_target.tsv ext/n50/n59sl_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_14:16:29 START n59srl_lab_split101: ./n52_n50_beam_lab ext/data/n59srl_split101_fit.tsv ext/data/n59srl_split101_target.tsv ext/n50/n59srl_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_14:16:45 START n59sge20_split101: ./n56_n50_beam_graph ext/data/n59s_split101_fit.tsv ext/data/n59s_split101_target.tsv ext/n56/split101_s 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_14:17:00 START n59_rtl_11_split101: python3 n59_run.py split101 11 20 rtl && echo DONE
+2026-11-07_14:17:15 START n59_ltr_11_split101: python3 n59_run.py split101 11 20 ltr && echo DONE
+2026-11-07_14:17:30 START n59_rtl_23_split101: python3 n59_run.py split101 23 20 rtl && echo DONE
+2026-11-07_14:17:45 START n59_ltr_23_split101: python3 n59_run.py split101 23 20 ltr && echo DONE
+2026-11-07_14:18:00 START n59_rtl_37_split101: python3 n59_run.py split101 37 20 rtl && echo DONE
+2026-11-07_14:18:15 START n59_ltr_37_split101: python3 n59_run.py split101 37 20 ltr && echo DONE
+2026-11-07_14:18:30 START n59_rtl_41_split101: python3 n59_run.py split101 41 20 rtl && echo DONE
+2026-11-07_14:18:45 START n59_ltr_41_split101: python3 n59_run.py split101 41 20 ltr && echo DONE
+2026-11-07_14:23:01 START n59sl_lab_full: ./n52_n50_beam_lab ext/data/n59sl_full_fit.tsv ext/data/n59sl_full_target.tsv ext/n50/n59sl_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_14:29:17 START n59srl_lab_full: ./n52_n50_beam_lab ext/data/n59srl_full_fit.tsv ext/data/n59srl_full_target.tsv ext/n50/n59srl_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_14:29:32 START n59sge20_full: ./n56_n50_beam_graph ext/data/n59s_full_fit.tsv ext/data/n59s_full_target.tsv ext/n56/full_s 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_14:31:47 PAUSE n59sge20_full: others 0.1 cores, jobs 13, target 12 (requeued at front)
+2026-11-07_14:33:47 START n59sge20_full: ./n56_n50_beam_graph ext/data/n59s_full_fit.tsv ext/data/n59s_full_target.tsv ext/n56/full_s 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_15:14:08 RUNNER exit: queue empty, no jobs
+2026-11-07_18:04:49 RUNNER start HI 12 LO 2 SHARE 20
+2026-11-07_18:04:59 START n59_rtl_11_full: python3 n59_run.py full 11 20 rtl && echo DONE
+2026-11-07_18:05:14 START n59_rtl_23_full: python3 n59_run.py full 23 20 rtl && echo DONE
+2026-11-07_18:05:29 START n59_rtl_37_full: python3 n59_run.py full 37 20 rtl && echo DONE
+2026-11-07_18:05:44 START n59_rtl_41_full: python3 n59_run.py full 41 20 rtl && echo DONE
+2026-11-07_18:05:59 START n59_ltr_11_full: python3 n59_run.py full 11 20 ltr && echo DONE
+2026-11-07_18:06:14 START n59_ltr_23_full: python3 n59_run.py full 23 20 ltr && echo DONE
+2026-11-07_18:06:30 START n59_ltr_37_full: python3 n59_run.py full 37 20 ltr && echo DONE
+2026-11-07_18:06:45 START n59_ltr_41_full: python3 n59_run.py full 41 20 ltr && echo DONE
+2026-11-07_18:14:00 START n61_rtl_11_split101: python3 n61_run.py split101 11 20 rtl && echo DONE
+2026-11-07_18:14:16 START n61_rtl_23_split101: python3 n61_run.py split101 23 20 rtl && echo DONE
+2026-11-07_18:14:31 START n61_rtl_37_split101: python3 n61_run.py split101 37 20 rtl && echo DONE
+2026-11-07_18:15:46 START n61_rtl_41_split101: python3 n61_run.py split101 41 20 rtl && echo DONE
+2026-11-07_18:40:04 PAUSE n61_rtl_41_split101: others 0.3 cores, jobs 13, target 12 (requeued at front)
+2026-11-07_18:41:04 START n61_rtl_41_split101: python3 n61_run.py split101 41 20 rtl && echo DONE
+2026-11-07_18:47:20 PAUSE n61_rtl_41_split101: others 0.3 cores, jobs 15, target 12 (requeued at front)
+2026-11-07_18:50:21 PAUSE n61_rtl_37_split101: others 0.1 cores, jobs 14, target 12 (requeued at front)
+2026-11-07_18:54:21 START n61_rtl_37_split101: python3 n61_run.py split101 37 20 rtl && echo DONE
+2026-11-07_18:55:36 START n61_rtl_41_split101: python3 n61_run.py split101 41 20 rtl && echo DONE
+2026-11-07_18:57:52 PAUSE n61_rtl_41_split101: others 0.6 cores, jobs 13, target 12 (requeued at front)
+2026-11-07_18:58:52 START n61_rtl_41_split101: python3 n61_run.py split101 41 20 rtl && echo DONE
+2026-11-07_19:05:08 START n61_ltr_11_split101: python3 n61_run.py split101 11 20 ltr && echo DONE
+2026-11-07_19:05:23 START n61_ltr_23_split101: python3 n61_run.py split101 23 20 ltr && echo DONE
+2026-11-07_19:05:38 START n61_ltr_37_split101: python3 n61_run.py split101 37 20 ltr && echo DONE
+2026-11-07_19:05:54 START n61_ltr_41_split101: python3 n61_run.py split101 41 20 ltr && echo DONE
+2026-11-07_19:06:09 START n66btrt_split101: ./n50_beam_ck ext/data/n66btrt_split101_fit.tsv ext/data/n66btrt_split101_target.tsv ext/n50/split101_n66btrt 64 10 1 10 0 26 && echo DONE
+2026-11-07_19:07:24 START n64_n52g3r_split101: ./n52_n50_beam_lab ext/data/n64n52g3r_split101_fit.tsv ext/data/n64n52g3r_split101_target.tsv ext/n50/n64n52g3r_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:07:39 START n64_n52g3_split101: ./n52_n50_beam_lab ext/data/n64n52g3_split101_fit.tsv ext/data/n64n52g3_split101_target.tsv ext/n50/n64n52g3_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:07:54 START n64_n52xgr_split101: ./n52_n50_beam_lab ext/data/n64n52xgr_split101_fit.tsv ext/data/n64n52xgr_split101_target.tsv ext/n50/n64n52xgr_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:15:10 START n64_n52g_split101: ./n52_n50_beam_lab ext/data/n64n52g_split101_fit.tsv ext/data/n64n52g_split101_target.tsv ext/n50/n64n52g_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:15:25 START n64_n50_split101: ./n50_beam_ck ext/data/n64n50_split101_fit.tsv ext/data/n64n50_split101_target.tsv ext/n50/n64n50_split101_b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_19:15:40 START n64_n50u_split101: ./n50_beam_ck ext/data/n64n50u_split101_fit.tsv ext/data/n64n50u_split101_target.tsv ext/n50/n64n50u_split101_b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_19:17:56 PAUSE n64_n50u_split101: others 3.1 cores, jobs 13, target 12 (requeued at front)
+2026-11-07_19:18:56 START n64_n50u_split101: ./n50_beam_ck ext/data/n64n50u_split101_fit.tsv ext/data/n64n50u_split101_target.tsv ext/n50/n64n50u_split101_b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_19:22:12 PAUSE n64_n50u_split101: others 36.8 cores, jobs 11, target 2 (requeued at front)
+2026-11-07_19:25:13 PAUSE n64_n50_split101: others 38.4 cores, jobs 8, target 2 (requeued at front)
+2026-11-07_19:28:14 PAUSE n64_n52g_split101: others 37.5 cores, jobs 8, target 2 (requeued at front)
+2026-11-07_19:31:15 PAUSE n61_ltr_41_split101: others 37.9 cores, jobs 7, target 2 (requeued at front)
+2026-11-07_19:34:15 START n61_ltr_41_split101: python3 n61_run.py split101 41 20 ltr && echo DONE
+2026-11-07_19:34:30 START n64_n52g_split101: ./n52_n50_beam_lab ext/data/n64n52g_split101_fit.tsv ext/data/n64n52g_split101_target.tsv ext/n50/n64n52g_split101_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:34:45 START n64_n50_split101: ./n50_beam_ck ext/data/n64n50_split101_fit.tsv ext/data/n64n50_split101_target.tsv ext/n50/n64n50_split101_b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_19:35:01 START n64_n50u_split101: ./n50_beam_ck ext/data/n64n50u_split101_fit.tsv ext/data/n64n50u_split101_target.tsv ext/n50/n64n50u_split101_b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_19:35:16 START n64_n52g3r_full: ./n52_n50_beam_lab ext/data/n64n52g3r_full_fit.tsv ext/data/n64n52g3r_full_target.tsv ext/n50/n64n52g3r_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:35:31 START n64_n52g3_full: ./n52_n50_beam_lab ext/data/n64n52g3_full_fit.tsv ext/data/n64n52g3_full_target.tsv ext/n50/n64n52g3_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:35:46 START n64_n52xgr_full: ./n52_n50_beam_lab ext/data/n64n52xgr_full_fit.tsv ext/data/n64n52xgr_full_target.tsv ext/n50/n64n52xgr_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:38:02 START n64_n52g_full: ./n52_n50_beam_lab ext/data/n64n52g_full_fit.tsv ext/data/n64n52g_full_target.tsv ext/n50/n64n52g_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
+2026-11-07_19:38:17 START n64_n50_full: ./n50_beam_ck ext/data/n64n50_full_fit.tsv ext/data/n64n50_full_target.tsv ext/n50/n64n50_full_b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_19:41:32 START n64_n50u_full: ./n50_beam_ck ext/data/n64n50u_full_fit.tsv ext/data/n64n50u_full_target.tsv ext/n50/n64n50u_full_b64s1 64 10 1 10 0 26 && echo DONE
+2026-11-07_20:03:50 PAUSE n61_ltr_41_split101: others 39.0 cores, jobs 5, target 2 (requeued at front)
+2026-11-07_20:06:51 START n61_ltr_41_split101: python3 n61_run.py split101 41 20 ltr && echo DONE
+2026-11-07_20:15:07 PAUSE n61_ltr_41_split101: others 38.5 cores, jobs 4, target 2 (requeued at front)
+2026-11-07_20:18:08 PAUSE n61_ltr_37_split101: others 39.4 cores, jobs 3, target 2 (requeued at front)
+2026-11-07_20:41:12 START n61_ltr_37_split101: python3 n61_run.py split101 37 20 ltr && echo DONE
+2026-11-07_20:41:28 START n61_ltr_41_split101: python3 n61_run.py split101 41 20 ltr && echo DONE
+2026-11-07_20:45:44 PAUSE n61_ltr_41_split101: others 19.8 cores, jobs 4, target 2 (requeued at front)
+2026-11-07_20:48:45 PAUSE n61_ltr_37_split101: others 39.6 cores, jobs 3, target 2 (requeued at front)
+2026-11-07_20:53:46 START n61_ltr_37_split101: python3 n61_run.py split101 37 20 ltr && echo DONE
+2026-11-07_20:54:01 START n61_ltr_41_split101: python3 n61_run.py split101 41 20 ltr && echo DONE
+2026-11-07_21:06:17 RUNNER exit: queue empty, no jobs
+2026-11-07_23:06:55 RUNNER start HI 12 LO 2 SHARE 20
+2026-11-07_23:07:05 START n61_rtl_11_full: python3 n61_run.py full 11 20 rtl && echo DONE
+2026-11-07_23:07:20 START n61_rtl_23_full: python3 n61_run.py full 23 20 rtl && echo DONE
+2026-11-07_23:07:35 START n61_rtl_37_full: python3 n61_run.py full 37 20 rtl && echo DONE
+2026-11-07_23:07:51 START n61_rtl_41_full: python3 n61_run.py full 41 20 rtl && echo DONE
+2026-11-07_23:08:06 START n60g3_split101: mkdir -p ext/n60 && N60_K=20 ./n60_n50_beam_graph3 ext/data/n50g3_split101_fit.tsv ext/data/n50g3_split101_target.tsv ext/n60/split101_g3 20 1 10,15,20 0 25 && echo DONE
+2026-11-07_23:08:21 START n60u_split101: mkdir -p ext/n60 && N60_K=20 ./n60_n50_beam_graph3 ext/data/n50u_split101_fit.tsv ext/data/n50u_split101_target.tsv ext/n60/split101_u 20 1 10,15,20 0 25 && echo DONE
+2026-11-07_23:08:36 START n67n56g3_split101: ./n56_n50_beam_graph ext/data/n64n50g3_split101_fit.tsv ext/data/n64n50g3_split101_target.tsv ext/n56/split101_n64g3 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_23:08:51 START n67n56u_split101: ./n56_n50_beam_graph ext/data/n64n50u_split101_fit.tsv ext/data/n64n50u_split101_target.tsv ext/n56/split101_n64u 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_23:09:06 START n60g3_full: mkdir -p ext/n60 && N60_K=20 ./n60_n50_beam_graph3 ext/data/n50g3_full_fit.tsv ext/data/n50g3_full_target.tsv ext/n60/full_g3 20 1 10,15,20 0 25 && echo DONE
+2026-11-07_23:09:21 START n60u_full: mkdir -p ext/n60 && N60_K=20 ./n60_n50_beam_graph3 ext/data/n50u_full_fit.tsv ext/data/n50u_full_target.tsv ext/n60/full_u 20 1 10,15,20 0 25 && echo DONE
+2026-11-07_23:09:36 START n67n56g3_full: ./n56_n50_beam_graph ext/data/n64n50g3_full_fit.tsv ext/data/n64n50g3_full_target.tsv ext/n56/full_n64g3 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_23:09:51 START n67n56u_full: ./n56_n50_beam_graph ext/data/n64n50u_full_fit.tsv ext/data/n64n50u_full_target.tsv ext/n56/full_n64u 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_23:25:08 START n67n60g3_split101: mkdir -p ext/n60 && N60_K=20 ./n60_n50_beam_graph3 ext/data/n64n50g3_split101_fit.tsv ext/data/n64n50g3_split101_target.tsv ext/n60/split101_n64g3 20 1 10,15,20 0 25 && echo DONE
+2026-11-07_23:27:23 PAUSE n67n56u_full: others 3.7 cores, jobs 14, target 12 (requeued at front)
+2026-11-07_23:28:23 START n67n56u_full: ./n56_n50_beam_graph ext/data/n64n50u_full_fit.tsv ext/data/n64n50u_full_target.tsv ext/n56/full_n64u 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_23:30:39 PAUSE n67n56g3_full: others 4.3 cores, jobs 14, target 12 (requeued at front)
+2026-11-07_23:32:39 START n67n56g3_full: ./n56_n50_beam_graph ext/data/n64n50g3_full_fit.tsv ext/data/n64n50g3_full_target.tsv ext/n56/full_n64g3 20 1 10,15,20 0 24 && echo DONE
+2026-11-07_23:32:54 START n67n60u_split101: mkdir -p ext/n60 && N60_K=20 ./n60_n50_beam_graph3 ext/data/n64n50u_split101_fit.tsv ext/data/n64n50u_split101_target.tsv ext/n60/split101_n64u 20 1 10,15,20 0 25 && echo DONE
+2026-11-07_23:37:10 START n67n60g3_full: mkdir -p ext/n60 && N60_K=20 ./n60_n50_beam_graph3 ext/data/n64n50g3_full_fit.tsv ext/data/n64n50g3_full_target.tsv ext/n60/full_n64g3 20 1 10,15,20 0 25 && echo DONE
+2026-11-07_23:40:15 AUTO start
+2026-11-07_23:42:25 START n67n60u_full: mkdir -p ext/n60 && N60_K=20 ./n60_n50_beam_graph3 ext/data/n64n50u_full_fit.tsv ext/data/n64n50u_full_target.tsv ext/n60/full_n64u 20 1 10,15,20 0 25 && echo DONE
+2026-11-07_23:55:42 PAUSE n61_rtl_41_full: others 1.8 cores, jobs 13, target 12 (requeued at front)
+2026-11-08_00:04:43 START n61_rtl_41_full: python3 n61_run.py full 41 20 rtl && echo DONE
+2026-11-08_00:09:59 START n68_rtl_11_split101: python3 n68_run.py split101 11 20 rtl && echo DONE
+2026-11-08_00:19:15 START n68_rtl_23_split101: python3 n68_run.py split101 23 20 rtl && echo DONE
+2026-11-08_00:19:30 START n68_rtl_37_split101: python3 n68_run.py split101 37 20 rtl && echo DONE
+2026-11-08_00:19:45 START n68_rtl_41_split101: python3 n68_run.py split101 41 20 rtl && echo DONE
+2026-11-08_00:29:01 START n68_ltr_11_split101: python3 n68_run.py split101 11 20 ltr && echo DONE
+2026-11-08_00:32:17 START n68_ltr_23_split101: python3 n68_run.py split101 23 20 ltr && echo DONE
+2026-11-08_00:32:32 START n68_ltr_37_split101: python3 n68_run.py split101 37 20 ltr && echo DONE
+2026-11-08_00:39:48 START n68_ltr_41_split101: python3 n68_run.py split101 41 20 ltr && echo DONE
+2026-11-08_00:40:16 AUTOFINAL va01b529 vote 0.8382 / 0.8159 from log_n60_fin_s101.txt
+2026-11-08_00:42:03 PAUSE n68_ltr_41_split101: others 7.5 cores, jobs 13, target 12 (requeued at front)
+2026-11-08_00:45:03 START n68_ltr_41_split101: python3 n68_run.py split101 41 20 ltr && echo DONE
+2026-11-08_00:47:19 PAUSE n68_ltr_41_split101: others 14.4 cores, jobs 11, target 5 (requeued at front)
+2026-11-08_00:49:19 START n68_ltr_41_split101: python3 n68_run.py split101 41 20 ltr && echo DONE
+2026-11-08_00:51:35 START n68_rtl_11_full: python3 n68_run.py full 11 20 rtl && echo DONE
+2026-11-08_00:51:50 START n68_rtl_23_full: python3 n68_run.py full 23 20 rtl && echo DONE
+2026-11-08_01:04:06 START n68_rtl_37_full: python3 n68_run.py full 37 20 rtl && echo DONE
+2026-11-08_01:06:22 PAUSE n68_rtl_37_full: others 5.3 cores, jobs 13, target 12 (requeued at front)
+2026-11-08_01:07:22 START n68_rtl_37_full: python3 n68_run.py full 37 20 rtl && echo DONE
+2026-11-08_01:13:38 START n68_rtl_41_full: python3 n68_run.py full 41 20 rtl && echo DONE
+2026-11-08_01:22:54 START n68_ltr_11_full: python3 n68_run.py full 11 20 ltr && echo DONE
+2026-11-08_01:23:09 START n68_ltr_23_full: python3 n68_run.py full 23 20 ltr && echo DONE
+2026-11-08_01:23:24 START n68_ltr_37_full: python3 n68_run.py full 37 20 ltr && echo DONE
+2026-11-08_01:33:40 PAUSE n68_ltr_37_full: others 4.7 cores, jobs 13, target 12 (requeued at front)
+2026-11-08_01:34:41 START n68_ltr_37_full: python3 n68_run.py full 37 20 ltr && echo DONE
+2026-11-08_01:36:56 START n68_ltr_41_full: python3 n68_run.py full 41 20 ltr && echo DONE
+2026-11-08_01:37:11 START n70_n52g3r_split101: ./n52_n50_beam_lab ext/data/n52g3r_split101_fit.tsv ext/data/n52g3r_split101_target.tsv ext/n50/n70n52g3r_split101_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_01:49:27 PAUSE n70_n52g3r_split101: others 1.1 cores, jobs 13, target 12 (requeued at front)
+2026-11-08_01:50:27 START n70_n52g3r_split101: ./n52_n50_beam_lab ext/data/n52g3r_split101_fit.tsv ext/data/n52g3r_split101_target.tsv ext/n50/n70n52g3r_split101_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_01:55:44 START n70_n52g3_split101: ./n52_n50_beam_lab ext/data/n52g3_split101_fit.tsv ext/data/n52g3_split101_target.tsv ext/n50/n70n52g3_split101_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_01:55:59 START n70_n52xgr_split101: ./n52_n50_beam_lab ext/data/n52xgr_split101_fit.tsv ext/data/n52xgr_split101_target.tsv ext/n50/n70n52xgr_split101_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_01:59:14 START n70_n52g_split101: ./n52_n50_beam_lab ext/data/n64n52g_split101_fit.tsv ext/data/n64n52g_split101_target.tsv ext/n50/n70n52g_split101_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_02:00:19 AUTOFINAL va4d2b69 vote 0.8386 / 0.8163 from log_n68_fin_s101.txt
+2026-11-08_02:00:29 START n70_n50_split101: ./n50_beam_ck ext/data/n64n50_split101_fit.tsv ext/data/n64n50_split101_target.tsv ext/n50/n70n50_split101_b64s2 64 10 2 10 0 26 && echo DONE
+2026-11-08_02:07:45 PAUSE n70_n50_split101: others 10.8 cores, jobs 14, target 9 (requeued at front)
+2026-11-08_02:10:46 PAUSE n70_n52g_split101: others 11.1 cores, jobs 9, target 8 (requeued at front)
+2026-11-08_02:11:46 START n70_n52g_split101: ./n52_n50_beam_lab ext/data/n64n52g_split101_fit.tsv ext/data/n64n52g_split101_target.tsv ext/n50/n70n52g_split101_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_02:16:01 START n70_n50_split101: ./n50_beam_ck ext/data/n64n50_split101_fit.tsv ext/data/n64n50_split101_target.tsv ext/n50/n70n50_split101_b64s2 64 10 2 10 0 26 && echo DONE
+2026-11-08_02:16:16 START n70_n50u_split101: ./n50_beam_ck ext/data/n50u_split101_fit.tsv ext/data/n50u_split101_target.tsv ext/n50/n70n50u_split101_b64s2 64 10 2 10 0 26 && echo DONE
+2026-11-08_02:16:31 START n70_n52g3r_full: ./n52_n50_beam_lab ext/data/n52g3r_full_fit.tsv ext/data/n52g3r_full_target.tsv ext/n50/n70n52g3r_full_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_02:18:47 PAUSE n70_n52g3r_full: others 9.4 cores, jobs 11, target 10 (requeued at front)
+2026-11-08_02:19:47 START n70_n52g3r_full: ./n52_n50_beam_lab ext/data/n52g3r_full_fit.tsv ext/data/n52g3r_full_target.tsv ext/n50/n70n52g3r_full_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_02:20:02 START n70_n52g3_full: ./n52_n50_beam_lab ext/data/n52g3_full_fit.tsv ext/data/n52g3_full_target.tsv ext/n50/n70n52g3_full_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_02:20:17 START n70_n52xgr_full: ./n52_n50_beam_lab ext/data/n52xgr_full_fit.tsv ext/data/n52xgr_full_target.tsv ext/n50/n70n52xgr_full_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_02:21:32 START n70_n52g_full: ./n52_n50_beam_lab ext/data/n64n52g_full_fit.tsv ext/data/n64n52g_full_target.tsv ext/n50/n70n52g_full_b64s2 64 10 2 10 0 26 7200 && echo DONE
+2026-11-08_02:22:47 START n70_n50_full: ./n50_beam_ck ext/data/n64n50_full_fit.tsv ext/data/n64n50_full_target.tsv ext/n50/n70n50_full_b64s2 64 10 2 10 0 26 && echo DONE
+2026-11-08_02:27:03 START n70_n50u_full: ./n50_beam_ck ext/data/n50u_full_fit.tsv ext/data/n50u_full_target.tsv ext/n50/n70n50u_full_b64s2 64 10 2 10 0 26 && echo DONE
+2026-11-08_02:29:18 PAUSE n70_n50u_full: others 2.2 cores, jobs 13, target 12 (requeued at front)
+2026-11-08_02:30:18 START n70_n50u_full: ./n50_beam_ck ext/data/n50u_full_fit.tsv ext/data/n50u_full_target.tsv ext/n50/n70n50u_full_b64s2 64 10 2 10 0 26 && echo DONE
+2026-11-08_04:08:42 START n71_rtl_47_split101: python3 n68_run.py split101 47 20 rtl && echo DONE
+2026-11-08_04:08:57 START n71_ltr_47_split101: python3 n68_run.py split101 47 20 ltr && echo DONE
+2026-11-08_04:09:05 AUTO start
+2026-11-08_04:09:12 START n71_rtl_53_split101: python3 n68_run.py split101 53 20 rtl && echo DONE
+2026-11-08_04:09:28 START n71_ltr_53_split101: python3 n68_run.py split101 53 20 ltr && echo DONE
+2026-11-08_04:09:43 START n71_rtl_59_split101: python3 n68_run.py split101 59 20 rtl && echo DONE
+2026-11-08_04:09:58 START n71_ltr_59_split101: python3 n68_run.py split101 59 20 ltr && echo DONE
+2026-11-08_04:10:13 START n71_rtl_61_split101: python3 n68_run.py split101 61 20 rtl && echo DONE
+2026-11-08_04:10:28 START n71_ltr_61_split101: python3 n68_run.py split101 61 20 ltr && echo DONE
+2026-11-08_04:10:43 START n71_rtl_47_full: python3 n68_run.py full 47 20 rtl && echo DONE
+2026-11-08_04:10:58 START n71_ltr_47_full: python3 n68_run.py full 47 20 ltr && echo DONE
+2026-11-08_04:11:13 START n71_rtl_53_full: python3 n68_run.py full 53 20 rtl && echo DONE
+2026-11-08_04:19:05 AUTOFINAL va704e74 vote 0.8389 / 0.8170 from log_n73_fin_s101.txt
+2026-11-08_05:09:34 START n71_ltr_53_full: python3 n68_run.py full 53 20 ltr && echo DONE
+2026-11-08_05:09:49 START n71_rtl_59_full: python3 n68_run.py full 59 20 rtl && echo DONE
+2026-11-08_05:11:05 START n71_ltr_59_full: python3 n68_run.py full 59 20 ltr && echo DONE
+2026-11-08_05:11:20 START n71_rtl_61_full: python3 n68_run.py full 61 20 rtl && echo DONE
+2026-11-08_05:12:35 START n71_ltr_61_full: python3 n68_run.py full 61 20 ltr && echo DONE
+2026-11-08_05:12:50 START n72_11_split101: python3 n72_run.py split101 11 12 && echo DONE
+2026-11-08_05:13:05 START n72_23_split101: python3 n72_run.py split101 23 12 && echo DONE
+2026-11-08_05:13:20 START n72_37_split101: python3 n72_run.py split101 37 12 && echo DONE
+2026-11-08_05:17:36 START n72_41_split101: python3 n72_run.py split101 41 12 && echo DONE
+2026-11-08_05:18:51 START n72_47_split101: python3 n72_run.py split101 47 12 && echo DONE
+2026-11-08_05:19:06 START n72_53_split101: python3 n72_run.py split101 53 12 && echo DONE
+2026-11-08_05:46:24 START n72_59_split101: python3 n72_run.py split101 59 12 && echo DONE
+2026-11-08_05:46:39 START n72_61_split101: python3 n72_run.py split101 61 12 && echo DONE
+2026-11-08_05:46:54 START n72_11_full: python3 n72_run.py full 11 20 && echo DONE
+2026-11-08_05:51:10 START n72_23_full: python3 n72_run.py full 23 20 && echo DONE
+2026-11-08_05:51:25 START n72_37_full: python3 n72_run.py full 37 20 && echo DONE
+2026-11-08_05:51:40 START n72_41_full: python3 n72_run.py full 41 20 && echo DONE
+2026-11-08_06:07:56 START n72_47_full: python3 n72_run.py full 47 20 && echo DONE
+2026-11-08_06:14:13 START n72_53_full: python3 n72_run.py full 53 20 && echo DONE
+2026-11-08_06:15:28 START n72_59_full: python3 n72_run.py full 59 20 && echo DONE
+2026-11-08_06:17:43 START n72_61_full: python3 n72_run.py full 61 20 && echo DONE
+2026-11-08_07:07:03 RUNNER exit: queue empty, no jobs

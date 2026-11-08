@@ -1,0 +1,35 @@
+{
+  "experiment": "FI-2010 Setup 2 (pooled stocks)",
+  "reference": "Zhang, Zohren, Roberts, IEEE TSP 2019, Table II, printed p. 3007",
+  "training_file": "/data/cs24btech11036/lob/data/processed/Train_Dst_NoAuction_DecPre_CF_7.npy",
+  "test_files": [
+    "/data/cs24btech11036/lob/data/processed/Test_Dst_NoAuction_DecPre_CF_7.npy",
+    "/data/cs24btech11036/lob/data/processed/Test_Dst_NoAuction_DecPre_CF_8.npy",
+    "/data/cs24btech11036/lob/data/processed/Test_Dst_NoAuction_DecPre_CF_9.npy"
+  ],
+  "input_history_T": 100,
+  "prediction_horizons_ticks": [
+    50
+  ],
+  "train_validation_split": "first 80% train / final 20% validation of the pre-defined 7-day training matrix",
+  "test_period": "concatenation of CF_7, CF_8, CF_9 test matrices, matching reference PyTorch notebook",
+  "batch_size": 32,
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "adam_epsilon": 1.0,
+  "early_stopping": "validation accuracy",
+  "patience": 20,
+  "max_epochs_cap": 200,
+  "seed": 125,
+  "device": "cuda",
+  "label_mapping": {
+    "source_1": "up (0)",
+    "source_2": "stationary (1)",
+    "source_3": "down (2)"
+  },
+  "notes": [
+    "DeepLOB in this script is the reference PyTorch notebook architecture.",
+    "Raw logits plus CrossEntropyLoss are mathematically equivalent to softmax categorical cross entropy.",
+    "PyTorch/Keras Adam epsilon implementation details can differ; exact numeric reproduction is not guaranteed."
+  ]
+}

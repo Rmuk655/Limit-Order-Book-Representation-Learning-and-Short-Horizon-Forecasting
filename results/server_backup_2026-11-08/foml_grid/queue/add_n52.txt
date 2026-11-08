@@ -1,0 +1,6 @@
+n52_addrel_s101|python3 n52_addrel.py split101 && echo DONE
+n52_lab_s101|./n52_n50_beam_lab ext/data/n52g_split101_fit.tsv ext/data/n52g_split101_target.tsv ext/n50/split101_labg2b64s1 64 10 1 10 0 26 7200 && echo DONE
+n52_fin_s101|bash n52_finish.sh split101 && echo DONE
+n52_addrel_full|python3 n52_addrel.py full && echo DONE
+n52_lab_full|./n52_n50_beam_lab ext/data/n52g_full_fit.tsv ext/data/n52g_full_target.tsv ext/n50/full_labg2b64s1 64 10 1 10 0 26 7200 && echo DONE
+n52_fin_full|bash n52_finish.sh full && echo DONE
