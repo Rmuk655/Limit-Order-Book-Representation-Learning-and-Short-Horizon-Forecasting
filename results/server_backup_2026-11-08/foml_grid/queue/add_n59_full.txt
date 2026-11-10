@@ -1,3 +1,0 @@
-n59sl_lab_full|./n52_n50_beam_lab ext/data/n59sl_full_fit.tsv ext/data/n59sl_full_target.tsv ext/n50/n59sl_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
-n59srl_lab_full|./n52_n50_beam_lab ext/data/n59srl_full_fit.tsv ext/data/n59srl_full_target.tsv ext/n50/n59srl_full_b64s1 64 10 1 10 0 26 7200 && echo DONE
-n59sge20_full|./n56_n50_beam_graph ext/data/n59s_full_fit.tsv ext/data/n59s_full_target.tsv ext/n56/full_s 20 1 10,15,20 0 24 && echo DONE

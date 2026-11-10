@@ -8,4 +8,10 @@ Conventions used throughout the package
   (FI-2010's native 1/2/3 minus one).
 """
 
+import os
+
+# pyarrow's default mimalloc pool crashes (access violation in pandas string_arrow) after torch training
+# on Windows with pandas 3 / pyarrow 24. Use the system allocator; only effective if set before pyarrow loads.
+os.environ.setdefault("ARROW_DEFAULT_MEMORY_POOL", "system")
+
 __version__ = "0.1.0"

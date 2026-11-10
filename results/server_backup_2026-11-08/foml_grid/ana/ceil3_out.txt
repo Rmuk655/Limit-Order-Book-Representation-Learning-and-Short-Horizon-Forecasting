@@ -1,6 +1,0 @@
-systems 20
-UNANIMOUS_WRONG tokens 839 pts 4.98 head_wrong 611 label_only 228
-UNANIMOUS_WRONG top gold rels [('punct', 89), ('advmod', 60), ('nsubj', 58), ('compound', 54), ('amod', 51), ('case', 48), ('obl', 46), ('obj', 34), ('det', 32), ('cc', 32), ('nmod', 32), ('conj', 30)]
-UNANIMOUS_WRONG top (gold,pred) rel pairs [(('punct', 'punct'), 86), (('cc', 'cc'), 31), (('case', 'case'), 30), (('advmod', 'advmod'), 28), (('det', 'det'), 27), (('mark', 'case'), 18), (('nsubj', 'nsubj'), 17), (('compound', 'amod'), 17), (('amod', 'amod'), 16), (('nmod', 'obl'), 15), (('aux:pass', 'cop'), 15), (('amod', 'compound'), 14)]
-BINS [bin, dev_noncopy_share, test_share, dev_noncopy_LAS] [((1, 10), 0.1093, 0.2341, 0.8486), ((11, 20), 0.291, 0.3253, 0.8273), ((21, 30), 0.2493, 0.2315, 0.7952), ((31, 40), 0.1925, 0.103, 0.7894), ((41, 60), 0.098, 0.089, 0.7758), ((61, 9999), 0.06, 0.0171, 0.7126)]
-REWEIGHT dev_noncopy_LAS 0.8024 reweighted_to_test_lengths 0.8144

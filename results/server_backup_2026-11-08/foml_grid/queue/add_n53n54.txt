@@ -1,5 +1,0 @@
-as_g2|./n53_beam_as ext/data/n50g_split101_fit.tsv ext/data/n50g_split101_target.tsv ext/n50/split101_asg2b64s1 64 10 1 10 0 26 && echo DONE
-tri_b|./n50_beam_ck ext/data/n54_split101_fit.tsv ext/data/n54_split101_target.tsv ext/n50/split101_tribb64s1 64 10 1 10 0 26 && echo DONE
-tri_g|./n50_beam_ck ext/data/n54g_split101_fit.tsv ext/data/n54g_split101_target.tsv ext/n50/split101_trigb64s1 64 10 1 10 0 26 && echo DONE
-tri_gr|./n50_beam_ck ext/data/n54gr_split101_fit.tsv ext/data/n54gr_split101_target.tsv ext/n50/split101_trigrb64s1 64 10 1 10 0 26 && echo DONE
-full_uf2|./n50_beam_ck ext/data/n51u_full_trn2.tsv ext/data/n51u_full_fold2.tsv ext/n50/full_uf2 64 10 1 10 0 26 && echo DONE

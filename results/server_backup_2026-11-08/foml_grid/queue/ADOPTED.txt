@@ -1,2 +1,0 @@
-va4d2b69 out/submission_va4d2b69nr_1seeds_FULLFORMAT.csv 0.8392 0.8165 2026-11-08_02:50:20
-va704e74 out/submission_va704e74nr_1seeds_FULLFORMAT.csv 0.8393 0.8170 2026-11-08_04:29:05

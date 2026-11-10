@@ -1,8 +1,0 @@
-n57full_rtl_11|python3 n57_run.py full 11 20 rtl && echo DONE
-n57full_ltr_11|python3 n57_run.py full 11 20 ltr && echo DONE
-n57full_rtl_23|python3 n57_run.py full 23 20 rtl && echo DONE
-n57full_ltr_23|python3 n57_run.py full 23 20 ltr && echo DONE
-n57full_rtl_37|python3 n57_run.py full 37 20 rtl && echo DONE
-n57full_ltr_37|python3 n57_run.py full 37 20 ltr && echo DONE
-n57full_rtl_41|python3 n57_run.py full 41 20 rtl && echo DONE
-n57full_ltr_41|python3 n57_run.py full 41 20 ltr && echo DONE
