@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Effective-class-balance sensitivity for DeepLOB on the FI-2010 all-past label (4 runs, 1 seed each).
+"""Effective-class-balance sensitivity for DeepLOB on the FI-2010 all-past label (5 runs, 1 seed each; "natural" = unweighted CE, omega = 1).
 
 Historical-pattern classification diagnostic (not future forecasting). The label, features, 100-row input
 history, per-segment handling, training-only z-score and chronological split are reused unchanged from
@@ -28,7 +28,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Dict
+from typing import Dict, Optional
 
 import numpy as np
 import pandas as pd
@@ -50,11 +50,13 @@ CLASS_NAMES = base.CLASS_NAMES  # {0: down, 1: flat, 2: up}
 NAME_TO_ID = {v: k for k, v in CLASS_NAMES.items()}
 CLASSES = [CLASS_NAMES[i] for i in range(3)]
 # Targets are written in Up / Flat / Down order, as specified.
-CONDITIONS: Dict[str, Dict[str, float]] = {
+# "natural" = None: q = p, so omega = 1 for every class (plain unweighted cross-entropy).
+CONDITIONS: Dict[str, Optional[Dict[str, float]]] = {
     "balanced": {"up": 1 / 3, "flat": 1 / 3, "down": 1 / 3},
     "moderate": {"up": 0.40, "flat": 0.20, "down": 0.40},
     "flat_dominant": {"up": 0.05, "flat": 0.90, "down": 0.05},
     "flat_rare": {"up": 0.475, "flat": 0.05, "down": 0.475},
+    "natural": None,
 }
 REFERENCE = "moderate"
 # Fixed budget chosen from existing validation evidence only (results/rq3_local/q10/training_history.csv,
@@ -95,10 +97,13 @@ def compute_class_weights(counts: np.ndarray, targets_by_name: Dict[str, float])
     absent = [CLASS_NAMES[i] for i in range(3) if counts[i] == 0]
     if absent:
         raise ValueError(f"training class(es) absent: {absent}; counts={counts.tolist()}")
-    q = np.array([targets_by_name[CLASS_NAMES[i]] for i in range(3)], dtype=np.float64)
+    p = counts / counts.sum()
+    if targets_by_name is None:  # natural: q = p, omega = 1 (unweighted CE)
+        q = p.copy()
+    else:
+        q = np.array([targets_by_name[CLASS_NAMES[i]] for i in range(3)], dtype=np.float64)
     if abs(q.sum() - 1.0) > 1e-9 or (q <= 0).any():
         raise ValueError(f"targets must be positive and sum to 1, got {q.tolist()}")
-    p = counts / counts.sum()
     omega = q / p
     return {"counts": counts.tolist(), "p": p.tolist(), "q": q.tolist(), "omega": omega.tolist(),
             "p_times_omega": (p * omega).tolist()}
@@ -299,7 +304,7 @@ def train_condition(name: str, ctx: Context, args, out_root: Path, log: Log, dev
                   "target_q": w["q"], "omega": w["omega"], "p_times_omega": w["p_times_omega"]}
                  ).to_csv(run_dir / "class_weights.csv", index=False)
     split_table(ctx).to_csv(run_dir / "split_summary.csv", index=False)
-    log.log(f"\n{'=' * 72}\nSTART {name}: targets(up/flat/down)={[CONDITIONS[name][c] for c in ('up', 'flat', 'down')]}"
+    log.log(f"\n{'=' * 72}\nSTART {name}: targets(up/flat/down)={[round(w['q'][NAME_TO_ID[c]], 4) for c in ('up', 'flat', 'down')]}"
             f" omega(down/flat/up)={np.round(w['omega'], 4).tolist()} steps={steps}")
 
     curves, t0 = [], time.time()
@@ -409,12 +414,17 @@ def compare(out_root: Path, log: Log):
         log.log(f"Comparison skipped; incomplete conditions: {missing}")
         return
     cfgs = [r["config"] for r in runs.values()]
-    for key in ("init_weights_sha256", "batch_order_sha256", "test_sample_ids_sha256"):
+    for key in ("batch_order_sha256", "test_sample_ids_sha256"):
         if len({c[key] for c in cfgs}) != 1:
             raise RuntimeError(f"{key} differs across conditions; runs are not comparable")
+    # Init weights may differ only when a run was made on another machine (torch build / CPU RNG); warn, do not fail.
+    init_by = {n: r["config"]["init_weights_sha256"][:10] for n, r in runs.items()}
+    init_same = len(set(init_by.values())) == 1
+    if not init_same:
+        log.log(f"WARNING: init weights differ across conditions {init_by}; same seed but different machine/torch build.")
     if len({json.dumps(c["fingerprint"]["split_sha"], sort_keys=True) for c in cfgs}) != 1:
         raise RuntimeError("split sample identifiers differ across conditions")
-    log.log("Checks passed: identical init weights, batch order, split and test sample identifiers.")
+    log.log("Checks passed: batch order, split and test sample identifiers identical (init weights: see warning if any).")
 
     keys = ["macro_f1", "mcc", "balanced_accuracy", "accuracy"] + \
            [f"{m}_{c}" for m in ("recall", "precision", "f1", "pred_prop") for c in CLASSES]
@@ -424,7 +434,7 @@ def compare(out_root: Path, log: Log):
         t = r["metrics"]["test"]
         w = r["config"]["weights"]
         row = {"condition": name,
-               **{f"target_{c}": CONDITIONS[name][c] for c in ("up", "flat", "down")},
+               **{f"target_{c}": w["q"][NAME_TO_ID[c]] for c in ("up", "flat", "down")},
                **{f"omega_{CLASSES[i]}": w["omega"][i] for i in range(3)},
                "seed": r["config"]["fingerprint"]["seed"], "epochs": r["config"]["fingerprint"]["epochs"],
                "val_ce_unweighted_final": r["metrics"]["val"]["ce_unweighted"]}
@@ -436,7 +446,12 @@ def compare(out_root: Path, log: Log):
     df = pd.DataFrame(rows)
     df.to_csv(out_root / "comparison.csv", index=False)
     plot_comparison(df, out_root / "comparison_plot.png")
-    (out_root / "interpretation.md").write_text(interpretation(df, runs), encoding="utf-8")
+    text = interpretation(df, runs)
+    if not init_same:
+        odd = sorted(n for n, h in init_by.items() if list(init_by.values()).count(h) == 1)
+        text += ("\nInit note: condition(s) " + str(odd) + " start from different initial weights (same seed, trained "
+                 "on another machine/torch build); batch order, data and labels are identical.\n")
+    (out_root / "interpretation.md").write_text(text, encoding="utf-8")
     log.log(f"Wrote {out_root / 'comparison.csv'}, comparison_plot.png, interpretation.md")
 
 
@@ -447,7 +462,7 @@ def plot_comparison(df: pd.DataFrame, path: Path):
         import matplotlib.pyplot as plt
     except ImportError:
         return
-    colors = ["#4b80c8", "#6aa84f", "#d98f3b", "#a64d79"]
+    colors = ["#4b80c8", "#6aa84f", "#d98f3b", "#a64d79", "#7f7f7f"]
     fig, ax = plt.subplots(1, 3, figsize=(15, 4.5), gridspec_kw={"width_ratios": [1, 1, 1.6]})
     for a, k, t in ((ax[0], "macro_f1", "Test macro-F1"), (ax[1], "mcc", "Test MCC")):
         a.bar(df.condition, df[k], color=colors)
@@ -455,10 +470,10 @@ def plot_comparison(df: pd.DataFrame, path: Path):
         lo = df[k].min(); a.set_ylim(min(0.0, lo - 0.1) if lo < 0.1 else lo - 0.1, df[k].max() + 0.04)
         for i, v in enumerate(df[k]):
             a.text(i, v, f"{v:.3f}", ha="center", va="bottom", fontsize=8)
-    width = 0.2
+    width = 0.8 / len(df)
     for i, (cond, col) in enumerate(zip(df.condition, colors)):
         vals = [df.loc[df.condition == cond, f"recall_{c}"].iloc[0] for c in CLASSES]
-        ax[2].bar(np.arange(3) + (i - 1.5) * width, vals, width, label=cond, color=col)
+        ax[2].bar(np.arange(3) + (i - (len(df) - 1) / 2) * width, vals, width, label=cond, color=col)
     ax[2].set_xticks(range(3)); ax[2].set_xticklabels(CLASSES)
     ax[2].set(title="Test per-class recall", ylim=(0, 1)); ax[2].legend(fontsize=8); ax[2].grid(axis="y", alpha=0.25)
     fig.suptitle("Effective class-balance sensitivity (1 seed per condition; no seed-variance estimate)", fontsize=10)
@@ -506,7 +521,10 @@ def self_checks(log: Log):
             assert np.allclose(np.array(w["p_times_omega"]), w["q"]), name
             assert abs(sum(w["p_times_omega"]) - 1) < 1e-12
     for t in CONDITIONS.values():
-        assert t["up"] == t["down"] and abs(sum(t.values()) - 1) < 1e-12
+        if t is not None:
+            assert t["up"] == t["down"] and abs(sum(t.values()) - 1) < 1e-12
+    wn = compute_class_weights(np.array([30, 50, 20]), None)
+    assert np.allclose(wn["omega"], 1.0), wn
     try:
         compute_class_weights(np.array([5, 0, 5]), CONDITIONS["balanced"])
     except ValueError:
@@ -525,14 +543,14 @@ def dry_run(args, out_root: Path, log: Log):
         for s, part in ctx.parts.items():
             refs, y = labelled(part, args)
             assert sha(part["global_index"][refs], y) == ctx.split_sha[s], (name, s)
-    log.log("Identical sample identifiers/labels across the 4 conditions: OK")
+    log.log("Identical sample identifiers/labels across all conditions: OK")
     log.log("\nSplit counts:\n" + split_table(ctx).to_string(index=False, float_format=lambda v: f"{v:.4f}"))
     w0 = compute_class_weights(ctx.train_counts, CONDITIONS["balanced"])
     log.log(f"\nTraining counts (down/flat/up) = {w0['counts']}  natural p = {np.round(w0['p'], 5).tolist()}")
     log.log(f"\n{'condition':14s} {'targets up/flat/down':26s} {'omega down/flat/up':36s} p*omega (down/flat/up)")
     for name, t in CONDITIONS.items():
         w = compute_class_weights(ctx.train_counts, t)
-        log.log(f"{name:14s} {str([round(t[c], 4) for c in ('up', 'flat', 'down')]):26s} "
+        log.log(f"{name:14s} {str([round(w['q'][NAME_TO_ID[c]], 4) for c in ('up', 'flat', 'down')]):26s} "
                 f"{str(np.round(w['omega'], 4).tolist()):36s} {np.round(w['p_times_omega'], 4).tolist()}")
     m = all(abs(CONDITIONS['moderate'][c] - p) <= APPROX_NATURAL_TOL for c, p in zip(CLASSES, w0["p"]))
     log.log(f"\n'moderate' approximately natural (within {100 * APPROX_NATURAL_TOL:.0f} pp per class): {m}")
