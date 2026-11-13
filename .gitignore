@@ -62,3 +62,6 @@ CLAUDE.md
 
 # Raw benchmark data (large)
 IndividualBenchmarkDatasets/
+
+# per-sample predictions for the natural run stay local
+results/class_balance_sensitivity/natural/test_predictions.csv
