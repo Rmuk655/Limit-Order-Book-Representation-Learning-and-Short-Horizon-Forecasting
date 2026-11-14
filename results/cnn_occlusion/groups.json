@@ -1,0 +1,10 @@
+{
+ "levels": 10,
+ "T": 100,
+ "fields": [
+  "ask_price",
+  "ask_volume",
+  "bid_price",
+  "bid_volume"
+ ]
+}

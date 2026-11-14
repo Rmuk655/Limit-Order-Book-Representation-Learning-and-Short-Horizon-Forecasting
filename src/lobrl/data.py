@@ -140,6 +140,12 @@ def zscore(train: np.ndarray, *others: np.ndarray, mode: str = "feature"):
     return [(a - mu) / sd for a in (train, *others)]
 
 
+def minmax(train: np.ndarray, *others: np.ndarray):
+    """Per-column min-max scaling with the training rows' min and max."""
+    lo, hi = train.min(0), train.max(0)
+    return [(a - lo) / (hi - lo + 1e-8) for a in (train, *others)]
+
+
 # ---------------------------------------------------------------- windows
 class LOBWindows(Dataset):
     """Item t -> (x[t-T+1 : t+1, :4*levels] as (1, T, 4L) tensor, y[t])."""
@@ -164,7 +170,7 @@ class LOBWindows(Dataset):
 # released labels. Splits are by whole days; normalisation is fitted on the training days only; a window
 # never crosses a (stock, day) segment, because the files put different stocks and days side by side.
 FI_SPLIT = {"train": (1, 2, 3, 4, 5, 6, 7), "val": (8,), "day9": (9,), "day10": (10,)}
-FI_NORMS = ("train", "train_global", "released", "none")
+FI_NORMS = ("train", "train_global", "released", "released_minmax", "none")
 
 
 def build_fi2010(path: Path = CACHE / "fi2010.npz") -> Path:
@@ -194,26 +200,32 @@ def window_ends(segment: np.ndarray, history: int, horizon_rows: int = 0) -> np.
     return (idx - first >= max(history - 1, 1)) & (last - idx >= horizon_rows)
 
 
-def fi2010_arrays(norm: str = "train", split: dict = FI_SPLIT):
+def fi2010_arrays(norm: str = "train", split: dict = FI_SPLIT, fit_stocks=None):
     """{split: (x (n, 40) float32, y (n, 5), stock, day)} with normalisation fitted on split["train"].
 
-    train        : per-column z-score, mean/std of the training days, all stocks pooled (for days 1-8
-                   this equals the released ZScore files exactly, see results/data_audit.md)
-    train_global : one mean/std for all prices and one for all volumes (keeps level ordering)
-    released     : like "train", but each test day as released (day d uses days 1..d-1 statistics)
-    none         : raw DecPre
+    train           : per-column z-score, mean/std of the training days, all stocks pooled (for days 1-8
+                      this equals the released ZScore files exactly, see results/data_audit.md)
+    train_global    : one mean/std for all prices and one for all volumes (keeps level ordering)
+    released        : like "train", but each test day as released (day d uses days 1..d-1 statistics)
+    released_minmax : per-column min-max of the training days, each test day from the released MinMax files
+    none            : raw DecPre
+    fit_stocks      : fit the statistics on these stocks' training rows only (stock-transfer runs)
     """
     path = CACHE / "fi2010.npz"
     z = np.load(path if path.exists() else build_fi2010(path))
     lob, day = z["lob"].astype(np.float64), z["day"]
     tr = np.isin(day, split["train"])
+    if fit_stocks is not None:
+        tr &= np.isin(z["stock"], fit_stocks)
     if norm not in FI_NORMS:
         raise ValueError(norm)
-    if norm != "none":
+    if norm == "released_minmax":
+        lob = minmax(lob[tr], lob)[1]
+    elif norm != "none":
         lob = zscore(lob[tr], lob, mode="global" if norm == "train_global" else "feature")[1]
-    if norm == "released":  # rows of day d are stored in that day's file order
+    if norm in ("released", "released_minmax"):  # rows of day d are stored in that day's file order
         for d in np.setdiff1d(np.unique(day), split["train"]):
-            lob[day == d] = fi2010_day(d, "ZScore")[:, :40]
+            lob[day == d] = fi2010_day(d, "ZScore" if norm == "released" else "MinMax")[:, :40]
     return {name: (lob[m].astype(np.float32), z["y"][m], z["stock"][m], day[m])
             for name, days in split.items() for m in [np.isin(day, days)]}
 
@@ -225,7 +237,7 @@ def class_weights(ds: LOBWindows) -> torch.Tensor:
 
 
 def get_fi2010(horizon: int = 10, levels: int = 10, history: int = 100, norm: str = "train",
-               batch_size: int = 64, split: dict = FI_SPLIT, label_shift: int = 0, **loader_kw):
+               batch_size: int = 64, split: dict = FI_SPLIT, label_shift: int = 0, train_stocks=None, **loader_kw):
     """Leakage-safe FI-2010 DataLoaders for every split (train shuffled, the rest in time order) and the
     class weights of the training windows. horizon is in events (1 row = 10 events).
 
@@ -235,16 +247,21 @@ def get_fi2010(horizon: int = 10, levels: int = 10, history: int = 100, norm: st
     from row t-1 into the rows starting at t (results/data_audit.md section 4), so it overlaps the input window.
     Shifted-label results are a diagnostic, never a reproduction result, and s must not be chosen by score.
     Windows whose label (horizon plus shift) would leave their stock-day are dropped, so a shift cannot move a
-    label across a stock or day boundary."""
+    label across a stock or day boundary.
+
+    train_stocks (e.g. (3,)) keeps only those stocks' windows in train and val and fits the normalisation on
+    them; the test days keep all 5 stocks (stock-transfer experiment)."""
     from torch.utils.data import DataLoader
 
     if label_shift < 0:
         raise ValueError("label_shift must be >= 0")
     k = FI_HORIZONS.index(horizon)
     out = {}
-    for name, (x, y, stock, day) in fi2010_arrays(norm, split).items():
+    for name, (x, y, stock, day) in fi2010_arrays(norm, split, fit_stocks=train_stocks).items():
         yk = np.roll(y[:, k].astype(np.int64), -label_shift)  # rows that wrapped round are dropped by `valid`
         valid = window_ends(stock.astype(int) * 100 + day, history, horizon // 10 + label_shift)
+        if train_stocks is not None and name in ("train", "val"):
+            valid &= np.isin(stock, train_stocks)
         out[name] = DataLoader(LOBWindows(x, yk, history, levels, valid=valid), batch_size=batch_size,
                                shuffle=name == "train", **loader_kw)
     out["class_weights"] = class_weights(out["train"].dataset)

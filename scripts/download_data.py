@@ -86,6 +86,23 @@ def fi2010_full():  # official release (1.86 GB zip); keeps NoAuction DecPre + Z
     (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
 
 
+def fi2010_released():  # released ZScore + MinMax files of days 8-10 (Test_CF_7..9) -> .npy, for norm=released*
+    import numpy as np
+    import pandas as pd
+    cache = ROOT / "data" / "processed" / "fi2010_full"
+    cache.mkdir(parents=True, exist_ok=True)
+    roots = [RAW / "fi2010_full", ROOT / "data" / "published"]
+    for norm in ("ZScore", "MinMax"):
+        for i in (7, 8, 9):
+            name = f"Test_Dst_NoAuction_{norm}_CF_{i}"
+            if (cache / f"{name}.npy").exists():
+                continue
+            src = next((p for r in roots if r.exists() for p in r.rglob(f"{name}.txt")), None)
+            assert src, f"{name}.txt not found under {roots}; download the official FI-2010 release first"
+            print("convert", src)
+            np.save(cache / f"{name}.npy", pd.read_csv(src, sep=r"\s+", header=None, dtype=np.float64).to_numpy().T)
+
+
 def lobench():  # ~56 MB, 50 de-identified SZSE stocks
     api = f"{HF.replace('/datasets', '/api/datasets')}/mythezone/LOBench-A-share-processed/tree/main/deidentified_50stock_panel"
     for e in json.load(urllib.request.urlopen(api)):

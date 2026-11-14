@@ -1,0 +1,2 @@
+horizon,levels,history,weighted_loss,norm,train_stock,seeds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_ovr_mean,roc_auc_ovr_std,directional_auc_mean,directional_auc_std,last_move_macro_f1_mean,last_move_macro_f1_std,last_move_mcc_mean,last_move_mcc_std,parameters_mean,parameters_std,latency_ms_mean,latency_ms_std,best_epoch_mean,best_epoch_std
+10,10,100,False,train,0,3,0.8090,0.0043,0.6943,0.0055,0.5729,0.0085,0.8733,0.0035,0.8585,0.0041,0.7954,0.0000,0.7161,0.0000,140067.0000,0.0000,2.2773,0.0408,16.0000,2.0000

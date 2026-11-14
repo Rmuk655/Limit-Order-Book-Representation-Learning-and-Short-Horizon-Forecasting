@@ -62,3 +62,6 @@ CLAUDE.md
 
 # Raw benchmark data (large)
 IndividualBenchmarkDatasets/
+
+# raw data archives
+*.tgz
