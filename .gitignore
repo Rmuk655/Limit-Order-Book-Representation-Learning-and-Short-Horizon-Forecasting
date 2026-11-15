@@ -68,3 +68,6 @@ results/class_balance_sensitivity/natural/test_predictions.csv
 
 # raw data archives
 *.tgz
+
+# standalone model scripts (cnn.py, transLOB.py, ...): data cache
+.lob_cache/
