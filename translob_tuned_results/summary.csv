@@ -1,0 +1,11 @@
+model,horizon,levels,history,weighted_loss,norm,train_stock,holdout_stock,seeds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,mcc_mean,mcc_std,roc_auc_ovr_mean,roc_auc_ovr_std,directional_auc_mean,directional_auc_std,last_move_macro_f1_mean,last_move_macro_f1_std,last_move_mcc_mean,last_move_mcc_std,parameters_mean,parameters_std,latency_ms_mean,latency_ms_std,best_epoch_mean,best_epoch_std
+translob_tuned,10,10,100,True,train,0,0,1,0.8461,,0.7911,,0.6864,,0.9144,,0.9549,,0.7954,,0.7161,,74275.0000,,16.3095,,29.0000,
+translob_tuned,10,10,100,True,train,0,1,1,0.8383,,0.7820,,0.6727,,0.9098,,0.9518,,0.7954,,0.7161,,74275.0000,,7.1735,,27.0000,
+translob_tuned,10,10,100,True,train,0,2,1,0.8327,,0.7737,,0.6612,,0.9074,,0.9474,,0.7954,,0.7161,,74275.0000,,13.1893,,30.0000,
+translob_tuned,10,10,100,True,train,0,3,1,0.8299,,0.7701,,0.6565,,0.9048,,0.9442,,0.7954,,0.7161,,74275.0000,,14.2171,,26.0000,
+translob_tuned,10,10,100,True,train,0,4,1,0.8481,,0.7936,,0.6896,,0.9154,,0.9559,,0.7954,,0.7161,,74275.0000,,12.8013,,26.0000,
+translob_tuned,10,10,100,True,train,0,5,1,0.8304,,0.7690,,0.6518,,0.9059,,0.9489,,0.7954,,0.7161,,74275.0000,,14.0868,,21.0000,
+translob_tuned,20,10,100,True,train,0,0,1,0.7388,,0.6865,,0.5326,,0.8506,,0.8874,,0.6831,,0.5824,,74275.0000,,15.6578,,26.0000,
+translob_tuned,30,10,100,True,train,0,0,1,0.8126,,0.7907,,0.6854,,0.9096,,0.9479,,0.5702,,0.4528,,74275.0000,,13.1687,,23.0000,
+translob_tuned,50,10,100,True,train,0,0,1,0.8658,,0.8628,,0.7923,,0.9533,,0.9785,,0.4616,,0.3284,,74275.0000,,11.4560,,28.0000,
+translob_tuned,100,10,100,True,train,0,0,1,0.7761,,0.7751,,0.6639,,0.9106,,0.9248,,0.3503,,0.2058,,74275.0000,,16.1896,,27.0000,
