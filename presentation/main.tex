@@ -23,7 +23,7 @@
 \institute[IIT Hyderabad]{Indian Institute of Technology Hyderabad}
 \date{November 2026}
 
-\newcommand{\fig}[2][0.9]{{\centering\includegraphics[width=#1\linewidth,height=0.68\textheight,keepaspectratio]{figs/#2}\par}}
+\newcommand{\fig}[2][0.9]{{\centering\includegraphics[width=#1\linewidth,height=0.74\textheight,keepaspectratio]{figs/#2}\par}}
 
 \begin{document}
 
@@ -183,7 +183,7 @@
 \end{frame}
 
 \begin{frame}{RQ1, depth: CNN agrees}
-  \fig[0.8]{cnn_levels.png}
+  \fig[1]{cnn_levels.png}
   \small Same sweep with our CNN (weighted CE): macro-F1 0.584, 0.620, 0.658, 0.673, 0.697 for $L=1,2,3,5,10$. Two independent architectures, same curve shape.
 \end{frame}
 
@@ -211,7 +211,7 @@
 \end{frame}
 
 \begin{frame}{RQ1, history: CNN, including very short windows}
-  \fig[0.8]{cnn_history.png}
+  {\centering\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{figs/cnn_history.png}\par}
   \small CNN, $h=10$: $T=10$ gives 0.705 and $T=20$ gives 0.707, the same as $T=100$ (0.697 $\pm$ 0.008, 3 seeds). $T=1$ (a single snapshot) is near chance, so some time context is needed, but only a little. History 10 cannot be run in DeepLOB because its pooling needs a longer window.
 \end{frame}
 
@@ -261,6 +261,30 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{TransLOB: is a transformer needed?}
+  \small Test days 9--10, $L=10$, $T=100$, weighted CE, 3 seeds, mean $\pm$ std.
+  \medskip
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
+    \midrule
+    TransLOB macro-F1 & 0.665 $\pm$ 0.010 & 0.598 $\pm$ 0.004 & 0.646 $\pm$ 0.001 & 0.683 $\pm$ 0.004 & 0.672 $\pm$ 0.013\\
+    DeepLOB macro-F1 & 0.704 $\pm$ 0.008 & 0.621 $\pm$ 0.004 & 0.693 $\pm$ 0.004 & 0.743 $\pm$ 0.002 & 0.745 $\pm$ 0.006\\
+    CNN macro-F1 & 0.697 & 0.619 & 0.687 & 0.742 & 0.741\\
+    \midrule
+    TransLOB MCC & 0.514 $\pm$ 0.016 & 0.414 $\pm$ 0.006 & 0.485 $\pm$ 0.001 & 0.536 $\pm$ 0.005 & 0.506 $\pm$ 0.019\\
+    DeepLOB MCC & 0.576 $\pm$ 0.010 & 0.452 $\pm$ 0.005 & 0.554 $\pm$ 0.006 & 0.626 $\pm$ 0.002 & 0.617 $\pm$ 0.010\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item TransLOB is below DeepLOB at every horizon: macro-F1 gap 0.02 to 0.07, MCC gap 0.04 to 0.11.
+    \item \textbf{Not on this data.} With 101,940 parameters (CNN: 140,067) the transformer adds nothing over convolutions.
+  \end{itemize}
+\end{frame}
+
 %% ------------------------------------------------------------
 \section{RQ3: robustness}
 
@@ -306,7 +330,7 @@
 \end{frame}
 
 \begin{frame}{RQ3, label horizon and smoothing}
-  \fig[0.8]{rq3_released_metrics_vs_horizon.png}
+  \fig[1]{rq3_released_metrics_vs_horizon.png}
   \small Test metrics vs.\ horizon on the released split. The smoothed-label horizon changes the task more than any model choice: the horizon-20 dip and the long-horizon plateau are properties of the labels.
 \end{frame}
 
@@ -416,10 +440,33 @@
   \small Macro-F1 drop (points) when a group of inputs is masked, test days 9--10. Hiding volumes costs 29 to 43 points; hiding prices costs only 5 to 14. The model reads queue sizes far more than price levels, and prices matter more as the horizon grows.
 \end{frame}
 
+\begin{frame}{TransLOB attention maps}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \centering\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{figs/attention_mean.png}
+    \column{0.5\textwidth}
+    \centering\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{figs/attention_lookback.png}
+  \end{columns}
+  \medskip
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
+    \midrule
+    Mean look-back (events) & 23.9 & 29.6 & 28.0 & 32.3 & 35.0\\
+    Attention share on last 10 events & 0.45 & 0.35 & 0.39 & 0.30 & 0.26\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \small Averaged over 3 seeds and all layer/head entries ($T=100$). Attention reaches further back as the horizon grows; heads vary widely.
+\end{frame}
+
 \begin{frame}{Interpretability, honest status}
   \begin{itemize}
     \item Integrated Gradients: run for DeepLOB through Captum at three horizons (attribution tables and figures in \texttt{deeplob\_captum\_bundle/captum\_visualizations/}); a separate IG implementation for the CNN lives in \texttt{results/cnn\_ig/}.
     \item Occlusion: CNN only, five horizons, ask/bid side and price/volume field groups.
+    \item TransLOB attention: maps and look-back from the trained checkpoints (5 horizons, 3 seeds).
     \item Not done: an attention-vs-LSTM significance test, because TransLOB is a different architecture, not DeepLOB with attention swapped in.
   \end{itemize}
 \end{frame}
@@ -450,7 +497,7 @@
     \item CNN depth, history, normalisation and class-balance sweeps are mostly single-seed; the horizon sweep and the weighted-loss baseline have 3 seeds.
     \item The class-balance experiment is one seed per condition.
     \item The LOBSTER data is one day per stock, so transfer there is a small test.
-    \item TransLOB: implemented with the paper's hyperparameters and a 15-run protocol (5 horizons, 3 seeds); results are not in this deck.
+    \item TransLOB uses the paper's hyperparameters (5 horizons, 3 seeds); attention is compared descriptively, without a significance test.
     \item OFI uses logistic regression only; gradient boosting is not run.
     \item Parameter counts and inference time are not comparable across models (batched vs.\ single-window timing).
   \end{itemize}
@@ -469,7 +516,7 @@
 
 \begin{frame}{What we would do next}
   \begin{itemize}
-    \item Finish the TransLOB runs and report the attention comparison at matched horizons.
+    \item A matched-horizon significance test of TransLOB attention against DeepLOB.
     \item Multi-seed CNN sweeps for depth, history and normalisation.
     \item Per-stock normalisation as the default for any transfer experiment.
     \item Evaluate on point-in-time labels (not smoothed) to measure tradeable signal.
