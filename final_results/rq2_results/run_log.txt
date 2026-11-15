@@ -1,0 +1,70 @@
+Runs per model (seeds): CNN: pooled 3, transfer 1, loso 3; MLP: pooled 3, transfer 3, loso 3; CKS OFI + LR: pooled 1, transfer 1, loso 1
+CNN : 22 run(s) in results\cnn_results
+
+Figures
+  rq2_results\fig1_transfer_matrices.png
+  rq2_results\fig2_conditions.png
+  rq2_results\fig3_loso_per_stock.png
+  rq2_results\fig4_transfer_costs.png
+
+# RQ2 - answer from the saved results
+
+Default setting (N = 10, T = 100, h = 10, class-weighted CE, normalisation fitted on the training stocks only), test days 9-10, scored on each test stock; values are means over the 5 test stocks and over seeds. Seeds - CNN: pooled 3, transfer 1, loso 3; MLP: pooled 3, transfer 3, loso 3; CKS OFI + LR: pooled 1, transfer 1, loso 1. OFI + LR uses the CKS features.
+
+## 1. Seen vs unseen stocks
+
+| Model | Metric | Own stock only (seen) | One other stock (unseen) | Four others (unseen) | Four incl. it (seen) | All five (seen) |
+|---|---|---|---|---|---|---|
+| CNN | Macro-F1 (%) | 33.15 | 24.28 | 58.17 | 66.23 | 68.09 |
+| CNN | MCC | 0.028 | 0.009 | 0.425 | 0.516 | 0.537 |
+| CNN | Directional AUC | 0.505 | 0.502 | 0.781 | 0.842 | 0.863 |
+| MLP | Macro-F1 (%) | 44.59 | 25.42 | 40.03 | 46.82 | 47.83 |
+| MLP | MCC | 0.176 | 0.033 | 0.196 | 0.241 | 0.253 |
+| MLP | Directional AUC | 0.745 | 0.628 | 0.731 | 0.767 | 0.771 |
+| CKS OFI + LR | Macro-F1 (%) | 71.66 | 66.92 | 67.39 | 69.26 | 68.98 |
+| CKS OFI + LR | MCC | 0.571 | 0.506 | 0.510 | 0.534 | 0.530 |
+| CKS OFI + LR | Directional AUC | 0.939 | 0.926 | 0.933 | 0.937 | 0.937 |
+| Last-move baseline (no training) | Macro-F1 (%) | 78.09 | 78.09 | 78.09 | 78.09 | 78.09 |
+
+## 2. The cost of an unseen stock (paired over the 5 test stocks)
+
+- Macro-F1 (%), CNN: seen − unseen, 4 training stocks: +8.07 (range -0.40 to +34.36; > 0 on 4/5 stocks; Wilcoxon p = 0.188, paired t p = 0.291) - cost of never seeing the stock at equal training data (cleanest test).
+- Macro-F1 (%), CNN: all five − other four: +9.93 (range +1.36 to +35.05; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.193) - cost of never seeing the stock (5 vs 4 training stocks).
+- Macro-F1 (%), CNN: own stock − one other stock: +8.87 (range +3.54 to +15.32; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.011) - cost of never seeing the stock (1 training stock).
+- Macro-F1 (%), CNN: other four − own stock only: +25.01 (range -5.50 to +41.42; > 0 on 4/5 stocks; Wilcoxon p = 0.125, paired t p = 0.052) - can four other stocks replace the stock's own data?.
+- Macro-F1 (%), MLP: seen − unseen, 4 training stocks: +6.80 (range -1.29 to +28.16; > 0 on 3/5 stocks; Wilcoxon p = 0.312, paired t p = 0.283) - cost of never seeing the stock at equal training data (cleanest test).
+- Macro-F1 (%), MLP: all five − other four: +7.80 (range +0.54 to +29.16; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.223) - cost of never seeing the stock (5 vs 4 training stocks).
+- Macro-F1 (%), MLP: own stock − one other stock: +19.16 (range +14.18 to +24.73; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.001) - cost of never seeing the stock (1 training stock).
+- Macro-F1 (%), MLP: other four − own stock only: -4.56 (range -22.61 to +5.24; > 0 on 3/5 stocks; Wilcoxon p = 0.812, paired t p = 0.457) - can four other stocks replace the stock's own data?.
+- Macro-F1 (%), CKS OFI + LR: seen − unseen, 4 training stocks: +1.87 (range +0.30 to +6.09; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.155) - cost of never seeing the stock at equal training data (cleanest test).
+- Macro-F1 (%), CKS OFI + LR: all five − other four: +1.59 (range +0.36 to +5.52; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.183) - cost of never seeing the stock (5 vs 4 training stocks).
+- Macro-F1 (%), CKS OFI + LR: own stock − one other stock: +4.74 (range +2.29 to +10.49; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.031) - cost of never seeing the stock (1 training stock).
+- Macro-F1 (%), CKS OFI + LR: other four − own stock only: -4.27 (range -9.85 to -0.78; > 0 on 0/5 stocks; Wilcoxon p = 0.062, paired t p = 0.048) - can four other stocks replace the stock's own data?.
+- Macro-F1 (%), transfer cost CNN − CKS OFI + LR: +6.20 (range -0.70 to +28.27; > 0 on 2/5 stocks; Wilcoxon p = 0.812, paired t p = 0.330) - does CNN lose more than CKS OFI + LR on an unseen stock? (> 0 = yes).
+- Macro-F1 (%), transfer cost MLP − CKS OFI + LR: +4.93 (range -2.52 to +22.07; > 0 on 3/5 stocks; Wilcoxon p = 0.312, paired t p = 0.334) - does MLP lose more than CKS OFI + LR on an unseen stock? (> 0 = yes).
+- Macro-F1 (%), transfer cost CNN − MLP: +1.27 (range -4.88 to +6.20; > 0 on 3/5 stocks; Wilcoxon p = 0.625, paired t p = 0.613) - does CNN lose more than MLP on an unseen stock? (> 0 = yes).
+
+- MCC, CNN: seen − unseen, 4 training stocks: +0.091 (range +0.003 to +0.378; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.277) - cost of never seeing the stock at equal training data (cleanest test).
+- MCC, CNN: all five − other four: +0.112 (range +0.016 to +0.386; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.181) - cost of never seeing the stock (5 vs 4 training stocks).
+- MCC, CNN: own stock − one other stock: +0.019 (range -0.008 to +0.052; > 0 on 3/5 stocks; Wilcoxon p = 0.312, paired t p = 0.170) - cost of never seeing the stock (1 training stock).
+- MCC, CNN: other four − own stock only: +0.398 (range +0.067 to +0.601; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.020) - can four other stocks replace the stock's own data?.
+- MCC, MLP: seen − unseen, 4 training stocks: +0.045 (range -0.011 to +0.154; > 0 on 3/5 stocks; Wilcoxon p = 0.312, paired t p = 0.206) - cost of never seeing the stock at equal training data (cleanest test).
+- MCC, MLP: all five − other four: +0.057 (range +0.010 to +0.164; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.116) - cost of never seeing the stock (5 vs 4 training stocks).
+- MCC, MLP: own stock − one other stock: +0.143 (range +0.091 to +0.213; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.003) - cost of never seeing the stock (1 training stock).
+- MCC, MLP: other four − own stock only: +0.020 (range -0.054 to +0.075; > 0 on 3/5 stocks; Wilcoxon p = 0.312, paired t p = 0.488) - can four other stocks replace the stock's own data?.
+- MCC, CKS OFI + LR: seen − unseen, 4 training stocks: +0.024 (range +0.005 to +0.068; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.098) - cost of never seeing the stock at equal training data (cleanest test).
+- MCC, CKS OFI + LR: all five − other four: +0.020 (range +0.006 to +0.061; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.132) - cost of never seeing the stock (5 vs 4 training stocks).
+- MCC, CKS OFI + LR: own stock − one other stock: +0.065 (range +0.039 to +0.117; > 0 on 5/5 stocks; Wilcoxon p = 0.062, paired t p = 0.009) - cost of never seeing the stock (1 training stock).
+- MCC, CKS OFI + LR: other four − own stock only: -0.061 (range -0.112 to -0.012; > 0 on 0/5 stocks; Wilcoxon p = 0.062, paired t p = 0.020) - can four other stocks replace the stock's own data?.
+- MCC, transfer cost CNN − CKS OFI + LR: +0.067 (range -0.009 to +0.310; > 0 on 2/5 stocks; Wilcoxon p = 0.812, paired t p = 0.338) - does CNN lose more than CKS OFI + LR on an unseen stock? (> 0 = yes).
+- MCC, transfer cost MLP − CKS OFI + LR: +0.021 (range -0.031 to +0.086; > 0 on 3/5 stocks; Wilcoxon p = 0.438, paired t p = 0.387) - does MLP lose more than CKS OFI + LR on an unseen stock? (> 0 = yes).
+- MCC, transfer cost CNN − MLP: +0.046 (range -0.057 to +0.224; > 0 on 3/5 stocks; Wilcoxon p = 0.438, paired t p = 0.403) - does CNN lose more than MLP on an unseen stock? (> 0 = yes).
+
+- CNN keeps 87.6% of its seen-stock macro-F1 on an unseen stock at equal training data (worst: stock 5, 45.4%).
+  - Caution: CNN trained on a single stock did not learn (MCC 0.028 even on its own stock), so its single-stock rows (own / one other stock) say nothing about transfer.
+- MLP keeps 84.2% of its seen-stock macro-F1 on an unseen stock at equal training data (worst: stock 5, 36.0%).
+- CKS OFI + LR keeps 97.2% of its seen-stock macro-F1 on an unseen stock at equal training data (worst: stock 5, 90.4%).
+
+Five test stocks allow at most p = 0.0625 (Wilcoxon); read the size, the stock wins and the range together. CNN single-stock transfer runs are seed 0 only. Full tables: rq2_conditions.csv, rq2_matrices.csv, rq2_tests.csv.
+
+Saved to C:\Karthikay\Semester - 5\AI in Finance\rq2_results

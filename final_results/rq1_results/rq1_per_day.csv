@@ -1,0 +1,50 @@
+Model,Metric,Day 9,Day 10
+TransLOB,Macro-F1 (%),79.0228,79.6276
+TransLOB,MCC,0.6871,0.6918
+TransLOB,Accuracy (%),85.2686,84.3454
+TransLOB,Macro precision (%),78.0268,78.7531
+TransLOB,Macro recall (%),80.1186,80.5866
+TransLOB,ROC-AUC (OvR),0.9174,0.9151
+TransLOB,Directional AUC,0.9524,0.9595
+DeepLOB,Macro-F1 (%),70.7654,70.0238
+DeepLOB,MCC,0.5842,0.5660
+DeepLOB,Accuracy (%),80.0569,77.8435
+DeepLOB,Macro precision (%),69.4299,69.2592
+DeepLOB,Macro recall (%),72.3652,71.0012
+DeepLOB,ROC-AUC (OvR),0.8849,0.8690
+DeepLOB,Directional AUC,0.8781,0.8787
+CNN,Macro-F1 (%),70.3244,70.0239
+CNN,MCC,0.5785,0.5649
+CNN,Accuracy (%),79.6937,77.6813
+CNN,Macro precision (%),68.9141,69.0735
+CNN,Macro recall (%),72.0556,71.1610
+CNN,ROC-AUC (OvR),0.8810,0.8672
+CNN,Directional AUC,0.8755,0.8803
+MLP,Macro-F1 (%),52.8703,52.8749
+MLP,MCC,0.2982,0.2952
+MLP,Accuracy (%),66.6570,65.0624
+MLP,Macro precision (%),52.5049,53.1424
+MLP,Macro recall (%),53.6497,52.7818
+MLP,ROC-AUC (OvR),0.7184,0.7072
+MLP,Directional AUC,0.7745,0.7766
+CKS+OBI + LR,Macro-F1 (%),72.2561,72.8017
+CKS+OBI + LR,MCC,0.5740,0.5778
+CKS+OBI + LR,Accuracy (%),79.7879,78.7130
+CKS+OBI + LR,Macro precision (%),71.1115,72.2923
+CKS+OBI + LR,Macro recall (%),73.5561,73.3459
+CKS+OBI + LR,ROC-AUC (OvR),0.8552,0.8550
+CKS+OBI + LR,Directional AUC,0.9409,0.9465
+CKS OFI + LR,Macro-F1 (%),69.1418,69.6378
+CKS OFI + LR,MCC,0.5287,0.5317
+CKS OFI + LR,Accuracy (%),76.3121,75.0994
+CKS OFI + LR,Macro precision (%),66.7747,67.7380
+CKS OFI + LR,Macro recall (%),72.5220,72.2320
+CKS OFI + LR,ROC-AUC (OvR),0.8438,0.8454
+CKS OFI + LR,Directional AUC,0.9374,0.9432
+OBI + LR,Macro-F1 (%),43.1676,46.5801
+OBI + LR,MCC,0.2157,0.2377
+OBI + LR,Accuracy (%),47.3932,50.7746
+OBI + LR,Macro precision (%),45.2666,47.1953
+OBI + LR,Macro recall (%),52.2874,53.0424
+OBI + LR,ROC-AUC (OvR),0.6828,0.6853
+OBI + LR,Directional AUC,0.7633,0.7735

@@ -1,0 +1,25 @@
+split,seed,field,share
+val,0,ask price,0.500666
+val,0,ask volume,0.000693
+val,0,bid price,0.497978
+val,0,bid volume,0.000663
+test,0,ask price,0.500698
+test,0,ask volume,0.000762
+test,0,bid price,0.497859
+test,0,bid volume,0.000680
+val,1,ask price,0.498252
+val,1,ask volume,0.000833
+val,1,bid price,0.500093
+val,1,bid volume,0.000823
+test,1,ask price,0.498509
+test,1,ask volume,0.000931
+test,1,bid price,0.499734
+test,1,bid volume,0.000826
+val,2,ask price,0.501402
+val,2,ask volume,0.000687
+val,2,bid price,0.497304
+val,2,bid volume,0.000607
+test,2,ask price,0.501515
+test,2,ask volume,0.000759
+test,2,bid price,0.497115
+test,2,bid volume,0.000610

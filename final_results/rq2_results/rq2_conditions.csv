@@ -1,0 +1,876 @@
+model,metric,stock,condition,value
+TransLOB,Macro-F1 (%),1,own,61.2511
+TransLOB,Macro-F1 (%),1,cross,44.2172
+TransLOB,Macro-F1 (%),1,loso,74.0879
+TransLOB,Macro-F1 (%),1,loso_seen,71.8468
+TransLOB,Macro-F1 (%),1,pooled,73.8339
+TransLOB,Macro-F1 (%),2,own,76.4011
+TransLOB,Macro-F1 (%),2,cross,46.0035
+TransLOB,Macro-F1 (%),2,loso,75.2626
+TransLOB,Macro-F1 (%),2,loso_seen,76.0290
+TransLOB,Macro-F1 (%),2,pooled,77.4388
+TransLOB,Macro-F1 (%),3,own,77.4166
+TransLOB,Macro-F1 (%),3,cross,50.4812
+TransLOB,Macro-F1 (%),3,loso,73.7947
+TransLOB,Macro-F1 (%),3,loso_seen,77.7060
+TransLOB,Macro-F1 (%),3,pooled,78.6325
+TransLOB,Macro-F1 (%),4,own,75.3157
+TransLOB,Macro-F1 (%),4,cross,44.9285
+TransLOB,Macro-F1 (%),4,loso,74.4844
+TransLOB,Macro-F1 (%),4,loso_seen,75.4837
+TransLOB,Macro-F1 (%),4,pooled,76.3363
+TransLOB,Macro-F1 (%),5,own,80.7884
+TransLOB,Macro-F1 (%),5,cross,30.6925
+TransLOB,Macro-F1 (%),5,loso,76.3515
+TransLOB,Macro-F1 (%),5,loso_seen,81.2120
+TransLOB,Macro-F1 (%),5,pooled,81.4803
+TransLOB,MCC,1,own,0.4180
+TransLOB,MCC,1,cross,0.2989
+TransLOB,MCC,1,loso,0.6123
+TransLOB,MCC,1,loso_seen,0.5899
+TransLOB,MCC,1,pooled,0.6152
+TransLOB,MCC,2,own,0.6350
+TransLOB,MCC,2,cross,0.2994
+TransLOB,MCC,2,loso,0.6198
+TransLOB,MCC,2,loso_seen,0.6319
+TransLOB,MCC,2,pooled,0.6529
+TransLOB,MCC,3,own,0.6601
+TransLOB,MCC,3,cross,0.3451
+TransLOB,MCC,3,loso,0.6104
+TransLOB,MCC,3,loso_seen,0.6659
+TransLOB,MCC,3,pooled,0.6795
+TransLOB,MCC,4,own,0.6318
+TransLOB,MCC,4,cross,0.2832
+TransLOB,MCC,4,loso,0.6226
+TransLOB,MCC,4,loso_seen,0.6375
+TransLOB,MCC,4,pooled,0.6490
+TransLOB,MCC,5,own,0.7108
+TransLOB,MCC,5,cross,0.1394
+TransLOB,MCC,5,loso,0.6424
+TransLOB,MCC,5,loso_seen,0.7180
+TransLOB,MCC,5,pooled,0.7223
+TransLOB,Accuracy (%),1,own,60.8818
+TransLOB,Accuracy (%),1,cross,49.3682
+TransLOB,Accuracy (%),1,loso,74.1552
+TransLOB,Accuracy (%),1,loso_seen,72.3931
+TransLOB,Accuracy (%),1,pooled,74.1833
+TransLOB,Accuracy (%),2,own,81.2663
+TransLOB,Accuracy (%),2,cross,57.6660
+TransLOB,Accuracy (%),2,loso,79.6864
+TransLOB,Accuracy (%),2,loso_seen,80.3854
+TransLOB,Accuracy (%),2,pooled,81.6090
+TransLOB,Accuracy (%),3,own,83.3076
+TransLOB,Accuracy (%),3,cross,70.8526
+TransLOB,Accuracy (%),3,loso,79.3568
+TransLOB,Accuracy (%),3,loso_seen,82.8620
+TransLOB,Accuracy (%),3,pooled,83.5754
+TransLOB,Accuracy (%),4,own,86.0170
+TransLOB,Accuracy (%),4,cross,62.8966
+TransLOB,Accuracy (%),4,loso,85.4837
+TransLOB,Accuracy (%),4,loso_seen,86.1958
+TransLOB,Accuracy (%),4,pooled,86.7070
+TransLOB,Accuracy (%),5,own,87.0246
+TransLOB,Accuracy (%),5,cross,58.4939
+TransLOB,Accuracy (%),5,loso,83.7275
+TransLOB,Accuracy (%),5,loso_seen,87.0331
+TransLOB,Accuracy (%),5,pooled,87.2547
+TransLOB,Macro precision (%),1,own,62.7610
+TransLOB,Macro precision (%),1,cross,58.8910
+TransLOB,Macro precision (%),1,loso,74.1098
+TransLOB,Macro precision (%),1,loso_seen,72.5889
+TransLOB,Macro precision (%),1,pooled,74.2852
+TransLOB,Macro precision (%),2,own,78.2230
+TransLOB,Macro precision (%),2,cross,52.8102
+TransLOB,Macro precision (%),2,loso,74.7061
+TransLOB,Macro precision (%),2,loso_seen,75.6251
+TransLOB,Macro precision (%),2,pooled,77.1469
+TransLOB,Macro precision (%),3,own,79.9142
+TransLOB,Macro precision (%),3,cross,70.4882
+TransLOB,Macro precision (%),3,loso,72.4004
+TransLOB,Macro precision (%),3,loso_seen,77.3618
+TransLOB,Macro precision (%),3,pooled,78.2504
+TransLOB,Macro precision (%),4,own,73.9765
+TransLOB,Macro precision (%),4,cross,49.5307
+TransLOB,Macro precision (%),4,loso,72.7837
+TransLOB,Macro precision (%),4,loso_seen,74.0986
+TransLOB,Macro precision (%),4,pooled,75.0689
+TransLOB,Macro precision (%),5,own,80.2826
+TransLOB,Macro precision (%),5,cross,57.0924
+TransLOB,Macro precision (%),5,loso,76.2722
+TransLOB,Macro precision (%),5,loso_seen,79.7088
+TransLOB,Macro precision (%),5,pooled,80.0381
+TransLOB,Macro recall (%),1,own,60.8864
+TransLOB,Macro recall (%),1,cross,49.3437
+TransLOB,Macro recall (%),1,loso,74.1127
+TransLOB,Macro recall (%),1,loso_seen,72.3069
+TransLOB,Macro recall (%),1,pooled,74.1078
+TransLOB,Macro recall (%),2,own,74.9236
+TransLOB,Macro recall (%),2,cross,51.2234
+TransLOB,Macro recall (%),2,loso,75.8941
+TransLOB,Macro recall (%),2,loso_seen,76.5145
+TransLOB,Macro recall (%),2,pooled,77.7457
+TransLOB,Macro recall (%),3,own,75.3990
+TransLOB,Macro recall (%),3,cross,50.0615
+TransLOB,Macro recall (%),3,loso,75.5434
+TransLOB,Macro recall (%),3,loso_seen,78.1089
+TransLOB,Macro recall (%),3,pooled,79.0464
+TransLOB,Macro recall (%),4,own,76.8424
+TransLOB,Macro recall (%),4,cross,50.5753
+TransLOB,Macro recall (%),4,loso,76.4500
+TransLOB,Macro recall (%),4,loso_seen,77.0706
+TransLOB,Macro recall (%),4,pooled,77.7415
+TransLOB,Macro recall (%),5,own,81.3228
+TransLOB,Macro recall (%),5,cross,38.0637
+TransLOB,Macro recall (%),5,loso,77.1534
+TransLOB,Macro recall (%),5,loso_seen,82.9169
+TransLOB,Macro recall (%),5,pooled,83.1074
+TransLOB,ROC-AUC (OvR),1,own,0.7830
+TransLOB,ROC-AUC (OvR),1,cross,0.7287
+TransLOB,ROC-AUC (OvR),1,loso,0.8904
+TransLOB,ROC-AUC (OvR),1,loso_seen,0.8922
+TransLOB,ROC-AUC (OvR),1,pooled,0.9018
+TransLOB,ROC-AUC (OvR),2,own,0.8645
+TransLOB,ROC-AUC (OvR),2,cross,0.7164
+TransLOB,ROC-AUC (OvR),2,loso,0.8757
+TransLOB,ROC-AUC (OvR),2,loso_seen,0.8810
+TransLOB,ROC-AUC (OvR),2,pooled,0.8881
+TransLOB,ROC-AUC (OvR),3,own,0.8884
+TransLOB,ROC-AUC (OvR),3,cross,0.7487
+TransLOB,ROC-AUC (OvR),3,loso,0.8784
+TransLOB,ROC-AUC (OvR),3,loso_seen,0.8967
+TransLOB,ROC-AUC (OvR),3,pooled,0.9017
+TransLOB,ROC-AUC (OvR),4,own,0.9016
+TransLOB,ROC-AUC (OvR),4,cross,0.7245
+TransLOB,ROC-AUC (OvR),4,loso,0.8981
+TransLOB,ROC-AUC (OvR),4,loso_seen,0.9050
+TransLOB,ROC-AUC (OvR),4,pooled,0.9089
+TransLOB,ROC-AUC (OvR),5,own,0.9260
+TransLOB,ROC-AUC (OvR),5,cross,0.7223
+TransLOB,ROC-AUC (OvR),5,loso,0.9110
+TransLOB,ROC-AUC (OvR),5,loso_seen,0.9284
+TransLOB,ROC-AUC (OvR),5,pooled,0.9296
+TransLOB,Directional AUC,1,own,0.8813
+TransLOB,Directional AUC,1,cross,0.8388
+TransLOB,Directional AUC,1,loso,0.9389
+TransLOB,Directional AUC,1,loso_seen,0.9410
+TransLOB,Directional AUC,1,pooled,0.9462
+TransLOB,Directional AUC,2,own,0.9486
+TransLOB,Directional AUC,2,cross,0.7611
+TransLOB,Directional AUC,2,loso,0.9460
+TransLOB,Directional AUC,2,loso_seen,0.9494
+TransLOB,Directional AUC,2,pooled,0.9551
+TransLOB,Directional AUC,3,own,0.9394
+TransLOB,Directional AUC,3,cross,0.7765
+TransLOB,Directional AUC,3,loso,0.9254
+TransLOB,Directional AUC,3,loso_seen,0.9423
+TransLOB,Directional AUC,3,pooled,0.9484
+TransLOB,Directional AUC,4,own,0.9432
+TransLOB,Directional AUC,4,cross,0.7542
+TransLOB,Directional AUC,4,loso,0.9353
+TransLOB,Directional AUC,4,loso_seen,0.9390
+TransLOB,Directional AUC,4,pooled,0.9439
+TransLOB,Directional AUC,5,own,0.9615
+TransLOB,Directional AUC,5,cross,0.8874
+TransLOB,Directional AUC,5,loso,0.9537
+TransLOB,Directional AUC,5,loso_seen,0.9656
+TransLOB,Directional AUC,5,pooled,0.9663
+DeepLOB,Macro-F1 (%),1,own,33.2377
+DeepLOB,Macro-F1 (%),1,cross,17.0900
+DeepLOB,Macro-F1 (%),1,loso,43.2906
+DeepLOB,Macro-F1 (%),1,loso_seen,47.6188
+DeepLOB,Macro-F1 (%),1,pooled,49.7926
+DeepLOB,Macro-F1 (%),2,own,34.1602
+DeepLOB,Macro-F1 (%),2,cross,28.2831
+DeepLOB,Macro-F1 (%),2,loso,72.9845
+DeepLOB,Macro-F1 (%),2,loso_seen,74.0599
+DeepLOB,Macro-F1 (%),2,pooled,74.7913
+DeepLOB,Macro-F1 (%),3,own,34.8589
+DeepLOB,Macro-F1 (%),3,cross,22.5815
+DeepLOB,Macro-F1 (%),3,loso,73.7216
+DeepLOB,Macro-F1 (%),3,loso_seen,74.8123
+DeepLOB,Macro-F1 (%),3,pooled,75.3547
+DeepLOB,Macro-F1 (%),4,own,33.5804
+DeepLOB,Macro-F1 (%),4,cross,31.3656
+DeepLOB,Macro-F1 (%),4,loso,72.7801
+DeepLOB,Macro-F1 (%),4,loso_seen,73.9897
+DeepLOB,Macro-F1 (%),4,pooled,74.4768
+DeepLOB,Macro-F1 (%),5,own,43.2953
+DeepLOB,Macro-F1 (%),5,cross,18.0894
+DeepLOB,Macro-F1 (%),5,loso,30.3392
+DeepLOB,Macro-F1 (%),5,loso_seen,63.6027
+DeepLOB,Macro-F1 (%),5,pooled,64.8437
+DeepLOB,MCC,1,own,-0.0004
+DeepLOB,MCC,1,cross,-0.0009
+DeepLOB,MCC,1,loso,0.2070
+DeepLOB,MCC,1,loso_seen,0.2449
+DeepLOB,MCC,1,pooled,0.2870
+DeepLOB,MCC,2,own,0.0123
+DeepLOB,MCC,2,cross,0.0088
+DeepLOB,MCC,2,loso,0.6010
+DeepLOB,MCC,2,loso_seen,0.6137
+DeepLOB,MCC,2,pooled,0.6212
+DeepLOB,MCC,3,own,0.0299
+DeepLOB,MCC,3,cross,0.0073
+DeepLOB,MCC,3,loso,0.6235
+DeepLOB,MCC,3,loso_seen,0.6362
+DeepLOB,MCC,3,pooled,0.6410
+DeepLOB,MCC,4,own,0.0905
+DeepLOB,MCC,4,cross,0.0164
+DeepLOB,MCC,4,loso,0.6103
+DeepLOB,MCC,4,loso_seen,0.6262
+DeepLOB,MCC,4,pooled,0.6321
+DeepLOB,MCC,5,own,0.1957
+DeepLOB,MCC,5,cross,0.0027
+DeepLOB,MCC,5,loso,0.0798
+DeepLOB,MCC,5,loso_seen,0.4876
+DeepLOB,MCC,5,pooled,0.5000
+DeepLOB,Accuracy (%),1,own,33.2772
+DeepLOB,Accuracy (%),1,cross,33.2280
+DeepLOB,Accuracy (%),1,loso,45.9702
+DeepLOB,Accuracy (%),1,loso_seen,48.9773
+DeepLOB,Accuracy (%),1,pooled,51.6241
+DeepLOB,Accuracy (%),2,own,47.8766
+DeepLOB,Accuracy (%),2,cross,51.4719
+DeepLOB,Accuracy (%),2,loso,78.8365
+DeepLOB,Accuracy (%),2,loso_seen,79.3624
+DeepLOB,Accuracy (%),2,pooled,79.7615
+DeepLOB,Accuracy (%),3,own,48.6695
+DeepLOB,Accuracy (%),3,cross,37.4952
+DeepLOB,Accuracy (%),3,loso,81.1030
+DeepLOB,Accuracy (%),3,loso_seen,81.2599
+DeepLOB,Accuracy (%),3,pooled,81.3708
+DeepLOB,Accuracy (%),4,own,43.4733
+DeepLOB,Accuracy (%),4,cross,67.4788
+DeepLOB,Accuracy (%),4,loso,84.6909
+DeepLOB,Accuracy (%),4,loso_seen,85.7179
+DeepLOB,Accuracy (%),4,pooled,85.8008
+DeepLOB,Accuracy (%),5,own,59.7699
+DeepLOB,Accuracy (%),5,cross,42.9546
+DeepLOB,Accuracy (%),5,loso,72.2212
+DeepLOB,Accuracy (%),5,loso_seen,76.3343
+DeepLOB,Accuracy (%),5,pooled,77.1535
+DeepLOB,Macro precision (%),1,own,33.2882
+DeepLOB,Macro precision (%),1,cross,14.0904
+DeepLOB,Macro precision (%),1,loso,49.6847
+DeepLOB,Macro precision (%),1,loso_seen,53.2321
+DeepLOB,Macro precision (%),1,pooled,55.5468
+DeepLOB,Macro precision (%),2,own,34.1768
+DeepLOB,Macro precision (%),2,cross,29.7532
+DeepLOB,Macro precision (%),2,loso,72.7392
+DeepLOB,Macro precision (%),2,loso_seen,73.5185
+DeepLOB,Macro precision (%),2,pooled,74.2089
+DeepLOB,Macro precision (%),3,own,34.9301
+DeepLOB,Macro precision (%),3,cross,27.8123
+DeepLOB,Macro precision (%),3,loso,74.8355
+DeepLOB,Macro precision (%),3,loso_seen,74.3291
+DeepLOB,Macro precision (%),3,pooled,74.5902
+DeepLOB,Macro precision (%),4,own,37.6205
+DeepLOB,Macro precision (%),4,cross,31.9939
+DeepLOB,Macro precision (%),4,loso,70.6109
+DeepLOB,Macro precision (%),4,loso_seen,72.5247
+DeepLOB,Macro precision (%),4,pooled,72.6762
+DeepLOB,Macro precision (%),5,own,42.9480
+DeepLOB,Macro precision (%),5,cross,16.1437
+DeepLOB,Macro precision (%),5,loso,46.6199
+DeepLOB,Macro precision (%),5,loso_seen,62.7781
+DeepLOB,Macro precision (%),5,pooled,64.0311
+DeepLOB,Macro recall (%),1,own,33.3059
+DeepLOB,Macro recall (%),1,cross,33.3145
+DeepLOB,Macro recall (%),1,loso,46.1485
+DeepLOB,Macro recall (%),1,loso_seen,48.8768
+DeepLOB,Macro recall (%),1,pooled,51.4539
+DeepLOB,Macro recall (%),2,own,34.1640
+DeepLOB,Macro recall (%),2,cross,34.1261
+DeepLOB,Macro recall (%),2,loso,73.2816
+DeepLOB,Macro recall (%),2,loso_seen,74.6865
+DeepLOB,Macro recall (%),2,pooled,75.4434
+DeepLOB,Macro recall (%),3,own,35.0497
+DeepLOB,Macro recall (%),3,cross,33.7888
+DeepLOB,Macro recall (%),3,loso,72.9909
+DeepLOB,Macro recall (%),3,loso_seen,75.3979
+DeepLOB,Macro recall (%),3,pooled,76.2581
+DeepLOB,Macro recall (%),4,own,40.7212
+DeepLOB,Macro recall (%),4,cross,33.9058
+DeepLOB,Macro recall (%),4,loso,75.4665
+DeepLOB,Macro recall (%),4,loso_seen,75.6760
+DeepLOB,Macro recall (%),4,pooled,76.5869
+DeepLOB,Macro recall (%),5,own,44.6502
+DeepLOB,Macro recall (%),5,cross,33.3441
+DeepLOB,Macro recall (%),5,loso,34.5494
+DeepLOB,Macro recall (%),5,loso_seen,64.8233
+DeepLOB,Macro recall (%),5,pooled,65.8227
+DeepLOB,ROC-AUC (OvR),1,own,0.5076
+DeepLOB,ROC-AUC (OvR),1,cross,0.5064
+DeepLOB,ROC-AUC (OvR),1,loso,0.6473
+DeepLOB,ROC-AUC (OvR),1,loso_seen,0.7104
+DeepLOB,ROC-AUC (OvR),1,pooled,0.7323
+DeepLOB,ROC-AUC (OvR),2,own,0.5137
+DeepLOB,ROC-AUC (OvR),2,cross,0.5095
+DeepLOB,ROC-AUC (OvR),2,loso,0.8644
+DeepLOB,ROC-AUC (OvR),2,loso_seen,0.8712
+DeepLOB,ROC-AUC (OvR),2,pooled,0.8775
+DeepLOB,ROC-AUC (OvR),3,own,0.5273
+DeepLOB,ROC-AUC (OvR),3,cross,0.5073
+DeepLOB,ROC-AUC (OvR),3,loso,0.8737
+DeepLOB,ROC-AUC (OvR),3,loso_seen,0.8858
+DeepLOB,ROC-AUC (OvR),3,pooled,0.8906
+DeepLOB,ROC-AUC (OvR),4,own,0.5878
+DeepLOB,ROC-AUC (OvR),4,cross,0.5280
+DeepLOB,ROC-AUC (OvR),4,loso,0.8856
+DeepLOB,ROC-AUC (OvR),4,loso_seen,0.8981
+DeepLOB,ROC-AUC (OvR),4,pooled,0.9006
+DeepLOB,ROC-AUC (OvR),5,own,0.6674
+DeepLOB,ROC-AUC (OvR),5,cross,0.4891
+DeepLOB,ROC-AUC (OvR),5,loso,0.6014
+DeepLOB,ROC-AUC (OvR),5,loso_seen,0.8475
+DeepLOB,ROC-AUC (OvR),5,pooled,0.8538
+DeepLOB,Directional AUC,1,own,0.5055
+DeepLOB,Directional AUC,1,cross,0.5032
+DeepLOB,Directional AUC,1,loso,0.6182
+DeepLOB,Directional AUC,1,loso_seen,0.6874
+DeepLOB,Directional AUC,1,pooled,0.7366
+DeepLOB,Directional AUC,2,own,0.5113
+DeepLOB,Directional AUC,2,cross,0.5220
+DeepLOB,Directional AUC,2,loso,0.9060
+DeepLOB,Directional AUC,2,loso_seen,0.9198
+DeepLOB,Directional AUC,2,pooled,0.9314
+DeepLOB,Directional AUC,3,own,0.5032
+DeepLOB,Directional AUC,3,cross,0.5031
+DeepLOB,Directional AUC,3,loso,0.8853
+DeepLOB,Directional AUC,3,loso_seen,0.9051
+DeepLOB,Directional AUC,3,pooled,0.9161
+DeepLOB,Directional AUC,4,own,0.5757
+DeepLOB,Directional AUC,4,cross,0.5067
+DeepLOB,Directional AUC,4,loso,0.9083
+DeepLOB,Directional AUC,4,loso_seen,0.9132
+DeepLOB,Directional AUC,4,pooled,0.9223
+DeepLOB,Directional AUC,5,own,0.5373
+DeepLOB,Directional AUC,5,cross,0.4943
+DeepLOB,Directional AUC,5,loso,0.5666
+DeepLOB,Directional AUC,5,loso_seen,0.7988
+DeepLOB,Directional AUC,5,pooled,0.8184
+CNN,Macro-F1 (%),1,own,31.8408
+CNN,Macro-F1 (%),1,cross,16.5188
+CNN,Macro-F1 (%),1,loso,45.2972
+CNN,Macro-F1 (%),1,loso_seen,44.8997
+CNN,Macro-F1 (%),1,pooled,50.2309
+CNN,Macro-F1 (%),2,own,32.6908
+CNN,Macro-F1 (%),2,cross,23.5011
+CNN,Macro-F1 (%),2,loso,73.0643
+CNN,Macro-F1 (%),2,loso_seen,74.1547
+CNN,Macro-F1 (%),2,pooled,75.2149
+CNN,Macro-F1 (%),3,own,35.0202
+CNN,Macro-F1 (%),3,cross,24.8656
+CNN,Macro-F1 (%),3,loso,70.3235
+CNN,Macro-F1 (%),3,loso_seen,75.3084
+CNN,Macro-F1 (%),3,pooled,76.4578
+CNN,Macro-F1 (%),4,own,32.1905
+CNN,Macro-F1 (%),4,cross,28.6552
+CNN,Macro-F1 (%),4,loso,73.6127
+CNN,Macro-F1 (%),4,loso_seen,73.8953
+CNN,Macro-F1 (%),4,pooled,74.9754
+CNN,Macro-F1 (%),5,own,34.0264
+CNN,Macro-F1 (%),5,cross,27.8778
+CNN,Macro-F1 (%),5,loso,28.5314
+CNN,Macro-F1 (%),5,loso_seen,62.8961
+CNN,Macro-F1 (%),5,pooled,63.5803
+CNN,MCC,1,own,-0.0082
+CNN,MCC,1,cross,0.0000
+CNN,MCC,1,loso,0.2178
+CNN,MCC,1,loso_seen,0.2217
+CNN,MCC,1,pooled,0.2833
+CNN,MCC,2,own,0.0009
+CNN,MCC,2,cross,0.0046
+CNN,MCC,2,loso,0.6020
+CNN,MCC,2,loso_seen,0.6160
+CNN,MCC,2,pooled,0.6276
+CNN,MCC,3,own,0.0450
+CNN,MCC,3,cross,0.0231
+CNN,MCC,3,loso,0.5881
+CNN,MCC,3,loso_seen,0.6436
+CNN,MCC,3,pooled,0.6554
+CNN,MCC,4,own,0.0709
+CNN,MCC,4,cross,0.0186
+CNN,MCC,4,loso,0.6212
+CNN,MCC,4,loso_seen,0.6247
+CNN,MCC,4,pooled,0.6368
+CNN,MCC,5,own,0.0304
+CNN,MCC,5,cross,-0.0017
+CNN,MCC,5,loso,0.0979
+CNN,MCC,5,loso_seen,0.4758
+CNN,MCC,5,pooled,0.4839
+CNN,Accuracy (%),1,own,32.9121
+CNN,Accuracy (%),1,cross,32.9402
+CNN,Accuracy (%),1,loso,46.8408
+CNN,Accuracy (%),1,loso_seen,47.2222
+CNN,Accuracy (%),1,pooled,51.5024
+CNN,Accuracy (%),2,own,44.3834
+CNN,Accuracy (%),2,cross,42.5558
+CNN,Accuracy (%),2,loso,78.9234
+CNN,Accuracy (%),2,loso_seen,79.6394
+CNN,Accuracy (%),2,pooled,80.2427
+CNN,Accuracy (%),3,own,44.8901
+CNN,Accuracy (%),3,cross,40.0067
+CNN,Accuracy (%),3,loso,79.8732
+CNN,Accuracy (%),3,loso_seen,81.8411
+CNN,Accuracy (%),3,pooled,82.4528
+CNN,Accuracy (%),4,own,44.2354
+CNN,Accuracy (%),4,cross,57.5523
+CNN,Accuracy (%),4,loso,85.7773
+CNN,Accuracy (%),4,loso_seen,85.7746
+CNN,Accuracy (%),4,pooled,86.3539
+CNN,Accuracy (%),5,own,63.3493
+CNN,Accuracy (%),5,cross,71.8704
+CNN,Accuracy (%),5,loso,47.3687
+CNN,Accuracy (%),5,loso_seen,75.9415
+CNN,Accuracy (%),5,pooled,75.3212
+CNN,Macro precision (%),1,own,32.4496
+CNN,Macro precision (%),1,cross,10.9801
+CNN,Macro precision (%),1,loso,49.5601
+CNN,Macro precision (%),1,loso_seen,52.2516
+CNN,Macro precision (%),1,pooled,54.7354
+CNN,Macro precision (%),2,own,33.4006
+CNN,Macro precision (%),2,cross,30.8738
+CNN,Macro precision (%),2,loso,72.8547
+CNN,Macro precision (%),2,loso_seen,73.9353
+CNN,Macro precision (%),2,pooled,74.8920
+CNN,Macro precision (%),3,own,35.6579
+CNN,Macro precision (%),3,cross,35.2640
+CNN,Macro precision (%),3,loso,72.9835
+CNN,Macro precision (%),3,loso_seen,75.2817
+CNN,Macro precision (%),3,pooled,76.3769
+CNN,Macro precision (%),4,own,36.3567
+CNN,Macro precision (%),4,cross,31.5908
+CNN,Macro precision (%),4,loso,72.7890
+CNN,Macro precision (%),4,loso_seen,72.7005
+CNN,Macro precision (%),4,pooled,74.0252
+CNN,Macro precision (%),5,own,34.9830
+CNN,Macro precision (%),5,cross,23.9581
+CNN,Macro precision (%),5,loso,43.1012
+CNN,Macro precision (%),5,loso_seen,62.2512
+CNN,Macro precision (%),5,pooled,61.9583
+CNN,Macro recall (%),1,own,32.8042
+CNN,Macro recall (%),1,cross,33.3333
+CNN,Macro recall (%),1,loso,46.9430
+CNN,Macro recall (%),1,loso_seen,47.1480
+CNN,Macro recall (%),1,pooled,51.4293
+CNN,Macro recall (%),2,own,33.4314
+CNN,Macro recall (%),2,cross,33.5694
+CNN,Macro recall (%),2,loso,73.3061
+CNN,Macro recall (%),2,loso_seen,74.4424
+CNN,Macro recall (%),2,pooled,75.5626
+CNN,Macro recall (%),3,own,35.8519
+CNN,Macro recall (%),3,cross,34.3062
+CNN,Macro recall (%),3,loso,69.1368
+CNN,Macro recall (%),3,loso_seen,75.4122
+CNN,Macro recall (%),3,pooled,76.5633
+CNN,Macro recall (%),4,own,37.7362
+CNN,Macro recall (%),4,cross,34.4710
+CNN,Macro recall (%),4,loso,74.5805
+CNN,Macro recall (%),4,loso_seen,75.2503
+CNN,Macro recall (%),4,pooled,76.0040
+CNN,Macro recall (%),5,own,34.4875
+CNN,Macro recall (%),5,cross,33.3307
+CNN,Macro recall (%),5,loso,39.1574
+CNN,Macro recall (%),5,loso_seen,63.9002
+CNN,Macro recall (%),5,pooled,65.9036
+CNN,ROC-AUC (OvR),1,own,0.4912
+CNN,ROC-AUC (OvR),1,cross,0.5116
+CNN,ROC-AUC (OvR),1,loso,0.6521
+CNN,ROC-AUC (OvR),1,loso_seen,0.6990
+CNN,ROC-AUC (OvR),1,pooled,0.7262
+CNN,ROC-AUC (OvR),2,own,0.5032
+CNN,ROC-AUC (OvR),2,cross,0.5145
+CNN,ROC-AUC (OvR),2,loso,0.8626
+CNN,ROC-AUC (OvR),2,loso_seen,0.8671
+CNN,ROC-AUC (OvR),2,pooled,0.8737
+CNN,ROC-AUC (OvR),3,own,0.5401
+CNN,ROC-AUC (OvR),3,cross,0.5205
+CNN,ROC-AUC (OvR),3,loso,0.8558
+CNN,ROC-AUC (OvR),3,loso_seen,0.8829
+CNN,ROC-AUC (OvR),3,pooled,0.8890
+CNN,ROC-AUC (OvR),4,own,0.5729
+CNN,ROC-AUC (OvR),4,cross,0.5353
+CNN,ROC-AUC (OvR),4,loso,0.8887
+CNN,ROC-AUC (OvR),4,loso_seen,0.8920
+CNN,ROC-AUC (OvR),4,pooled,0.8978
+CNN,ROC-AUC (OvR),5,own,0.5398
+CNN,ROC-AUC (OvR),5,cross,0.5156
+CNN,ROC-AUC (OvR),5,loso,0.6409
+CNN,ROC-AUC (OvR),5,loso_seen,0.8420
+CNN,ROC-AUC (OvR),5,pooled,0.8485
+CNN,Directional AUC,1,own,0.4968
+CNN,Directional AUC,1,cross,0.5020
+CNN,Directional AUC,1,loso,0.6532
+CNN,Directional AUC,1,loso_seen,0.6856
+CNN,Directional AUC,1,pooled,0.7258
+CNN,Directional AUC,2,own,0.4986
+CNN,Directional AUC,2,cross,0.4967
+CNN,Directional AUC,2,loso,0.9035
+CNN,Directional AUC,2,loso_seen,0.9153
+CNN,Directional AUC,2,pooled,0.9298
+CNN,Directional AUC,3,own,0.5101
+CNN,Directional AUC,3,cross,0.5057
+CNN,Directional AUC,3,loso,0.8343
+CNN,Directional AUC,3,loso_seen,0.9031
+CNN,Directional AUC,3,pooled,0.9198
+CNN,Directional AUC,4,own,0.5019
+CNN,Directional AUC,4,cross,0.5007
+CNN,Directional AUC,4,loso,0.9023
+CNN,Directional AUC,4,loso_seen,0.9104
+CNN,Directional AUC,4,pooled,0.9217
+CNN,Directional AUC,5,own,0.5163
+CNN,Directional AUC,5,cross,0.5058
+CNN,Directional AUC,5,loso,0.6112
+CNN,Directional AUC,5,loso_seen,0.7947
+CNN,Directional AUC,5,pooled,0.8173
+MLP,Macro-F1 (%),1,own,39.5380
+MLP,Macro-F1 (%),1,cross,16.7568
+MLP,Macro-F1 (%),1,loso,27.0737
+MLP,Macro-F1 (%),1,loso_seen,30.0397
+MLP,Macro-F1 (%),1,pooled,30.4046
+MLP,Macro-F1 (%),2,own,48.4494
+MLP,Macro-F1 (%),2,cross,30.4799
+MLP,Macro-F1 (%),2,loso,53.6867
+MLP,Macro-F1 (%),2,loso_seen,52.4001
+MLP,Macro-F1 (%),2,pooled,54.2245
+MLP,Macro-F1 (%),3,own,49.9199
+MLP,Macro-F1 (%),3,cross,25.1867
+MLP,Macro-F1 (%),3,loso,53.6697
+MLP,Macro-F1 (%),3,loso_seen,52.6399
+MLP,Macro-F1 (%),3,pooled,54.2113
+MLP,Macro-F1 (%),4,own,46.5412
+MLP,Macro-F1 (%),4,cross,32.3619
+MLP,Macro-F1 (%),4,loso,49.8424
+MLP,Macro-F1 (%),4,loso_seen,55.0090
+MLP,Macro-F1 (%),4,pooled,55.2718
+MLP,Macro-F1 (%),5,own,38.4817
+MLP,Macro-F1 (%),5,cross,22.3366
+MLP,Macro-F1 (%),5,loso,15.8726
+MLP,Macro-F1 (%),5,loso_seen,44.0342
+MLP,Macro-F1 (%),5,pooled,45.0324
+MLP,MCC,1,own,0.1029
+MLP,MCC,1,cross,0.0086
+MLP,MCC,1,loso,0.0712
+MLP,MCC,1,loso_seen,0.0999
+MLP,MCC,1,pooled,0.1083
+MLP,MCC,2,own,0.2179
+MLP,MCC,2,cross,0.0532
+MLP,MCC,2,loso,0.2932
+MLP,MCC,2,loso_seen,0.2818
+MLP,MCC,2,pooled,0.3036
+MLP,MCC,3,own,0.2565
+MLP,MCC,3,cross,0.0437
+MLP,MCC,3,loso,0.3111
+MLP,MCC,3,loso_seen,0.3061
+MLP,MCC,3,pooled,0.3209
+MLP,MCC,4,own,0.2076
+MLP,MCC,4,cross,0.0549
+MLP,MCC,4,loso,0.2623
+MLP,MCC,4,loso_seen,0.3223
+MLP,MCC,4,pooled,0.3266
+MLP,MCC,5,own,0.0960
+MLP,MCC,5,cross,0.0051
+MLP,MCC,5,loso,0.0425
+MLP,MCC,5,loso_seen,0.1967
+MLP,MCC,5,pooled,0.2067
+MLP,Accuracy (%),1,own,39.9139
+MLP,Accuracy (%),1,cross,33.1110
+MLP,Accuracy (%),1,loso,37.1431
+MLP,Accuracy (%),1,loso_seen,38.7040
+MLP,Accuracy (%),1,pooled,38.8093
+MLP,Accuracy (%),2,own,60.7601
+MLP,Accuracy (%),2,cross,55.8737
+MLP,Accuracy (%),2,loso,60.7930
+MLP,Accuracy (%),2,loso_seen,58.0446
+MLP,Accuracy (%),2,pooled,60.3047
+MLP,Accuracy (%),3,own,65.6018
+MLP,Accuracy (%),3,cross,51.6369
+MLP,Accuracy (%),3,loso,60.4769
+MLP,Accuracy (%),3,loso_seen,58.7318
+MLP,Accuracy (%),3,pooled,61.2225
+MLP,Accuracy (%),4,own,61.5895
+MLP,Accuracy (%),4,cross,68.1837
+MLP,Accuracy (%),4,loso,64.4289
+MLP,Accuracy (%),4,loso_seen,72.6285
+MLP,Accuracy (%),4,pooled,73.0249
+MLP,Accuracy (%),5,own,67.0491
+MLP,Accuracy (%),5,cross,51.9255
+MLP,Accuracy (%),5,loso,15.8847
+MLP,Accuracy (%),5,loso_seen,70.3497
+MLP,Accuracy (%),5,pooled,70.0437
+MLP,Macro precision (%),1,own,40.7280
+MLP,Macro precision (%),1,cross,15.2388
+MLP,Macro precision (%),1,loso,26.6034
+MLP,Macro precision (%),1,loso_seen,40.2368
+MLP,Macro precision (%),1,pooled,39.4424
+MLP,Macro precision (%),2,own,51.5426
+MLP,Macro precision (%),2,cross,31.8776
+MLP,Macro precision (%),2,loso,53.0099
+MLP,Macro precision (%),2,loso_seen,51.7734
+MLP,Macro precision (%),2,pooled,53.2452
+MLP,Macro precision (%),3,own,55.2183
+MLP,Macro precision (%),3,cross,42.1846
+MLP,Macro precision (%),3,loso,52.9251
+MLP,Macro precision (%),3,loso_seen,52.2553
+MLP,Macro precision (%),3,pooled,53.4088
+MLP,Macro precision (%),4,own,46.5717
+MLP,Macro precision (%),4,cross,33.7071
+MLP,Macro precision (%),4,loso,48.1682
+MLP,Macro precision (%),4,loso_seen,54.3816
+MLP,Macro precision (%),4,pooled,54.3024
+MLP,Macro precision (%),5,own,43.2249
+MLP,Macro precision (%),5,cross,22.2878
+MLP,Macro precision (%),5,loso,11.7022
+MLP,Macro precision (%),5,loso_seen,56.3839
+MLP,Macro precision (%),5,pooled,54.6455
+MLP,Macro recall (%),1,own,40.0607
+MLP,Macro recall (%),1,cross,33.4233
+MLP,Macro recall (%),1,loso,36.5972
+MLP,Macro recall (%),1,loso_seen,38.6897
+MLP,Macro recall (%),1,pooled,38.8787
+MLP,Macro recall (%),2,own,47.8695
+MLP,Macro recall (%),2,cross,37.5965
+MLP,Macro recall (%),2,loso,55.0069
+MLP,Macro recall (%),2,loso_seen,55.0846
+MLP,Macro recall (%),2,pooled,56.3718
+MLP,Macro recall (%),3,own,48.7936
+MLP,Macro recall (%),3,cross,35.7305
+MLP,Macro recall (%),3,loso,56.6864
+MLP,Macro recall (%),3,loso_seen,56.6556
+MLP,Macro recall (%),3,pooled,57.1825
+MLP,Macro recall (%),4,own,51.7029
+MLP,Macro recall (%),4,cross,37.6243
+MLP,Macro recall (%),4,loso,55.9219
+MLP,Macro recall (%),4,loso_seen,57.0848
+MLP,Macro recall (%),4,pooled,57.3324
+MLP,Macro recall (%),5,own,38.3334
+MLP,Macro recall (%),5,cross,33.5500
+MLP,Macro recall (%),5,loso,36.8511
+MLP,Macro recall (%),5,loso_seen,43.6629
+MLP,Macro recall (%),5,pooled,44.1135
+MLP,ROC-AUC (OvR),1,own,0.5774
+MLP,ROC-AUC (OvR),1,cross,0.5535
+MLP,ROC-AUC (OvR),1,loso,0.5694
+MLP,ROC-AUC (OvR),1,loso_seen,0.5839
+MLP,ROC-AUC (OvR),1,pooled,0.5990
+MLP,ROC-AUC (OvR),2,own,0.6663
+MLP,ROC-AUC (OvR),2,cross,0.5757
+MLP,ROC-AUC (OvR),2,loso,0.7156
+MLP,ROC-AUC (OvR),2,loso_seen,0.7166
+MLP,ROC-AUC (OvR),2,pooled,0.7243
+MLP,ROC-AUC (OvR),3,own,0.6848
+MLP,ROC-AUC (OvR),3,cross,0.5777
+MLP,ROC-AUC (OvR),3,loso,0.7286
+MLP,ROC-AUC (OvR),3,loso_seen,0.7341
+MLP,ROC-AUC (OvR),3,pooled,0.7405
+MLP,ROC-AUC (OvR),4,own,0.6793
+MLP,ROC-AUC (OvR),4,cross,0.5762
+MLP,ROC-AUC (OvR),4,loso,0.7123
+MLP,ROC-AUC (OvR),4,loso_seen,0.7325
+MLP,ROC-AUC (OvR),4,pooled,0.7343
+MLP,ROC-AUC (OvR),5,own,0.5858
+MLP,ROC-AUC (OvR),5,cross,0.5441
+MLP,ROC-AUC (OvR),5,loso,0.5446
+MLP,ROC-AUC (OvR),5,loso_seen,0.6438
+MLP,ROC-AUC (OvR),5,pooled,0.6464
+MLP,Directional AUC,1,own,0.6267
+MLP,Directional AUC,1,cross,0.6077
+MLP,Directional AUC,1,loso,0.5968
+MLP,Directional AUC,1,loso_seen,0.6283
+MLP,Directional AUC,1,pooled,0.6372
+MLP,Directional AUC,2,own,0.7997
+MLP,Directional AUC,2,cross,0.6361
+MLP,Directional AUC,2,loso,0.8217
+MLP,Directional AUC,2,loso_seen,0.8286
+MLP,Directional AUC,2,pooled,0.8356
+MLP,Directional AUC,3,own,0.7984
+MLP,Directional AUC,3,cross,0.6514
+MLP,Directional AUC,3,loso,0.8078
+MLP,Directional AUC,3,loso_seen,0.8096
+MLP,Directional AUC,3,pooled,0.8146
+MLP,Directional AUC,4,own,0.8232
+MLP,Directional AUC,4,cross,0.6313
+MLP,Directional AUC,4,loso,0.8194
+MLP,Directional AUC,4,loso_seen,0.8352
+MLP,Directional AUC,4,pooled,0.8343
+MLP,Directional AUC,5,own,0.6790
+MLP,Directional AUC,5,cross,0.6124
+MLP,Directional AUC,5,loso,0.6079
+MLP,Directional AUC,5,loso_seen,0.7330
+MLP,Directional AUC,5,pooled,0.7327
+OFI-cks,Macro-F1 (%),1,own,61.3812
+OFI-cks,Macro-F1 (%),1,cross,57.7565
+OFI-cks,Macro-F1 (%),1,loso,60.6019
+OFI-cks,Macro-F1 (%),1,loso_seen,60.9029
+OFI-cks,Macro-F1 (%),1,pooled,61.1985
+OFI-cks,Macro-F1 (%),2,own,76.6236
+OFI-cks,Macro-F1 (%),2,cross,72.8107
+OFI-cks,Macro-F1 (%),2,loso,72.5891
+OFI-cks,Macro-F1 (%),2,loso_seen,73.8255
+OFI-cks,Macro-F1 (%),2,pooled,73.5112
+OFI-cks,Macro-F1 (%),3,own,78.3890
+OFI-cks,Macro-F1 (%),3,cross,74.8877
+OFI-cks,Macro-F1 (%),3,loso,74.3269
+OFI-cks,Macro-F1 (%),3,loso_seen,75.3235
+OFI-cks,Macro-F1 (%),3,pooled,74.8725
+OFI-cks,Macro-F1 (%),4,own,74.7091
+OFI-cks,Macro-F1 (%),4,cross,72.4226
+OFI-cks,Macro-F1 (%),4,loso,72.0664
+OFI-cks,Macro-F1 (%),4,loso_seen,72.7850
+OFI-cks,Macro-F1 (%),4,pooled,72.4228
+OFI-cks,Macro-F1 (%),5,own,67.2147
+OFI-cks,Macro-F1 (%),5,cross,56.7296
+OFI-cks,Macro-F1 (%),5,loso,57.3685
+OFI-cks,Macro-F1 (%),5,loso_seen,63.4615
+OFI-cks,Macro-F1 (%),5,pooled,62.8846
+OFI-cks,MCC,1,own,0.4245
+OFI-cks,MCC,1,cross,0.3759
+OFI-cks,MCC,1,loso,0.4128
+OFI-cks,MCC,1,loso_seen,0.4173
+OFI-cks,MCC,1,pooled,0.4216
+OFI-cks,MCC,2,own,0.6371
+OFI-cks,MCC,2,cross,0.5754
+OFI-cks,MCC,2,loso,0.5707
+OFI-cks,MCC,2,loso_seen,0.5905
+OFI-cks,MCC,2,pooled,0.5851
+OFI-cks,MCC,3,own,0.6713
+OFI-cks,MCC,3,cross,0.6140
+OFI-cks,MCC,3,loso,0.6023
+OFI-cks,MCC,3,loso_seen,0.6186
+OFI-cks,MCC,3,pooled,0.6104
+OFI-cks,MCC,4,own,0.6183
+OFI-cks,MCC,4,cross,0.5790
+OFI-cks,MCC,4,loso,0.5717
+OFI-cks,MCC,4,loso_seen,0.5842
+OFI-cks,MCC,4,pooled,0.5779
+OFI-cks,MCC,5,own,0.5050
+OFI-cks,MCC,5,cross,0.3878
+OFI-cks,MCC,5,loso,0.3930
+OFI-cks,MCC,5,loso_seen,0.4610
+OFI-cks,MCC,5,pooled,0.4544
+OFI-cks,Accuracy (%),1,own,61.6400
+OFI-cks,Accuracy (%),1,cross,58.3404
+OFI-cks,Accuracy (%),1,loso,60.8537
+OFI-cks,Accuracy (%),1,loso_seen,61.1556
+OFI-cks,Accuracy (%),1,pooled,61.4434
+OFI-cks,Accuracy (%),2,own,81.3156
+OFI-cks,Accuracy (%),2,cross,77.8629
+OFI-cks,Accuracy (%),2,loso,77.5970
+OFI-cks,Accuracy (%),2,loso_seen,78.6587
+OFI-cks,Accuracy (%),2,pooled,78.3647
+OFI-cks,Accuracy (%),3,own,83.5583
+OFI-cks,Accuracy (%),3,cross,80.5390
+OFI-cks,Accuracy (%),3,loso,79.7339
+OFI-cks,Accuracy (%),3,loso_seen,80.7029
+OFI-cks,Accuracy (%),3,pooled,80.2545
+OFI-cks,Accuracy (%),4,own,85.4819
+OFI-cks,Accuracy (%),4,cross,84.4873
+OFI-cks,Accuracy (%),4,loso,84.1468
+OFI-cks,Accuracy (%),4,loso_seen,84.4522
+OFI-cks,Accuracy (%),4,pooled,84.2117
+OFI-cks,Accuracy (%),5,own,74.5350
+OFI-cks,Accuracy (%),5,cross,61.7570
+OFI-cks,Accuracy (%),5,loso,62.4001
+OFI-cks,Accuracy (%),5,loso_seen,69.9257
+OFI-cks,Accuracy (%),5,pooled,69.2234
+OFI-cks,Macro precision (%),1,own,61.2696
+OFI-cks,Macro precision (%),1,cross,57.6613
+OFI-cks,Macro precision (%),1,loso,60.4847
+OFI-cks,Macro precision (%),1,loso_seen,60.7938
+OFI-cks,Macro precision (%),1,pooled,61.0869
+OFI-cks,Macro precision (%),2,own,78.0823
+OFI-cks,Macro precision (%),2,cross,73.3483
+OFI-cks,Macro precision (%),2,loso,73.0589
+OFI-cks,Macro precision (%),2,loso_seen,74.4021
+OFI-cks,Macro precision (%),2,pooled,74.0381
+OFI-cks,Macro precision (%),3,own,79.3448
+OFI-cks,Macro precision (%),3,cross,75.4052
+OFI-cks,Macro precision (%),3,loso,74.1993
+OFI-cks,Macro precision (%),3,loso_seen,75.5617
+OFI-cks,Macro precision (%),3,pooled,74.9988
+OFI-cks,Macro precision (%),4,own,73.3225
+OFI-cks,Macro precision (%),4,cross,72.3518
+OFI-cks,Macro precision (%),4,loso,71.7071
+OFI-cks,Macro precision (%),4,loso_seen,72.0486
+OFI-cks,Macro precision (%),4,pooled,71.6577
+OFI-cks,Macro precision (%),5,own,64.1356
+OFI-cks,Macro precision (%),5,cross,55.5093
+OFI-cks,Macro precision (%),5,loso,55.4729
+OFI-cks,Macro precision (%),5,loso_seen,60.3556
+OFI-cks,Macro precision (%),5,pooled,59.8331
+OFI-cks,Macro recall (%),1,own,61.5363
+OFI-cks,Macro recall (%),1,cross,58.2258
+OFI-cks,Macro recall (%),1,loso,60.7570
+OFI-cks,Macro recall (%),1,loso_seen,61.0626
+OFI-cks,Macro recall (%),1,pooled,61.3482
+OFI-cks,Macro recall (%),2,own,75.3695
+OFI-cks,Macro recall (%),2,cross,72.3610
+OFI-cks,Macro recall (%),2,loso,72.1532
+OFI-cks,Macro recall (%),2,loso_seen,73.3057
+OFI-cks,Macro recall (%),2,pooled,73.0291
+OFI-cks,Macro recall (%),3,own,77.5162
+OFI-cks,Macro recall (%),3,cross,74.4403
+OFI-cks,Macro recall (%),3,loso,74.4570
+OFI-cks,Macro recall (%),3,loso_seen,75.0949
+OFI-cks,Macro recall (%),3,pooled,74.7482
+OFI-cks,Macro recall (%),4,own,76.2580
+OFI-cks,Macro recall (%),4,cross,72.5225
+OFI-cks,Macro recall (%),4,loso,72.4423
+OFI-cks,Macro recall (%),4,loso_seen,73.5721
+OFI-cks,Macro recall (%),4,pooled,73.2381
+OFI-cks,Macro recall (%),5,own,72.6001
+OFI-cks,Macro recall (%),5,cross,67.1397
+OFI-cks,Macro recall (%),5,loso,68.1749
+OFI-cks,Macro recall (%),5,loso_seen,71.3269
+OFI-cks,Macro recall (%),5,pooled,71.0775
+OFI-cks,ROC-AUC (OvR),1,own,0.7899
+OFI-cks,ROC-AUC (OvR),1,cross,0.7619
+OFI-cks,ROC-AUC (OvR),1,loso,0.7913
+OFI-cks,ROC-AUC (OvR),1,loso_seen,0.7911
+OFI-cks,ROC-AUC (OvR),1,pooled,0.7950
+OFI-cks,ROC-AUC (OvR),2,own,0.8685
+OFI-cks,ROC-AUC (OvR),2,cross,0.8481
+OFI-cks,ROC-AUC (OvR),2,loso,0.8532
+OFI-cks,ROC-AUC (OvR),2,loso_seen,0.8587
+OFI-cks,ROC-AUC (OvR),2,pooled,0.8574
+OFI-cks,ROC-AUC (OvR),3,own,0.8741
+OFI-cks,ROC-AUC (OvR),3,cross,0.8570
+OFI-cks,ROC-AUC (OvR),3,loso,0.8606
+OFI-cks,ROC-AUC (OvR),3,loso_seen,0.8647
+OFI-cks,ROC-AUC (OvR),3,pooled,0.8635
+OFI-cks,ROC-AUC (OvR),4,own,0.8538
+OFI-cks,ROC-AUC (OvR),4,cross,0.8404
+OFI-cks,ROC-AUC (OvR),4,loso,0.8465
+OFI-cks,ROC-AUC (OvR),4,loso_seen,0.8495
+OFI-cks,ROC-AUC (OvR),4,pooled,0.8488
+OFI-cks,ROC-AUC (OvR),5,own,0.8446
+OFI-cks,ROC-AUC (OvR),5,cross,0.7991
+OFI-cks,ROC-AUC (OvR),5,loso,0.8093
+OFI-cks,ROC-AUC (OvR),5,loso_seen,0.8369
+OFI-cks,ROC-AUC (OvR),5,pooled,0.8354
+OFI-cks,Directional AUC,1,own,0.9072
+OFI-cks,Directional AUC,1,cross,0.8766
+OFI-cks,Directional AUC,1,loso,0.9006
+OFI-cks,Directional AUC,1,loso_seen,0.9012
+OFI-cks,Directional AUC,1,pooled,0.9037
+OFI-cks,Directional AUC,2,own,0.9550
+OFI-cks,Directional AUC,2,cross,0.9498
+OFI-cks,Directional AUC,2,loso,0.9513
+OFI-cks,Directional AUC,2,loso_seen,0.9530
+OFI-cks,Directional AUC,2,pooled,0.9526
+OFI-cks,Directional AUC,3,own,0.9477
+OFI-cks,Directional AUC,3,cross,0.9430
+OFI-cks,Directional AUC,3,loso,0.9453
+OFI-cks,Directional AUC,3,loso_seen,0.9466
+OFI-cks,Directional AUC,3,pooled,0.9465
+OFI-cks,Directional AUC,4,own,0.9430
+OFI-cks,Directional AUC,4,cross,0.9397
+OFI-cks,Directional AUC,4,loso,0.9422
+OFI-cks,Directional AUC,4,loso_seen,0.9426
+OFI-cks,Directional AUC,4,pooled,0.9426
+OFI-cks,Directional AUC,5,own,0.9434
+OFI-cks,Directional AUC,5,cross,0.9205
+OFI-cks,Directional AUC,5,loso,0.9268
+OFI-cks,Directional AUC,5,loso_seen,0.9402
+OFI-cks,Directional AUC,5,pooled,0.9396

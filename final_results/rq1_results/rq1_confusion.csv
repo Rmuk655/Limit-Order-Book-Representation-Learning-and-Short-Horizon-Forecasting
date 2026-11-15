@@ -1,0 +1,25 @@
+,pred. up,pred. stationary,pred. down,Model
+actual up,25555,9001,4858,CNN
+actual stationary,13232,146717,12302,CNN
+actual down,4720,8414,24528,CNN
+actual up,25290,9124,5000,DeepLOB
+actual stationary,12121,147487,12643,DeepLOB
+actual down,4460,8463,24739,DeepLOB
+actual up,30098,7447,1869,TransLOB
+actual stationary,9466,153096,9689,TransLOB
+actual down,1905,7224,28533,TransLOB
+actual up,17616,17990,3808,MLP
+actual stationary,21160,132734,18357,MLP
+actual down,5290,18032,14340,MLP
+actual up,8916,3752,470,CKS+OBI + LR
+actual stationary,4523,48506,4388,CKS+OBI + LR
+actual down,472,3531,8551,CKS+OBI + LR
+actual up,9110,3489,539,CKS OFI + LR
+actual stationary,6272,45251,5894,CKS OFI + LR
+actual down,538,3336,8680,CKS OFI + LR
+actual up,7289,3150,2699,OBI + LR
+actual stationary,14611,26047,16759,OBI + LR
+actual down,2519,2920,7115,OBI + LR
+actual up,7791,5238,109,Last-move baseline
+actual stationary,161,57104,152,Last-move baseline
+actual down,141,4946,7467,Last-move baseline

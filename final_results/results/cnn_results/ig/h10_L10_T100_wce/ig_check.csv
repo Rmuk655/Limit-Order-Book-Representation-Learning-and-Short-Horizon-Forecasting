@@ -1,0 +1,10 @@
+seed,split,completeness_median_rel_err
+0,val,0.0398
+0,day9,0.0364
+0,day10,0.0360
+1,val,0.0494
+1,day9,0.0471
+1,day10,0.0498
+2,val,0.0370
+2,day9,0.0350
+2,day10,0.0361

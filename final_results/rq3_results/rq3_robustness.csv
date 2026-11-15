@@ -1,0 +1,573 @@
+metric,setting,comparison,A,B,gap,A wins (stocks),stocks,Wilcoxon p,same sign as default
+Macro-F1 (%),h = 10 (default),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.9221,5,5,0.0625,True
+Macro-F1 (%),h = 10 (default),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.1241,4,5,0.6250,True
+Macro-F1 (%),h = 10 (default),CNN − CKS OFI + LR,CNN,OFI-cks,0.8625,4,5,0.6250,True
+Macro-F1 (%),h = 10 (default),TransLOB − DeepLOB,TransLOB,DeepLOB,8.7981,5,5,0.0625,True
+Macro-F1 (%),h = 10 (default),TransLOB − CNN,TransLOB,CNN,9.0596,5,5,0.0625,True
+Macro-F1 (%),h = 10 (default),DeepLOB − CNN,DeepLOB,CNN,0.2615,1,5,0.6250,True
+Macro-F1 (%),h = 10 (default),CNN − MLP,CNN,MLP,17.3446,5,5,0.0625,True
+Macro-F1 (%),h = 10 (default),MLP − CKS OFI + LR,MLP,OFI-cks,-16.4821,0,5,0.0625,True
+Macro-F1 (%),h = 10 (default),TransLOB − Last-move baseline,TransLOB,last-move,-0.2456,2,5,0.4375,True
+Macro-F1 (%),h = 10 (default),DeepLOB − Last-move baseline,DeepLOB,last-move,-9.0436,0,5,0.0625,True
+Macro-F1 (%),h = 10 (default),CNN − Last-move baseline,CNN,last-move,-9.3052,0,5,0.0625,True
+Macro-F1 (%),h = 10 (default),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-10.1677,0,5,0.0625,True
+Macro-F1 (%),h = 20,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,5.6232,4,5,0.1250,True
+Macro-F1 (%),h = 20,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.9612,1,5,0.3125,False
+Macro-F1 (%),h = 20,CNN − CKS OFI + LR,CNN,OFI-cks,-0.9856,2,5,0.4375,False
+Macro-F1 (%),h = 20,TransLOB − DeepLOB,TransLOB,DeepLOB,6.5845,5,5,0.0625,True
+Macro-F1 (%),h = 20,TransLOB − CNN,TransLOB,CNN,6.6088,4,5,0.1250,True
+Macro-F1 (%),h = 20,DeepLOB − CNN,DeepLOB,CNN,0.0244,2,5,0.6250,True
+Macro-F1 (%),h = 20,CNN − MLP,CNN,MLP,14.9144,5,5,0.0625,True
+Macro-F1 (%),h = 20,MLP − CKS OFI + LR,MLP,OFI-cks,-15.9000,0,5,0.0625,True
+Macro-F1 (%),h = 20,TransLOB − Last-move baseline,TransLOB,last-move,0.0254,1,5,0.3125,False
+Macro-F1 (%),h = 20,DeepLOB − Last-move baseline,DeepLOB,last-move,-6.5591,0,5,0.0625,True
+Macro-F1 (%),h = 20,CNN − Last-move baseline,CNN,last-move,-6.5834,0,5,0.0625,True
+Macro-F1 (%),h = 20,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-5.5979,0,5,0.0625,True
+Macro-F1 (%),h = 30,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.9621,5,5,0.0625,True
+Macro-F1 (%),h = 30,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0295,3,5,1.0000,False
+Macro-F1 (%),h = 30,CNN − CKS OFI + LR,CNN,OFI-cks,0.0720,3,5,1.0000,True
+Macro-F1 (%),h = 30,TransLOB − DeepLOB,TransLOB,DeepLOB,9.9916,5,5,0.0625,True
+Macro-F1 (%),h = 30,TransLOB − CNN,TransLOB,CNN,9.8901,5,5,0.0625,True
+Macro-F1 (%),h = 30,DeepLOB − CNN,DeepLOB,CNN,-0.1015,3,5,0.6250,False
+Macro-F1 (%),h = 30,CNN − MLP,CNN,MLP,18.8201,5,5,0.0625,True
+Macro-F1 (%),h = 30,MLP − CKS OFI + LR,MLP,OFI-cks,-18.7480,0,5,0.0625,True
+Macro-F1 (%),h = 30,TransLOB − Last-move baseline,TransLOB,last-move,21.9295,5,5,0.0625,False
+Macro-F1 (%),h = 30,DeepLOB − Last-move baseline,DeepLOB,last-move,11.9379,5,5,0.0625,False
+Macro-F1 (%),h = 30,CNN − Last-move baseline,CNN,last-move,12.0395,4,5,0.1250,False
+Macro-F1 (%),h = 30,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,11.9674,5,5,0.0625,False
+Macro-F1 (%),h = 50,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,15.9942,5,5,0.0625,True
+Macro-F1 (%),h = 50,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,3.3902,3,5,0.4375,True
+Macro-F1 (%),h = 50,CNN − CKS OFI + LR,CNN,OFI-cks,3.4426,3,5,0.6250,True
+Macro-F1 (%),h = 50,TransLOB − DeepLOB,TransLOB,DeepLOB,12.6040,5,5,0.0625,True
+Macro-F1 (%),h = 50,TransLOB − CNN,TransLOB,CNN,12.5516,5,5,0.0625,True
+Macro-F1 (%),h = 50,DeepLOB − CNN,DeepLOB,CNN,-0.0524,3,5,0.6250,False
+Macro-F1 (%),h = 50,CNN − MLP,CNN,MLP,18.5745,5,5,0.0625,True
+Macro-F1 (%),h = 50,MLP − CKS OFI + LR,MLP,OFI-cks,-15.1319,0,5,0.0625,True
+Macro-F1 (%),h = 50,TransLOB − Last-move baseline,TransLOB,last-move,39.9580,5,5,0.0625,False
+Macro-F1 (%),h = 50,DeepLOB − Last-move baseline,DeepLOB,last-move,27.3540,5,5,0.0625,False
+Macro-F1 (%),h = 50,CNN − Last-move baseline,CNN,last-move,27.4065,5,5,0.0625,False
+Macro-F1 (%),h = 50,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,23.9638,5,5,0.0625,False
+Macro-F1 (%),h = 100,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.3717,5,5,0.0625,True
+Macro-F1 (%),h = 100,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.4818,3,5,0.8125,True
+Macro-F1 (%),h = 100,CNN − CKS OFI + LR,CNN,OFI-cks,1.8110,3,5,0.6250,True
+Macro-F1 (%),h = 100,TransLOB − DeepLOB,TransLOB,DeepLOB,7.8900,3,5,0.6250,True
+Macro-F1 (%),h = 100,TransLOB − CNN,TransLOB,CNN,7.5607,3,5,0.6250,True
+Macro-F1 (%),h = 100,DeepLOB − CNN,DeepLOB,CNN,-0.3292,1,5,0.1250,False
+Macro-F1 (%),h = 100,CNN − MLP,CNN,MLP,15.7113,5,5,0.0625,True
+Macro-F1 (%),h = 100,MLP − CKS OFI + LR,MLP,OFI-cks,-13.9004,0,5,0.0625,True
+Macro-F1 (%),h = 100,TransLOB − Last-move baseline,TransLOB,last-move,46.5398,5,5,0.0625,False
+Macro-F1 (%),h = 100,DeepLOB − Last-move baseline,DeepLOB,last-move,38.6498,5,5,0.0625,False
+Macro-F1 (%),h = 100,CNN − Last-move baseline,CNN,last-move,38.9791,5,5,0.0625,False
+Macro-F1 (%),h = 100,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,37.1681,5,5,0.0625,False
+Macro-F1 (%),Plain CE (unweighted),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.8209,5,5,0.0625,True
+Macro-F1 (%),Plain CE (unweighted),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.5869,3,5,0.6250,True
+Macro-F1 (%),Plain CE (unweighted),CNN − CKS OFI + LR,CNN,OFI-cks,-0.4326,3,5,0.8125,False
+Macro-F1 (%),Plain CE (unweighted),TransLOB − DeepLOB,TransLOB,DeepLOB,8.2339,5,5,0.0625,True
+Macro-F1 (%),Plain CE (unweighted),TransLOB − CNN,TransLOB,CNN,10.2535,5,5,0.0625,True
+Macro-F1 (%),Plain CE (unweighted),DeepLOB − CNN,DeepLOB,CNN,2.0195,5,5,0.0625,True
+Macro-F1 (%),Plain CE (unweighted),CNN − MLP,CNN,MLP,16.7140,5,5,0.0625,True
+Macro-F1 (%),Plain CE (unweighted),MLP − CKS OFI + LR,MLP,OFI-cks,-17.1466,0,5,0.0625,True
+Macro-F1 (%),Plain CE (unweighted),TransLOB − Last-move baseline,TransLOB,last-move,-0.1997,2,5,0.8125,True
+Macro-F1 (%),Plain CE (unweighted),DeepLOB − Last-move baseline,DeepLOB,last-move,-8.4336,0,5,0.0625,True
+Macro-F1 (%),Plain CE (unweighted),CNN − Last-move baseline,CNN,last-move,-10.4531,0,5,0.0625,True
+Macro-F1 (%),Plain CE (unweighted),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-10.0206,0,5,0.0625,True
+Macro-F1 (%),"Released z-score (neural, MLP)",TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.6946,5,5,0.0625,True
+Macro-F1 (%),"Released z-score (neural, MLP)",DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.7814,4,5,0.6250,True
+Macro-F1 (%),"Released z-score (neural, MLP)",CNN − CKS OFI + LR,CNN,OFI-cks,1.0173,4,5,0.6250,True
+Macro-F1 (%),"Released z-score (neural, MLP)",TransLOB − DeepLOB,TransLOB,DeepLOB,7.9132,5,5,0.0625,True
+Macro-F1 (%),"Released z-score (neural, MLP)",TransLOB − CNN,TransLOB,CNN,8.6773,5,5,0.0625,True
+Macro-F1 (%),"Released z-score (neural, MLP)",DeepLOB − CNN,DeepLOB,CNN,0.7641,4,5,0.4375,True
+Macro-F1 (%),"Released z-score (neural, MLP)",CNN − MLP,CNN,MLP,17.3633,5,5,0.0625,True
+Macro-F1 (%),"Released z-score (neural, MLP)",MLP − CKS OFI + LR,MLP,OFI-cks,-16.3460,0,5,0.0625,True
+Macro-F1 (%),"Released z-score (neural, MLP)",TransLOB − Last-move baseline,TransLOB,last-move,-0.4731,1,5,0.1250,True
+Macro-F1 (%),"Released z-score (neural, MLP)",DeepLOB − Last-move baseline,DeepLOB,last-move,-8.3863,0,5,0.0625,True
+Macro-F1 (%),"Released z-score (neural, MLP)",CNN − Last-move baseline,CNN,last-move,-9.1504,0,5,0.0625,True
+Macro-F1 (%),"Released z-score (neural, MLP)",CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-10.1677,0,5,0.0625,True
+Macro-F1 (%),Raw OFI (OFI only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,12.3753,5,5,0.0625,True
+Macro-F1 (%),Raw OFI (OFI only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,3.5772,4,5,0.1875,True
+Macro-F1 (%),Raw OFI (OFI only),CNN − CKS OFI + LR,CNN,OFI-cks,3.3157,4,5,0.1875,True
+Macro-F1 (%),Raw OFI (OFI only),TransLOB − DeepLOB,TransLOB,DeepLOB,8.7981,5,5,0.0625,True
+Macro-F1 (%),Raw OFI (OFI only),TransLOB − CNN,TransLOB,CNN,9.0596,5,5,0.0625,True
+Macro-F1 (%),Raw OFI (OFI only),DeepLOB − CNN,DeepLOB,CNN,0.2615,1,5,0.6250,True
+Macro-F1 (%),Raw OFI (OFI only),CNN − MLP,CNN,MLP,17.3446,5,5,0.0625,True
+Macro-F1 (%),Raw OFI (OFI only),MLP − CKS OFI + LR,MLP,OFI-cks,-14.0289,0,5,0.0625,True
+Macro-F1 (%),Raw OFI (OFI only),TransLOB − Last-move baseline,TransLOB,last-move,-0.2456,2,5,0.4375,True
+Macro-F1 (%),Raw OFI (OFI only),DeepLOB − Last-move baseline,DeepLOB,last-move,-9.0436,0,5,0.0625,True
+Macro-F1 (%),Raw OFI (OFI only),CNN − Last-move baseline,CNN,last-move,-9.3052,0,5,0.0625,True
+Macro-F1 (%),Raw OFI (OFI only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-12.6209,0,5,0.0625,True
+Macro-F1 (%),One global z-score (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,10.1607,5,5,0.0625,True
+Macro-F1 (%),One global z-score (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.0231,4,5,0.6250,True
+Macro-F1 (%),One global z-score (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,0.4396,4,5,0.6250,True
+Macro-F1 (%),One global z-score (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,9.1375,5,5,0.0625,True
+Macro-F1 (%),One global z-score (neural only),TransLOB − CNN,TransLOB,CNN,9.7211,5,5,0.0625,True
+Macro-F1 (%),One global z-score (neural only),DeepLOB − CNN,DeepLOB,CNN,0.5835,4,5,0.4375,True
+Macro-F1 (%),One global z-score (neural only),CNN − MLP,CNN,MLP,16.9217,5,5,0.0625,True
+Macro-F1 (%),One global z-score (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-16.4821,0,5,0.0625,True
+Macro-F1 (%),One global z-score (neural only),TransLOB − Last-move baseline,TransLOB,last-move,-0.0070,3,5,0.8125,True
+Macro-F1 (%),One global z-score (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-9.1445,0,5,0.0625,True
+Macro-F1 (%),One global z-score (neural only),CNN − Last-move baseline,CNN,last-move,-9.7281,0,5,0.0625,True
+Macro-F1 (%),One global z-score (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-10.1677,0,5,0.0625,True
+Macro-F1 (%),Released min-max (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,10.2346,5,5,0.0625,True
+Macro-F1 (%),Released min-max (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.7642,2,5,1.0000,False
+Macro-F1 (%),Released min-max (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,-0.7591,3,5,1.0000,False
+Macro-F1 (%),Released min-max (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,10.9989,5,5,0.0625,True
+Macro-F1 (%),Released min-max (neural only),TransLOB − CNN,TransLOB,CNN,10.9937,5,5,0.0625,True
+Macro-F1 (%),Released min-max (neural only),DeepLOB − CNN,DeepLOB,CNN,-0.0051,1,5,0.3125,False
+Macro-F1 (%),Released min-max (neural only),CNN − MLP,CNN,MLP,15.7229,5,5,0.0625,True
+Macro-F1 (%),Released min-max (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-16.4821,0,5,0.0625,True
+Macro-F1 (%),Released min-max (neural only),TransLOB − Last-move baseline,TransLOB,last-move,0.0669,2,5,0.4375,False
+Macro-F1 (%),Released min-max (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-10.9319,0,5,0.0625,True
+Macro-F1 (%),Released min-max (neural only),CNN − Last-move baseline,CNN,last-move,-10.9268,0,5,0.0625,True
+Macro-F1 (%),Released min-max (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-10.1677,0,5,0.0625,True
+Macro-F1 (%),No normalisation (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,10.1973,5,5,0.0625,True
+Macro-F1 (%),No normalisation (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.5520,4,5,0.6250,True
+Macro-F1 (%),No normalisation (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,0.7900,4,5,0.6250,True
+Macro-F1 (%),No normalisation (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,9.6453,5,5,0.0625,True
+Macro-F1 (%),No normalisation (neural only),TransLOB − CNN,TransLOB,CNN,9.4072,5,5,0.0625,True
+Macro-F1 (%),No normalisation (neural only),DeepLOB − CNN,DeepLOB,CNN,-0.2380,2,5,0.6250,False
+Macro-F1 (%),No normalisation (neural only),CNN − MLP,CNN,MLP,17.2721,5,5,0.0625,True
+Macro-F1 (%),No normalisation (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-16.4821,0,5,0.0625,True
+Macro-F1 (%),No normalisation (neural only),TransLOB − Last-move baseline,TransLOB,last-move,0.0296,2,5,0.8125,False
+Macro-F1 (%),No normalisation (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-9.6157,0,5,0.0625,True
+Macro-F1 (%),No normalisation (neural only),CNN − Last-move baseline,CNN,last-move,-9.3777,0,5,0.0625,True
+Macro-F1 (%),No normalisation (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-10.1677,0,5,0.0625,True
+MCC,h = 10 (default),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1591,5,5,0.0625,True
+MCC,h = 10 (default),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0471,4,5,0.6250,True
+MCC,h = 10 (default),CNN − CKS OFI + LR,CNN,OFI-cks,0.0432,4,5,0.6250,True
+MCC,h = 10 (default),TransLOB − DeepLOB,TransLOB,DeepLOB,0.1120,5,5,0.0625,True
+MCC,h = 10 (default),TransLOB − CNN,TransLOB,CNN,0.1158,5,5,0.0625,True
+MCC,h = 10 (default),DeepLOB − CNN,DeepLOB,CNN,0.0038,2,5,0.8125,True
+MCC,h = 10 (default),CNN − MLP,CNN,MLP,0.2767,5,5,0.0625,True
+MCC,h = 10 (default),MLP − CKS OFI + LR,MLP,OFI-cks,-0.2334,0,5,0.0625,True
+MCC,h = 10 (default),TransLOB − Last-move baseline,TransLOB,last-move,-0.0268,0,5,0.0625,True
+MCC,h = 10 (default),DeepLOB − Last-move baseline,DeepLOB,last-move,-0.1388,0,5,0.0625,True
+MCC,h = 10 (default),CNN − Last-move baseline,CNN,last-move,-0.1426,0,5,0.0625,True
+MCC,h = 10 (default),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-0.1859,0,5,0.0625,True
+MCC,h = 20,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1001,5,5,0.0625,True
+MCC,h = 20,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0193,4,5,0.6250,True
+MCC,h = 20,CNN − CKS OFI + LR,CNN,OFI-cks,0.0206,3,5,0.8125,True
+MCC,h = 20,TransLOB − DeepLOB,TransLOB,DeepLOB,0.0808,2,5,0.8125,True
+MCC,h = 20,TransLOB − CNN,TransLOB,CNN,0.0795,2,5,0.8125,True
+MCC,h = 20,DeepLOB − CNN,DeepLOB,CNN,-0.0013,2,5,0.3125,False
+MCC,h = 20,CNN − MLP,CNN,MLP,0.2429,5,5,0.0625,True
+MCC,h = 20,MLP − CKS OFI + LR,MLP,OFI-cks,-0.2223,0,5,0.0625,True
+MCC,h = 20,TransLOB − Last-move baseline,TransLOB,last-move,-0.0535,0,5,0.0625,True
+MCC,h = 20,DeepLOB − Last-move baseline,DeepLOB,last-move,-0.1343,0,5,0.0625,True
+MCC,h = 20,CNN − Last-move baseline,CNN,last-move,-0.1330,0,5,0.0625,True
+MCC,h = 20,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-0.1536,0,5,0.0625,True
+MCC,h = 30,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1650,5,5,0.0625,True
+MCC,h = 30,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0323,4,5,0.6250,True
+MCC,h = 30,CNN − CKS OFI + LR,CNN,OFI-cks,0.0331,4,5,0.6250,True
+MCC,h = 30,TransLOB − DeepLOB,TransLOB,DeepLOB,0.1327,5,5,0.0625,True
+MCC,h = 30,TransLOB − CNN,TransLOB,CNN,0.1319,5,5,0.0625,True
+MCC,h = 30,DeepLOB − CNN,DeepLOB,CNN,-0.0008,3,5,0.3125,False
+MCC,h = 30,CNN − MLP,CNN,MLP,0.2965,5,5,0.0625,True
+MCC,h = 30,MLP − CKS OFI + LR,MLP,OFI-cks,-0.2634,0,5,0.0625,True
+MCC,h = 30,TransLOB − Last-move baseline,TransLOB,last-move,0.2305,5,5,0.0625,False
+MCC,h = 30,DeepLOB − Last-move baseline,DeepLOB,last-move,0.0977,3,5,0.3125,False
+MCC,h = 30,CNN − Last-move baseline,CNN,last-move,0.0985,3,5,0.3125,False
+MCC,h = 30,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,0.0654,4,5,0.1250,False
+MCC,h = 50,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.2480,5,5,0.0625,True
+MCC,h = 50,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0728,4,5,0.6250,True
+MCC,h = 50,CNN − CKS OFI + LR,CNN,OFI-cks,0.0737,4,5,0.6250,True
+MCC,h = 50,TransLOB − DeepLOB,TransLOB,DeepLOB,0.1752,5,5,0.0625,True
+MCC,h = 50,TransLOB − CNN,TransLOB,CNN,0.1743,5,5,0.0625,True
+MCC,h = 50,DeepLOB − CNN,DeepLOB,CNN,-0.0009,3,5,0.6250,False
+MCC,h = 50,CNN − MLP,CNN,MLP,0.2937,5,5,0.0625,True
+MCC,h = 50,MLP − CKS OFI + LR,MLP,OFI-cks,-0.2200,0,5,0.0625,True
+MCC,h = 50,TransLOB − Last-move baseline,TransLOB,last-move,0.4628,5,5,0.0625,False
+MCC,h = 50,DeepLOB − Last-move baseline,DeepLOB,last-move,0.2876,5,5,0.0625,False
+MCC,h = 50,CNN − Last-move baseline,CNN,last-move,0.2885,5,5,0.0625,False
+MCC,h = 50,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,0.2148,5,5,0.0625,False
+MCC,h = 100,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1347,5,5,0.0625,True
+MCC,h = 100,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0179,3,5,0.8125,True
+MCC,h = 100,CNN − CKS OFI + LR,CNN,OFI-cks,0.0232,3,5,0.8125,True
+MCC,h = 100,TransLOB − DeepLOB,TransLOB,DeepLOB,0.1168,3,5,0.3125,True
+MCC,h = 100,TransLOB − CNN,TransLOB,CNN,0.1114,3,5,0.6250,True
+MCC,h = 100,DeepLOB − CNN,DeepLOB,CNN,-0.0053,0,5,0.0625,False
+MCC,h = 100,CNN − MLP,CNN,MLP,0.2362,5,5,0.0625,True
+MCC,h = 100,MLP − CKS OFI + LR,MLP,OFI-cks,-0.2130,0,5,0.0625,True
+MCC,h = 100,TransLOB − Last-move baseline,TransLOB,last-move,0.5197,5,5,0.0625,False
+MCC,h = 100,DeepLOB − Last-move baseline,DeepLOB,last-move,0.4030,5,5,0.0625,False
+MCC,h = 100,CNN − Last-move baseline,CNN,last-move,0.4083,5,5,0.0625,False
+MCC,h = 100,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,0.3851,5,5,0.0625,False
+MCC,Plain CE (unweighted),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1456,5,5,0.0625,True
+MCC,Plain CE (unweighted),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0370,4,5,0.6250,True
+MCC,Plain CE (unweighted),CNN − CKS OFI + LR,CNN,OFI-cks,0.0160,3,5,1.0000,True
+MCC,Plain CE (unweighted),TransLOB − DeepLOB,TransLOB,DeepLOB,0.1086,5,5,0.0625,True
+MCC,Plain CE (unweighted),TransLOB − CNN,TransLOB,CNN,0.1295,5,5,0.0625,True
+MCC,Plain CE (unweighted),DeepLOB − CNN,DeepLOB,CNN,0.0210,5,5,0.0625,True
+MCC,Plain CE (unweighted),CNN − MLP,CNN,MLP,0.2423,5,5,0.0625,True
+MCC,Plain CE (unweighted),MLP − CKS OFI + LR,MLP,OFI-cks,-0.2263,0,5,0.0625,True
+MCC,Plain CE (unweighted),TransLOB − Last-move baseline,TransLOB,last-move,-0.0158,1,5,0.1250,True
+MCC,Plain CE (unweighted),DeepLOB − Last-move baseline,DeepLOB,last-move,-0.1243,0,5,0.0625,True
+MCC,Plain CE (unweighted),CNN − Last-move baseline,CNN,last-move,-0.1453,0,5,0.0625,True
+MCC,Plain CE (unweighted),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-0.1613,0,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1557,5,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0557,4,5,0.6250,True
+MCC,"Released z-score (neural, MLP)",CNN − CKS OFI + LR,CNN,OFI-cks,0.0467,4,5,0.6250,True
+MCC,"Released z-score (neural, MLP)",TransLOB − DeepLOB,TransLOB,DeepLOB,0.1000,5,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",TransLOB − CNN,TransLOB,CNN,0.1090,5,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",DeepLOB − CNN,DeepLOB,CNN,0.0090,5,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",CNN − MLP,CNN,MLP,0.2786,5,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",MLP − CKS OFI + LR,MLP,OFI-cks,-0.2319,0,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",TransLOB − Last-move baseline,TransLOB,last-move,-0.0302,0,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",DeepLOB − Last-move baseline,DeepLOB,last-move,-0.1302,0,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",CNN − Last-move baseline,CNN,last-move,-0.1392,0,5,0.0625,True
+MCC,"Released z-score (neural, MLP)",CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-0.1859,0,5,0.0625,True
+MCC,Raw OFI (OFI only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.2010,5,5,0.0625,True
+MCC,Raw OFI (OFI only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0890,4,5,0.1875,True
+MCC,Raw OFI (OFI only),CNN − CKS OFI + LR,CNN,OFI-cks,0.0851,4,5,0.1875,True
+MCC,Raw OFI (OFI only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.1120,5,5,0.0625,True
+MCC,Raw OFI (OFI only),TransLOB − CNN,TransLOB,CNN,0.1158,5,5,0.0625,True
+MCC,Raw OFI (OFI only),DeepLOB − CNN,DeepLOB,CNN,0.0038,2,5,0.8125,True
+MCC,Raw OFI (OFI only),CNN − MLP,CNN,MLP,0.2767,5,5,0.0625,True
+MCC,Raw OFI (OFI only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1916,0,5,0.0625,True
+MCC,Raw OFI (OFI only),TransLOB − Last-move baseline,TransLOB,last-move,-0.0268,0,5,0.0625,True
+MCC,Raw OFI (OFI only),DeepLOB − Last-move baseline,DeepLOB,last-move,-0.1388,0,5,0.0625,True
+MCC,Raw OFI (OFI only),CNN − Last-move baseline,CNN,last-move,-0.1426,0,5,0.0625,True
+MCC,Raw OFI (OFI only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-0.2278,0,5,0.0625,True
+MCC,One global z-score (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1623,5,5,0.0625,True
+MCC,One global z-score (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0449,4,5,0.6250,True
+MCC,One global z-score (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,0.0365,4,5,0.6250,True
+MCC,One global z-score (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.1175,5,5,0.0625,True
+MCC,One global z-score (neural only),TransLOB − CNN,TransLOB,CNN,0.1258,5,5,0.0625,True
+MCC,One global z-score (neural only),DeepLOB − CNN,DeepLOB,CNN,0.0084,5,5,0.0625,True
+MCC,One global z-score (neural only),CNN − MLP,CNN,MLP,0.2700,5,5,0.0625,True
+MCC,One global z-score (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.2334,0,5,0.0625,True
+MCC,One global z-score (neural only),TransLOB − Last-move baseline,TransLOB,last-move,-0.0235,0,5,0.0625,True
+MCC,One global z-score (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-0.1410,0,5,0.0625,True
+MCC,One global z-score (neural only),CNN − Last-move baseline,CNN,last-move,-0.1494,0,5,0.0625,True
+MCC,One global z-score (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-0.1859,0,5,0.0625,True
+MCC,Released min-max (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1628,5,5,0.0625,True
+MCC,Released min-max (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0257,4,5,0.6250,True
+MCC,Released min-max (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,0.0244,4,5,0.6250,True
+MCC,Released min-max (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.1371,5,5,0.0625,True
+MCC,Released min-max (neural only),TransLOB − CNN,TransLOB,CNN,0.1385,5,5,0.0625,True
+MCC,Released min-max (neural only),DeepLOB − CNN,DeepLOB,CNN,0.0013,1,5,0.4375,True
+MCC,Released min-max (neural only),CNN − MLP,CNN,MLP,0.2578,5,5,0.0625,True
+MCC,Released min-max (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.2334,0,5,0.0625,True
+MCC,Released min-max (neural only),TransLOB − Last-move baseline,TransLOB,last-move,-0.0230,0,5,0.0625,True
+MCC,Released min-max (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-0.1602,0,5,0.0625,True
+MCC,Released min-max (neural only),CNN − Last-move baseline,CNN,last-move,-0.1615,0,5,0.0625,True
+MCC,Released min-max (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-0.1859,0,5,0.0625,True
+MCC,No normalisation (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1621,5,5,0.0625,True
+MCC,No normalisation (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0392,4,5,0.6250,True
+MCC,No normalisation (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,0.0408,4,5,0.6250,True
+MCC,No normalisation (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.1229,5,5,0.0625,True
+MCC,No normalisation (neural only),TransLOB − CNN,TransLOB,CNN,0.1213,5,5,0.0625,True
+MCC,No normalisation (neural only),DeepLOB − CNN,DeepLOB,CNN,-0.0016,2,5,0.6250,False
+MCC,No normalisation (neural only),CNN − MLP,CNN,MLP,0.2742,5,5,0.0625,True
+MCC,No normalisation (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.2334,0,5,0.0625,True
+MCC,No normalisation (neural only),TransLOB − Last-move baseline,TransLOB,last-move,-0.0238,0,5,0.0625,True
+MCC,No normalisation (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-0.1467,0,5,0.0625,True
+MCC,No normalisation (neural only),CNN − Last-move baseline,CNN,last-move,-0.1451,0,5,0.0625,True
+MCC,No normalisation (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-0.1859,0,5,0.0625,True
+Accuracy (%),h = 10 (default),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.0660,5,5,0.0625,True
+Accuracy (%),h = 10 (default),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,3.3663,4,5,0.6250,True
+Accuracy (%),h = 10 (default),CNN − CKS OFI + LR,CNN,OFI-cks,3.0791,4,5,0.6250,True
+Accuracy (%),h = 10 (default),TransLOB − DeepLOB,TransLOB,DeepLOB,5.6997,5,5,0.0625,True
+Accuracy (%),h = 10 (default),TransLOB − CNN,TransLOB,CNN,5.9869,5,5,0.0625,True
+Accuracy (%),h = 10 (default),DeepLOB − CNN,DeepLOB,CNN,0.2872,2,5,0.8125,True
+Accuracy (%),h = 10 (default),CNN − MLP,CNN,MLP,12.8787,5,5,0.0625,True
+Accuracy (%),h = 10 (default),MLP − CKS OFI + LR,MLP,OFI-cks,-9.7996,1,5,0.1250,True
+Accuracy (%),h = 10 (default),TransLOB − Last-move baseline,TransLOB,last-move,-2.1494,0,0,,True
+Accuracy (%),h = 10 (default),DeepLOB − Last-move baseline,DeepLOB,last-move,-7.8491,0,0,,True
+Accuracy (%),h = 10 (default),CNN − Last-move baseline,CNN,last-move,-8.1363,0,0,,True
+Accuracy (%),h = 10 (default),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-11.2154,0,0,,True
+Accuracy (%),h = 20,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,6.3117,3,5,0.3125,True
+Accuracy (%),h = 20,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.9884,4,5,0.6250,True
+Accuracy (%),h = 20,CNN − CKS OFI + LR,CNN,OFI-cks,1.9667,4,5,0.6250,True
+Accuracy (%),h = 20,TransLOB − DeepLOB,TransLOB,DeepLOB,4.3234,2,5,0.8125,True
+Accuracy (%),h = 20,TransLOB − CNN,TransLOB,CNN,4.3450,2,5,0.8125,True
+Accuracy (%),h = 20,DeepLOB − CNN,DeepLOB,CNN,0.0217,2,5,0.8125,True
+Accuracy (%),h = 20,CNN − MLP,CNN,MLP,13.1630,5,5,0.0625,True
+Accuracy (%),h = 20,MLP − CKS OFI + LR,MLP,OFI-cks,-11.1963,0,5,0.0625,True
+Accuracy (%),h = 20,TransLOB − Last-move baseline,TransLOB,last-move,-3.5596,0,0,,True
+Accuracy (%),h = 20,DeepLOB − Last-move baseline,DeepLOB,last-move,-7.8830,0,0,,True
+Accuracy (%),h = 20,CNN − Last-move baseline,CNN,last-move,-7.9046,0,0,,True
+Accuracy (%),h = 20,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-9.8714,0,0,,True
+Accuracy (%),h = 30,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,10.0531,5,5,0.0625,True
+Accuracy (%),h = 30,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.9959,4,5,0.6250,True
+Accuracy (%),h = 30,CNN − CKS OFI + LR,CNN,OFI-cks,2.1615,4,5,0.6250,True
+Accuracy (%),h = 30,TransLOB − DeepLOB,TransLOB,DeepLOB,8.0572,5,5,0.0625,True
+Accuracy (%),h = 30,TransLOB − CNN,TransLOB,CNN,7.8915,5,5,0.0625,True
+Accuracy (%),h = 30,DeepLOB − CNN,DeepLOB,CNN,-0.1657,3,5,1.0000,False
+Accuracy (%),h = 30,CNN − MLP,CNN,MLP,17.3437,5,5,0.0625,True
+Accuracy (%),h = 30,MLP − CKS OFI + LR,MLP,OFI-cks,-15.1821,0,5,0.0625,True
+Accuracy (%),h = 30,TransLOB − Last-move baseline,TransLOB,last-move,13.1040,0,0,,False
+Accuracy (%),h = 30,DeepLOB − Last-move baseline,DeepLOB,last-move,5.0468,0,0,,False
+Accuracy (%),h = 30,CNN − Last-move baseline,CNN,last-move,5.2125,0,0,,False
+Accuracy (%),h = 30,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,3.0509,0,0,,False
+Accuracy (%),h = 50,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,15.8386,5,5,0.0625,True
+Accuracy (%),h = 50,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,4.6419,4,5,0.4375,True
+Accuracy (%),h = 50,CNN − CKS OFI + LR,CNN,OFI-cks,4.7093,4,5,0.4375,True
+Accuracy (%),h = 50,TransLOB − DeepLOB,TransLOB,DeepLOB,11.1967,5,5,0.0625,True
+Accuracy (%),h = 50,TransLOB − CNN,TransLOB,CNN,11.1293,5,5,0.0625,True
+Accuracy (%),h = 50,DeepLOB − CNN,DeepLOB,CNN,-0.0674,3,5,1.0000,False
+Accuracy (%),h = 50,CNN − MLP,CNN,MLP,19.0219,5,5,0.0625,True
+Accuracy (%),h = 50,MLP − CKS OFI + LR,MLP,OFI-cks,-14.3126,0,5,0.0625,True
+Accuracy (%),h = 50,TransLOB − Last-move baseline,TransLOB,last-move,29.9715,0,0,,False
+Accuracy (%),h = 50,DeepLOB − Last-move baseline,DeepLOB,last-move,18.7748,0,0,,False
+Accuracy (%),h = 50,CNN − Last-move baseline,CNN,last-move,18.8422,0,0,,False
+Accuracy (%),h = 50,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,14.1328,0,0,,False
+Accuracy (%),h = 100,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.7110,5,5,0.0625,True
+Accuracy (%),h = 100,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.8337,3,5,0.6250,True
+Accuracy (%),h = 100,CNN − CKS OFI + LR,CNN,OFI-cks,2.1605,3,5,0.4375,True
+Accuracy (%),h = 100,TransLOB − DeepLOB,TransLOB,DeepLOB,7.8773,3,5,0.3125,True
+Accuracy (%),h = 100,TransLOB − CNN,TransLOB,CNN,7.5505,3,5,0.4375,True
+Accuracy (%),h = 100,DeepLOB − CNN,DeepLOB,CNN,-0.3268,0,5,0.0625,False
+Accuracy (%),h = 100,CNN − MLP,CNN,MLP,15.6153,5,5,0.0625,True
+Accuracy (%),h = 100,MLP − CKS OFI + LR,MLP,OFI-cks,-13.4548,0,5,0.0625,True
+Accuracy (%),h = 100,TransLOB − Last-move baseline,TransLOB,last-move,40.0499,0,0,,False
+Accuracy (%),h = 100,DeepLOB − Last-move baseline,DeepLOB,last-move,32.1726,0,0,,False
+Accuracy (%),h = 100,CNN − Last-move baseline,CNN,last-move,32.4994,0,0,,False
+Accuracy (%),h = 100,CKS OFI + LR − Last-move baseline,OFI-cks,last-move,30.3388,0,0,,False
+Accuracy (%),Plain CE (unweighted),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,5.8153,5,5,0.0625,True
+Accuracy (%),Plain CE (unweighted),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,1.1900,4,5,0.6250,True
+Accuracy (%),Plain CE (unweighted),CNN − CKS OFI + LR,CNN,OFI-cks,0.3550,3,5,1.0000,True
+Accuracy (%),Plain CE (unweighted),TransLOB − DeepLOB,TransLOB,DeepLOB,4.6253,5,5,0.0625,True
+Accuracy (%),Plain CE (unweighted),TransLOB − CNN,TransLOB,CNN,5.4603,5,5,0.0625,True
+Accuracy (%),Plain CE (unweighted),DeepLOB − CNN,DeepLOB,CNN,0.8350,5,5,0.0625,True
+Accuracy (%),Plain CE (unweighted),CNN − MLP,CNN,MLP,8.3304,5,5,0.0625,True
+Accuracy (%),Plain CE (unweighted),MLP − CKS OFI + LR,MLP,OFI-cks,-7.9755,0,5,0.0625,True
+Accuracy (%),Plain CE (unweighted),TransLOB − Last-move baseline,TransLOB,last-move,-0.5282,0,0,,True
+Accuracy (%),Plain CE (unweighted),DeepLOB − Last-move baseline,DeepLOB,last-move,-5.1535,0,0,,True
+Accuracy (%),Plain CE (unweighted),CNN − Last-move baseline,CNN,last-move,-5.9885,0,0,,True
+Accuracy (%),Plain CE (unweighted),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-6.3435,0,0,,True
+Accuracy (%),"Released z-score (neural, MLP)",TransLOB − CKS OFI + LR,TransLOB,OFI-cks,8.8390,5,5,0.0625,True
+Accuracy (%),"Released z-score (neural, MLP)",DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,3.6771,4,5,0.6250,True
+Accuracy (%),"Released z-score (neural, MLP)",CNN − CKS OFI + LR,CNN,OFI-cks,3.3823,4,5,0.6250,True
+Accuracy (%),"Released z-score (neural, MLP)",TransLOB − DeepLOB,TransLOB,DeepLOB,5.1619,5,5,0.0625,True
+Accuracy (%),"Released z-score (neural, MLP)",TransLOB − CNN,TransLOB,CNN,5.4567,5,5,0.0625,True
+Accuracy (%),"Released z-score (neural, MLP)",DeepLOB − CNN,DeepLOB,CNN,0.2948,4,5,0.1250,True
+Accuracy (%),"Released z-score (neural, MLP)",CNN − MLP,CNN,MLP,14.1284,5,5,0.0625,True
+Accuracy (%),"Released z-score (neural, MLP)",MLP − CKS OFI + LR,MLP,OFI-cks,-10.7461,0,5,0.0625,True
+Accuracy (%),"Released z-score (neural, MLP)",TransLOB − Last-move baseline,TransLOB,last-move,-2.3764,0,0,,True
+Accuracy (%),"Released z-score (neural, MLP)",DeepLOB − Last-move baseline,DeepLOB,last-move,-7.5383,0,0,,True
+Accuracy (%),"Released z-score (neural, MLP)",CNN − Last-move baseline,CNN,last-move,-7.8331,0,0,,True
+Accuracy (%),"Released z-score (neural, MLP)",CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-11.2154,0,0,,True
+Accuracy (%),Raw OFI (OFI only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,10.3114,5,5,0.0625,True
+Accuracy (%),Raw OFI (OFI only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,4.6116,4,5,0.1875,True
+Accuracy (%),Raw OFI (OFI only),CNN − CKS OFI + LR,CNN,OFI-cks,4.3244,3,5,0.3125,True
+Accuracy (%),Raw OFI (OFI only),TransLOB − DeepLOB,TransLOB,DeepLOB,5.6997,5,5,0.0625,True
+Accuracy (%),Raw OFI (OFI only),TransLOB − CNN,TransLOB,CNN,5.9869,5,5,0.0625,True
+Accuracy (%),Raw OFI (OFI only),DeepLOB − CNN,DeepLOB,CNN,0.2872,2,5,0.8125,True
+Accuracy (%),Raw OFI (OFI only),CNN − MLP,CNN,MLP,12.8787,5,5,0.0625,True
+Accuracy (%),Raw OFI (OFI only),MLP − CKS OFI + LR,MLP,OFI-cks,-8.5542,0,5,0.0625,True
+Accuracy (%),Raw OFI (OFI only),TransLOB − Last-move baseline,TransLOB,last-move,-2.1494,0,0,,True
+Accuracy (%),Raw OFI (OFI only),DeepLOB − Last-move baseline,DeepLOB,last-move,-7.8491,0,0,,True
+Accuracy (%),Raw OFI (OFI only),CNN − Last-move baseline,CNN,last-move,-8.1363,0,0,,True
+Accuracy (%),Raw OFI (OFI only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-12.4607,0,0,,True
+Accuracy (%),One global z-score (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.2457,5,5,0.0625,True
+Accuracy (%),One global z-score (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,3.3546,4,5,0.6250,True
+Accuracy (%),One global z-score (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,3.3498,4,5,0.6250,True
+Accuracy (%),One global z-score (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,5.8911,5,5,0.0625,True
+Accuracy (%),One global z-score (neural only),TransLOB − CNN,TransLOB,CNN,5.8959,5,5,0.0625,True
+Accuracy (%),One global z-score (neural only),DeepLOB − CNN,DeepLOB,CNN,0.0048,3,5,0.6250,True
+Accuracy (%),One global z-score (neural only),CNN − MLP,CNN,MLP,13.1494,5,5,0.0625,True
+Accuracy (%),One global z-score (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-9.7996,1,5,0.1250,True
+Accuracy (%),One global z-score (neural only),TransLOB − Last-move baseline,TransLOB,last-move,-1.9697,0,0,,True
+Accuracy (%),One global z-score (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-7.8608,0,0,,True
+Accuracy (%),One global z-score (neural only),CNN − Last-move baseline,CNN,last-move,-7.8656,0,0,,True
+Accuracy (%),One global z-score (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-11.2154,0,0,,True
+Accuracy (%),Released min-max (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.2397,5,5,0.0625,True
+Accuracy (%),Released min-max (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,2.2043,4,5,0.6250,True
+Accuracy (%),Released min-max (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,1.8025,4,5,0.6250,True
+Accuracy (%),Released min-max (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,7.0353,5,5,0.0625,True
+Accuracy (%),Released min-max (neural only),TransLOB − CNN,TransLOB,CNN,7.4372,5,5,0.0625,True
+Accuracy (%),Released min-max (neural only),DeepLOB − CNN,DeepLOB,CNN,0.4019,1,5,0.4375,True
+Accuracy (%),Released min-max (neural only),CNN − MLP,CNN,MLP,11.6020,5,5,0.0625,True
+Accuracy (%),Released min-max (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-9.7996,1,5,0.1250,True
+Accuracy (%),Released min-max (neural only),TransLOB − Last-move baseline,TransLOB,last-move,-1.9757,0,0,,True
+Accuracy (%),Released min-max (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-9.0111,0,0,,True
+Accuracy (%),Released min-max (neural only),CNN − Last-move baseline,CNN,last-move,-9.4129,0,0,,True
+Accuracy (%),Released min-max (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-11.2154,0,0,,True
+Accuracy (%),No normalisation (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,9.2661,5,5,0.0625,True
+Accuracy (%),No normalisation (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,3.1729,4,5,0.6250,True
+Accuracy (%),No normalisation (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,2.7554,4,5,0.6250,True
+Accuracy (%),No normalisation (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,6.0932,5,5,0.0625,True
+Accuracy (%),No normalisation (neural only),TransLOB − CNN,TransLOB,CNN,6.5107,5,5,0.0625,True
+Accuracy (%),No normalisation (neural only),DeepLOB − CNN,DeepLOB,CNN,0.4175,3,5,0.8125,True
+Accuracy (%),No normalisation (neural only),CNN − MLP,CNN,MLP,12.5550,5,5,0.0625,True
+Accuracy (%),No normalisation (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-9.7996,1,5,0.1250,True
+Accuracy (%),No normalisation (neural only),TransLOB − Last-move baseline,TransLOB,last-move,-1.9492,0,0,,True
+Accuracy (%),No normalisation (neural only),DeepLOB − Last-move baseline,DeepLOB,last-move,-8.0425,0,0,,True
+Accuracy (%),No normalisation (neural only),CNN − Last-move baseline,CNN,last-move,-8.4600,0,0,,True
+Accuracy (%),No normalisation (neural only),CKS OFI + LR − Last-move baseline,OFI-cks,last-move,-11.2154,0,0,,True
+Directional AUC,h = 10 (default),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0156,5,5,0.0625,True
+Directional AUC,h = 10 (default),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0617,0,5,0.0625,True
+Directional AUC,h = 10 (default),CNN − CKS OFI + LR,CNN,OFI-cks,-0.0625,0,5,0.0625,True
+Directional AUC,h = 10 (default),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0773,5,5,0.0625,True
+Directional AUC,h = 10 (default),TransLOB − CNN,TransLOB,CNN,0.0780,5,5,0.0625,True
+Directional AUC,h = 10 (default),DeepLOB − CNN,DeepLOB,CNN,0.0007,4,5,0.4375,True
+Directional AUC,h = 10 (default),CNN − MLP,CNN,MLP,0.1027,5,5,0.0625,True
+Directional AUC,h = 10 (default),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1652,0,5,0.0625,True
+Directional AUC,h = 20,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0116,3,5,0.6250,True
+Directional AUC,h = 20,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0799,0,5,0.0625,True
+Directional AUC,h = 20,CNN − CKS OFI + LR,CNN,OFI-cks,-0.0820,0,5,0.0625,True
+Directional AUC,h = 20,TransLOB − DeepLOB,TransLOB,DeepLOB,0.0914,5,5,0.0625,True
+Directional AUC,h = 20,TransLOB − CNN,TransLOB,CNN,0.0936,5,5,0.0625,True
+Directional AUC,h = 20,DeepLOB − CNN,DeepLOB,CNN,0.0021,4,5,0.6250,True
+Directional AUC,h = 20,CNN − MLP,CNN,MLP,0.0953,5,5,0.0625,True
+Directional AUC,h = 20,MLP − CKS OFI + LR,MLP,OFI-cks,-0.1772,0,5,0.0625,True
+Directional AUC,h = 30,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0263,5,5,0.0625,True
+Directional AUC,h = 30,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0697,0,5,0.0625,True
+Directional AUC,h = 30,CNN − CKS OFI + LR,CNN,OFI-cks,-0.0698,0,5,0.0625,True
+Directional AUC,h = 30,TransLOB − DeepLOB,TransLOB,DeepLOB,0.0960,5,5,0.0625,True
+Directional AUC,h = 30,TransLOB − CNN,TransLOB,CNN,0.0961,5,5,0.0625,True
+Directional AUC,h = 30,DeepLOB − CNN,DeepLOB,CNN,0.0000,3,5,0.6250,True
+Directional AUC,h = 30,CNN − MLP,CNN,MLP,0.1197,5,5,0.0625,True
+Directional AUC,h = 30,MLP − CKS OFI + LR,MLP,OFI-cks,-0.1895,0,5,0.0625,True
+Directional AUC,h = 50,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0668,5,5,0.0625,True
+Directional AUC,h = 50,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0355,3,5,0.8125,True
+Directional AUC,h = 50,CNN − CKS OFI + LR,CNN,OFI-cks,-0.0343,3,5,0.8125,True
+Directional AUC,h = 50,TransLOB − DeepLOB,TransLOB,DeepLOB,0.1023,5,5,0.0625,True
+Directional AUC,h = 50,TransLOB − CNN,TransLOB,CNN,0.1011,5,5,0.0625,True
+Directional AUC,h = 50,DeepLOB − CNN,DeepLOB,CNN,-0.0012,2,5,0.6250,False
+Directional AUC,h = 50,CNN − MLP,CNN,MLP,0.0958,5,5,0.0625,True
+Directional AUC,h = 50,MLP − CKS OFI + LR,MLP,OFI-cks,-0.1301,0,5,0.0625,True
+Directional AUC,h = 100,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0160,2,5,0.8125,True
+Directional AUC,h = 100,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0608,0,5,0.0625,True
+Directional AUC,h = 100,CNN − CKS OFI + LR,CNN,OFI-cks,-0.0538,0,5,0.0625,True
+Directional AUC,h = 100,TransLOB − DeepLOB,TransLOB,DeepLOB,0.0767,5,5,0.0625,True
+Directional AUC,h = 100,TransLOB − CNN,TransLOB,CNN,0.0698,5,5,0.0625,True
+Directional AUC,h = 100,DeepLOB − CNN,DeepLOB,CNN,-0.0070,0,5,0.0625,False
+Directional AUC,h = 100,CNN − MLP,CNN,MLP,0.0721,4,5,0.1250,True
+Directional AUC,h = 100,MLP − CKS OFI + LR,MLP,OFI-cks,-0.1259,0,5,0.0625,True
+Directional AUC,Plain CE (unweighted),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0163,5,5,0.0625,True
+Directional AUC,Plain CE (unweighted),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0548,0,5,0.0625,True
+Directional AUC,Plain CE (unweighted),CNN − CKS OFI + LR,CNN,OFI-cks,-0.0879,0,5,0.0625,True
+Directional AUC,Plain CE (unweighted),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0712,5,5,0.0625,True
+Directional AUC,Plain CE (unweighted),TransLOB − CNN,TransLOB,CNN,0.1042,5,5,0.0625,True
+Directional AUC,Plain CE (unweighted),DeepLOB − CNN,DeepLOB,CNN,0.0331,5,5,0.0625,True
+Directional AUC,Plain CE (unweighted),CNN − MLP,CNN,MLP,0.0722,5,5,0.0625,True
+Directional AUC,Plain CE (unweighted),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1601,0,5,0.0625,True
+Directional AUC,"Released z-score (neural, MLP)",TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0154,5,5,0.0625,True
+Directional AUC,"Released z-score (neural, MLP)",DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0529,0,5,0.0625,True
+Directional AUC,"Released z-score (neural, MLP)",CNN − CKS OFI + LR,CNN,OFI-cks,-0.0660,0,5,0.0625,True
+Directional AUC,"Released z-score (neural, MLP)",TransLOB − DeepLOB,TransLOB,DeepLOB,0.0683,5,5,0.0625,True
+Directional AUC,"Released z-score (neural, MLP)",TransLOB − CNN,TransLOB,CNN,0.0814,5,5,0.0625,True
+Directional AUC,"Released z-score (neural, MLP)",DeepLOB − CNN,DeepLOB,CNN,0.0130,5,5,0.0625,True
+Directional AUC,"Released z-score (neural, MLP)",CNN − MLP,CNN,MLP,0.0956,5,5,0.0625,True
+Directional AUC,"Released z-score (neural, MLP)",MLP − CKS OFI + LR,MLP,OFI-cks,-0.1615,0,5,0.0625,True
+Directional AUC,Raw OFI (OFI only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0258,3,5,0.4375,True
+Directional AUC,Raw OFI (OFI only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0515,0,5,0.0625,True
+Directional AUC,Raw OFI (OFI only),CNN − CKS OFI + LR,CNN,OFI-cks,-0.0522,0,5,0.0625,True
+Directional AUC,Raw OFI (OFI only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0773,5,5,0.0625,True
+Directional AUC,Raw OFI (OFI only),TransLOB − CNN,TransLOB,CNN,0.0780,5,5,0.0625,True
+Directional AUC,Raw OFI (OFI only),DeepLOB − CNN,DeepLOB,CNN,0.0007,4,5,0.4375,True
+Directional AUC,Raw OFI (OFI only),CNN − MLP,CNN,MLP,0.1027,5,5,0.0625,True
+Directional AUC,Raw OFI (OFI only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1550,0,5,0.0625,True
+Directional AUC,One global z-score (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0168,5,5,0.0625,True
+Directional AUC,One global z-score (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0598,0,5,0.0625,True
+Directional AUC,One global z-score (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,-0.0752,0,5,0.0625,True
+Directional AUC,One global z-score (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0766,5,5,0.0625,True
+Directional AUC,One global z-score (neural only),TransLOB − CNN,TransLOB,CNN,0.0920,5,5,0.0625,True
+Directional AUC,One global z-score (neural only),DeepLOB − CNN,DeepLOB,CNN,0.0154,5,5,0.0625,True
+Directional AUC,One global z-score (neural only),CNN − MLP,CNN,MLP,0.0899,5,5,0.0625,True
+Directional AUC,One global z-score (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1652,0,5,0.0625,True
+Directional AUC,Released min-max (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0182,5,5,0.0625,True
+Directional AUC,Released min-max (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0861,0,5,0.0625,True
+Directional AUC,Released min-max (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,-0.0794,0,5,0.0625,True
+Directional AUC,Released min-max (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.1043,5,5,0.0625,True
+Directional AUC,Released min-max (neural only),TransLOB − CNN,TransLOB,CNN,0.0976,5,5,0.0625,True
+Directional AUC,Released min-max (neural only),DeepLOB − CNN,DeepLOB,CNN,-0.0068,1,5,0.1250,False
+Directional AUC,Released min-max (neural only),CNN − MLP,CNN,MLP,0.0858,5,5,0.0625,True
+Directional AUC,Released min-max (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1652,0,5,0.0625,True
+Directional AUC,No normalisation (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0150,4,5,0.1250,True
+Directional AUC,No normalisation (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,-0.0681,0,5,0.0625,True
+Directional AUC,No normalisation (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,-0.0559,0,5,0.0625,True
+Directional AUC,No normalisation (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0831,5,5,0.0625,True
+Directional AUC,No normalisation (neural only),TransLOB − CNN,TransLOB,CNN,0.0709,5,5,0.0625,True
+Directional AUC,No normalisation (neural only),DeepLOB − CNN,DeepLOB,CNN,-0.0122,1,5,0.1250,False
+Directional AUC,No normalisation (neural only),CNN − MLP,CNN,MLP,0.1093,5,5,0.0625,True
+Directional AUC,No normalisation (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1652,0,5,0.0625,True
+ROC-AUC (OvR),h = 10 (default),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0721,5,5,0.0625,True
+ROC-AUC (OvR),h = 10 (default),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0342,4,5,0.6250,True
+ROC-AUC (OvR),h = 10 (default),CNN − CKS OFI + LR,CNN,OFI-cks,0.0312,4,5,0.6250,True
+ROC-AUC (OvR),h = 10 (default),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0379,5,5,0.0625,True
+ROC-AUC (OvR),h = 10 (default),TransLOB − CNN,TransLOB,CNN,0.0409,5,5,0.0625,True
+ROC-AUC (OvR),h = 10 (default),DeepLOB − CNN,DeepLOB,CNN,0.0030,5,5,0.0625,True
+ROC-AUC (OvR),h = 10 (default),CNN − MLP,CNN,MLP,0.1620,5,5,0.0625,True
+ROC-AUC (OvR),h = 10 (default),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1308,0,5,0.0625,True
+ROC-AUC (OvR),h = 20,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0759,5,5,0.0625,True
+ROC-AUC (OvR),h = 20,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0377,4,5,0.6250,True
+ROC-AUC (OvR),h = 20,CNN − CKS OFI + LR,CNN,OFI-cks,0.0353,4,5,0.6250,True
+ROC-AUC (OvR),h = 20,TransLOB − DeepLOB,TransLOB,DeepLOB,0.0382,5,5,0.0625,True
+ROC-AUC (OvR),h = 20,TransLOB − CNN,TransLOB,CNN,0.0406,5,5,0.0625,True
+ROC-AUC (OvR),h = 20,DeepLOB − CNN,DeepLOB,CNN,0.0023,4,5,0.1250,True
+ROC-AUC (OvR),h = 20,CNN − MLP,CNN,MLP,0.1552,5,5,0.0625,True
+ROC-AUC (OvR),h = 20,MLP − CKS OFI + LR,MLP,OFI-cks,-0.1198,0,5,0.0625,True
+ROC-AUC (OvR),h = 30,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0847,5,5,0.0625,True
+ROC-AUC (OvR),h = 30,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0342,4,5,0.6250,True
+ROC-AUC (OvR),h = 30,CNN − CKS OFI + LR,CNN,OFI-cks,0.0317,4,5,0.6250,True
+ROC-AUC (OvR),h = 30,TransLOB − DeepLOB,TransLOB,DeepLOB,0.0506,5,5,0.0625,True
+ROC-AUC (OvR),h = 30,TransLOB − CNN,TransLOB,CNN,0.0530,5,5,0.0625,True
+ROC-AUC (OvR),h = 30,DeepLOB − CNN,DeepLOB,CNN,0.0025,5,5,0.0625,True
+ROC-AUC (OvR),h = 30,CNN − MLP,CNN,MLP,0.1694,5,5,0.0625,True
+ROC-AUC (OvR),h = 30,MLP − CKS OFI + LR,MLP,OFI-cks,-0.1377,0,5,0.0625,True
+ROC-AUC (OvR),h = 50,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.1236,5,5,0.0625,True
+ROC-AUC (OvR),h = 50,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0599,4,5,0.6250,True
+ROC-AUC (OvR),h = 50,CNN − CKS OFI + LR,CNN,OFI-cks,0.0596,4,5,0.6250,True
+ROC-AUC (OvR),h = 50,TransLOB − DeepLOB,TransLOB,DeepLOB,0.0637,5,5,0.0625,True
+ROC-AUC (OvR),h = 50,TransLOB − CNN,TransLOB,CNN,0.0640,5,5,0.0625,True
+ROC-AUC (OvR),h = 50,DeepLOB − CNN,DeepLOB,CNN,0.0003,4,5,0.4375,True
+ROC-AUC (OvR),h = 50,CNN − MLP,CNN,MLP,0.1623,5,5,0.0625,True
+ROC-AUC (OvR),h = 50,MLP − CKS OFI + LR,MLP,OFI-cks,-0.1027,0,5,0.0625,True
+ROC-AUC (OvR),h = 100,TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0691,5,5,0.0625,True
+ROC-AUC (OvR),h = 100,DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0283,3,5,0.8125,True
+ROC-AUC (OvR),h = 100,CNN − CKS OFI + LR,CNN,OFI-cks,0.0318,3,5,0.8125,True
+ROC-AUC (OvR),h = 100,TransLOB − DeepLOB,TransLOB,DeepLOB,0.0408,2,5,0.8125,True
+ROC-AUC (OvR),h = 100,TransLOB − CNN,TransLOB,CNN,0.0373,2,5,0.8125,True
+ROC-AUC (OvR),h = 100,DeepLOB − CNN,DeepLOB,CNN,-0.0035,1,5,0.1250,False
+ROC-AUC (OvR),h = 100,CNN − MLP,CNN,MLP,0.1317,5,5,0.0625,True
+ROC-AUC (OvR),h = 100,MLP − CKS OFI + LR,MLP,OFI-cks,-0.1000,0,5,0.0625,True
+ROC-AUC (OvR),Plain CE (unweighted),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0746,5,5,0.0625,True
+ROC-AUC (OvR),Plain CE (unweighted),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0394,4,5,0.4375,True
+ROC-AUC (OvR),Plain CE (unweighted),CNN − CKS OFI + LR,CNN,OFI-cks,0.0297,4,5,0.6250,True
+ROC-AUC (OvR),Plain CE (unweighted),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0352,5,5,0.0625,True
+ROC-AUC (OvR),Plain CE (unweighted),TransLOB − CNN,TransLOB,CNN,0.0449,5,5,0.0625,True
+ROC-AUC (OvR),Plain CE (unweighted),DeepLOB − CNN,DeepLOB,CNN,0.0097,5,5,0.0625,True
+ROC-AUC (OvR),Plain CE (unweighted),CNN − MLP,CNN,MLP,0.1596,5,5,0.0625,True
+ROC-AUC (OvR),Plain CE (unweighted),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1299,0,5,0.0625,True
+ROC-AUC (OvR),"Released z-score (neural, MLP)",TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0719,5,5,0.0625,True
+ROC-AUC (OvR),"Released z-score (neural, MLP)",DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0382,4,5,0.4375,True
+ROC-AUC (OvR),"Released z-score (neural, MLP)",CNN − CKS OFI + LR,CNN,OFI-cks,0.0315,4,5,0.6250,True
+ROC-AUC (OvR),"Released z-score (neural, MLP)",TransLOB − DeepLOB,TransLOB,DeepLOB,0.0336,5,5,0.0625,True
+ROC-AUC (OvR),"Released z-score (neural, MLP)",TransLOB − CNN,TransLOB,CNN,0.0404,5,5,0.0625,True
+ROC-AUC (OvR),"Released z-score (neural, MLP)",DeepLOB − CNN,DeepLOB,CNN,0.0068,5,5,0.0625,True
+ROC-AUC (OvR),"Released z-score (neural, MLP)",CNN − MLP,CNN,MLP,0.1574,5,5,0.0625,True
+ROC-AUC (OvR),"Released z-score (neural, MLP)",MLP − CKS OFI + LR,MLP,OFI-cks,-0.1259,0,5,0.0625,True
+ROC-AUC (OvR),Raw OFI (OFI only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0935,5,5,0.0625,True
+ROC-AUC (OvR),Raw OFI (OFI only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0556,4,5,0.3125,True
+ROC-AUC (OvR),Raw OFI (OFI only),CNN − CKS OFI + LR,CNN,OFI-cks,0.0526,4,5,0.4375,True
+ROC-AUC (OvR),Raw OFI (OFI only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0379,5,5,0.0625,True
+ROC-AUC (OvR),Raw OFI (OFI only),TransLOB − CNN,TransLOB,CNN,0.0409,5,5,0.0625,True
+ROC-AUC (OvR),Raw OFI (OFI only),DeepLOB − CNN,DeepLOB,CNN,0.0030,5,5,0.0625,True
+ROC-AUC (OvR),Raw OFI (OFI only),CNN − MLP,CNN,MLP,0.1620,5,5,0.0625,True
+ROC-AUC (OvR),Raw OFI (OFI only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1094,0,5,0.0625,True
+ROC-AUC (OvR),One global z-score (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0729,5,5,0.0625,True
+ROC-AUC (OvR),One global z-score (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0341,4,5,0.6250,True
+ROC-AUC (OvR),One global z-score (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,0.0252,4,5,0.6250,True
+ROC-AUC (OvR),One global z-score (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0389,5,5,0.0625,True
+ROC-AUC (OvR),One global z-score (neural only),TransLOB − CNN,TransLOB,CNN,0.0477,5,5,0.0625,True
+ROC-AUC (OvR),One global z-score (neural only),DeepLOB − CNN,DeepLOB,CNN,0.0089,5,5,0.0625,True
+ROC-AUC (OvR),One global z-score (neural only),CNN − MLP,CNN,MLP,0.1560,5,5,0.0625,True
+ROC-AUC (OvR),One global z-score (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1308,0,5,0.0625,True
+ROC-AUC (OvR),Released min-max (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0745,5,5,0.0625,True
+ROC-AUC (OvR),Released min-max (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0257,4,5,0.6250,True
+ROC-AUC (OvR),Released min-max (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,0.0210,3,5,0.8125,True
+ROC-AUC (OvR),Released min-max (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0489,5,5,0.0625,True
+ROC-AUC (OvR),Released min-max (neural only),TransLOB − CNN,TransLOB,CNN,0.0535,5,5,0.0625,True
+ROC-AUC (OvR),Released min-max (neural only),DeepLOB − CNN,DeepLOB,CNN,0.0046,4,5,0.6250,True
+ROC-AUC (OvR),Released min-max (neural only),CNN − MLP,CNN,MLP,0.1518,5,5,0.0625,True
+ROC-AUC (OvR),Released min-max (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1308,0,5,0.0625,True
+ROC-AUC (OvR),No normalisation (neural only),TransLOB − CKS OFI + LR,TransLOB,OFI-cks,0.0712,5,5,0.0625,True
+ROC-AUC (OvR),No normalisation (neural only),DeepLOB − CKS OFI + LR,DeepLOB,OFI-cks,0.0325,4,5,0.6250,True
+ROC-AUC (OvR),No normalisation (neural only),CNN − CKS OFI + LR,CNN,OFI-cks,0.0339,4,5,0.6250,True
+ROC-AUC (OvR),No normalisation (neural only),TransLOB − DeepLOB,TransLOB,DeepLOB,0.0387,4,5,0.1250,True
+ROC-AUC (OvR),No normalisation (neural only),TransLOB − CNN,TransLOB,CNN,0.0372,5,5,0.0625,True
+ROC-AUC (OvR),No normalisation (neural only),DeepLOB − CNN,DeepLOB,CNN,-0.0014,2,5,0.4375,False
+ROC-AUC (OvR),No normalisation (neural only),CNN − MLP,CNN,MLP,0.1647,5,5,0.0625,True
+ROC-AUC (OvR),No normalisation (neural only),MLP − CKS OFI + LR,MLP,OFI-cks,-0.1308,0,5,0.0625,True

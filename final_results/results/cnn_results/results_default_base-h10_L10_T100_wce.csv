@@ -1,0 +1,7 @@
+﻿Experiment,Setting,Test stock,Horizon h,Accuracy (%),Macro F1-score (%),MCC,Macro Precision (%),Macro Recall (%),ROC-AUC (macro OvR),Directional ROC-AUC
+default,default,all,10,78.75,69.72,0.568,68.63,70.99,0.872,0.868
+default,default,1,10,48.78,47.48,0.243,52.58,48.74,0.701,0.692
+default,default,2,10,80.36,75.20,0.630,74.92,75.51,0.872,0.925
+default,default,3,10,82.67,76.71,0.659,76.71,76.71,0.889,0.919
+default,default,4,10,86.22,74.96,0.636,73.74,76.30,0.896,0.922
+default,default,5,10,75.07,62.47,0.469,61.15,64.18,0.839,0.797
