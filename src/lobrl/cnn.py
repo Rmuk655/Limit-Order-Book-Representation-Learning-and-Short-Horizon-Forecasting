@@ -222,9 +222,12 @@ def _short(s):
     return {k: s[k] for k in ("accuracy", "macro_f1", "mcc")}
 
 
-def run(cfg=CNNConfig(), out=OUT, device=None):
+def run(cfg=CNNConfig(), out=OUT, device=None, build=build_model, fit=None):
     """Train (one model per learning rate, best kept on day-8 macro-F1), then evaluate days 9 and 10 once.
-    Writes out/<cfg.name>/metrics.json and best.pt; an existing metrics.json is returned without retraining."""
+    Writes out/<cfg.name>/metrics.json and best.pt; an existing metrics.json is returned without retraining.
+    `build(cfg)` and `fit(cfg, lr, sets, weights, device)` let another model family (lobrl.translob_tuned) reuse
+    the same data, selection and evaluation; the defaults are the CNN / paper-TransLOB ones."""
+    fit = fit or _fit
     path = out / cfg.name
     if (path / "metrics.json").exists():
         return json.loads((path / "metrics.json").read_text())
@@ -234,9 +237,9 @@ def run(cfg=CNNConfig(), out=OUT, device=None):
                       train_stocks=(cfg.train_stock,) if cfg.train_stock else None)
     sets = {k: _on_device(data[k].dataset, device) for k in ("train", "val", "day9", "day10")}
     weights = data["class_weights"].to(device) if cfg.weighted_loss else None
-    fits = [_fit(cfg, lr, sets, weights, device) for lr in cfg.lrs]
+    fits = [fit(cfg, lr, sets, weights, device) for lr in cfg.lrs]
     best = max(fits, key=lambda f: f["val"]["macro_f1"])
-    model = build_model(cfg).to(device)
+    model = build(cfg).to(device)
     model.load_state_dict(best["state"])
 
     train_ds = data["train"].dataset
