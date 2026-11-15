@@ -1,0 +1,493 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+\usetheme{Boadilla}
+\usecolortheme{seahorse}
+\definecolor{iithblue}{HTML}{1F3A5F}
+\setbeamercolor{structure}{fg=iithblue}
+\setbeamercolor{title}{fg=iithblue}
+\setbeamercolor{frametitle}{fg=iithblue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\renewcommand{\arraystretch}{1.12}
+
+\title[LOB forecasting]{Limit-Order-Book Representation Learning\\and Short-Horizon Forecasting}
+\subtitle{AI4403 AI in Finance, Project 13}
+\author[Krishnan, Karthikay, Adishesh]{Krishnan R \and Karthikay \and Adishesh Balaji}
+\institute[IIT Hyderabad]{Indian Institute of Technology Hyderabad}
+\date{November 2026}
+
+\newcommand{\fig}[2][0.9]{{\centering\includegraphics[width=#1\linewidth,height=0.68\textheight,keepaspectratio]{figs/#2}\par}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{Problem and setup}
+
+\begin{frame}{What we were asked to study}
+  Turn limit-order-book (LOB) snapshots into tensors and forecast the short-horizon mid-price move. The handbook grades the \emph{study}, not leaderboard accuracy.
+  \medskip
+  \begin{itemize}
+    \item \textbf{RQ1, levels and history:} which levels $L$ and history lengths $T$ matter?
+    \item \textbf{RQ2, transfer:} do learned representations carry over to unseen instruments, or memorise one stock's microstructure?
+    \item \textbf{RQ3, robustness:} how sensitive are the conclusions to normalisation, label horizon and threshold, and class-imbalance handling?
+  \end{itemize}
+  \medskip
+  Deliverable: a leakage-safe, reproducible benchmark (the \texttt{lobrl} package) and an analysis of what is stable.
+\end{frame}
+
+\begin{frame}{Task definition}
+  Mid-price $m_t=(a_t^{(1)}+b_t^{(1)})/2$. Input window: $X_{t-T+1:t}\in\mathbb{R}^{T\times 4L}$ (ask price, ask volume, bid price, bid volume per level).
+  \[
+    y_t=\begin{cases}+1 & \bar m^{+}_{t,h}/m_t-1>\alpha\\ -1 & \bar m^{+}_{t,h}/m_t-1<-\alpha\\ 0 & \text{otherwise}\end{cases},
+    \qquad \bar m^{+}_{t,h}=\tfrac1h\sum_{i=1}^{h} m_{t+i}
+  \]
+  Class-weighted cross-entropy, $w_k=N/(K\,n_k)$. Horizons $h\in\{10,20,30,50,100\}$ events.
+  \medskip
+  \begin{itemize}
+    \item Metrics: macro-F1 and MCC first, accuracy second (the flat class dominates at short horizons).
+    \item Every deep model is compared with a \textbf{last-move baseline} and with hand-crafted OFI features.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Data and protocol}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \textbf{FI-2010}, 5 stocks, 10 trading days, 10 levels (DecPre release).
+    \begin{itemize}
+      \item Train: days 1--7
+      \item Validation: day 8 (early stopping on macro-F1)
+      \item Test: days 9--10, reported pooled and per day
+      \item z-score statistics from the training days only
+    \end{itemize}
+    \column{0.44\textwidth}
+    \textbf{Also used}
+    \begin{itemize}
+      \item LOBSTER samples (AAPL, AMZN, GOOG, INTC, MSFT, one day, 10 levels) for cross-market transfer
+    \end{itemize}
+  \end{columns}
+  \medskip
+  Training: Adam, learning rate $10^{-4}$, batch 64 (DeepLOB), up to 20 epochs, patience 5. Seeds: 3 for the grid and leave-one-stock-out, 4 for the reproduction runs.
+\end{frame}
+
+\begin{frame}{Pitfalls we designed around}
+  \begin{enumerate}
+    \item \textbf{FI-2010 labels are smoothed.} Scores overstate tradeable signal; we always show the last-move baseline next to the models.
+    \item \textbf{Overlapping windows leak.} We split chronologically by day, never by random shuffle.
+    \item \textbf{The release is stock-ordered, not time-ordered across stocks.} Windows must not slide across a stock boundary; the data audit inferred the stock boundaries and checks this.
+    \item \textbf{Feature-wise z-score breaks price ordering across levels.} We compare normalisations explicitly (RQ3).
+    \item \textbf{Accuracy hides the minority classes.} Macro-F1, MCC and confusion matrices throughout.
+  \end{enumerate}
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{Models}
+
+\begin{frame}{Models compared}
+  \begin{center}\small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Model & Input & Role\\
+    \midrule
+    Majority class & none & floor\\
+    Last-move baseline & last observed price change & strong naive reference\\
+    OFI + logistic regression & multi-level order-flow imbalance & hand-crafted representation\\
+    MLP & flattened window & no structure\\
+    CNN & window as level$\times$time image & own design, 140k parameters\\
+    DeepLOB & CNN + Inception + LSTM & main model\\
+    TransLOB & dilated convolutions + transformer & attention comparison\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  DeepLOB is generalised to any number of levels $L$ so depth can be swept; kernels are adapted when $L$ changes.
+\end{frame}
+
+\begin{frame}{DeepLOB in one slide}
+  \begin{itemize}
+    \item \textbf{Convolutional block:} three stages that first pool across price/volume pairs, then across the bid--ask pair, then across levels, turning each time step into a compact feature vector.
+    \item \textbf{Inception module:} parallel $1\times3$, $1\times5$ and pooling branches over time, concatenated.
+    \item \textbf{LSTM:} 64 units over the window; the last state feeds a softmax over \{down, flat, up\}.
+    \item With $L=10$ and $T=100$ a 10-epoch run took about 27 minutes on an RTX 4050 (6\,GB), roughly 3 minutes per epoch.
+  \end{itemize}
+  \medskip
+  Code: \texttt{src/lobrl/models.py}; the paper-protocol reproduction is \texttt{deeplob\_captum\_bundle/reproduce\_setup2.py}.
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{Baselines}
+
+\begin{frame}{Baselines set the bar}
+  Test macro-F1 (mean of days 9 and 10, training-only z-score, released split).
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
+    \midrule
+    Majority class & 0.27 & 0.25 & 0.23 & 0.15 & 0.18\\
+    Last-move baseline & 0.80 & 0.68 & 0.57 & 0.46 & 0.35\\
+    OFI + logistic regression & 0.43 & 0.43 & 0.48 & 0.55 & 0.68\\
+    MLP (preliminary) & 0.43 & -- & -- & -- & --\\
+    LSTM (preliminary) & 0.33 & -- & -- & -- & --\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item MLP and LSTM: one seed, $h=10$ only, short runs (10 and 5 epochs); the LSTM stopped early and is under-trained.
+    \item Because labels are smoothed, the last label is highly persistent at $h=10$: the last-move rule scores 0.80.
+    \item The ranking flips with horizon: last-move wins at short horizons, OFI at $h\ge 50$.
+  \end{itemize}
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{RQ1: levels and history}
+
+\begin{frame}{RQ1, depth: DeepLOB}
+  \begin{columns}[c]
+    \column{0.58\textwidth}
+    \fig[1]{levels_sweep.png}
+    \column{0.4\textwidth}
+    \small
+    $h=10$, $T=100$, 3 seeds, macro-F1:
+    \medskip
+
+    \begin{tabular}{@{}lc@{}}
+      \toprule
+      $L$ & weighted CE\\
+      \midrule
+      1 & 0.581 $\pm$ 0.001\\
+      2 & 0.620 $\pm$ 0.002\\
+      3 & 0.652 $\pm$ 0.001\\
+      5 & 0.680 $\pm$ 0.006\\
+      10 & 0.704 $\pm$ 0.008\\
+      \bottomrule
+    \end{tabular}
+  \end{columns}
+  \medskip
+  Every extra level helps, with diminishing returns after $L=3$. The gain from $L=5$ to $L=10$ is about two points.
+\end{frame}
+
+\begin{frame}{RQ1, depth: CNN agrees}
+  \fig[0.8]{cnn_levels.png}
+  \small Same sweep with our CNN (weighted CE): macro-F1 0.584, 0.620, 0.658, 0.673, 0.697 for $L=1,2,3,5,10$. Two independent architectures, same curve shape.
+\end{frame}
+
+\begin{frame}{RQ1, history: how much past is needed?}
+  \begin{columns}[c]
+    \column{0.58\textwidth}
+    \fig[1]{history_sweep.png}
+    \column{0.4\textwidth}
+    \small
+    DeepLOB, $h=10$, $L=10$, macro-F1:
+    \medskip
+
+    \begin{tabular}{@{}lc@{}}
+      \toprule
+      $T$ & weighted CE\\
+      \midrule
+      20 & 0.709 $\pm$ 0.003\\
+      50 & 0.702 $\pm$ 0.006\\
+      100 & 0.704 $\pm$ 0.008\\
+      \bottomrule
+    \end{tabular}
+  \end{columns}
+  \medskip
+  Beyond $T=20$ extra history adds nothing measurable. The LSTM does not exploit the long window at $h=10$.
+\end{frame}
+
+\begin{frame}{RQ1, history: CNN, including very short windows}
+  \fig[0.8]{cnn_history.png}
+  \small CNN, $h=10$: $T=10$ gives 0.705 and $T=20$ gives 0.707, the same as $T=100$ (0.697 $\pm$ 0.008, 3 seeds). $T=1$ (a single snapshot) is near chance, so some time context is needed, but only a little. History 10 cannot be run in DeepLOB because its pooling needs a longer window.
+\end{frame}
+
+\begin{frame}{RQ1, horizon}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \fig[1]{horizon_sweep.png}
+    \column{0.43\textwidth}
+    \small
+    $L=10$, $T=100$, 3 seeds, macro-F1:
+    \medskip
+
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      $h$ & DeepLOB & CNN\\
+      \midrule
+      10 & 0.704 & 0.697\\
+      20 & 0.621 & 0.619\\
+      30 & 0.693 & 0.687\\
+      50 & 0.743 & 0.742\\
+      100 & 0.745 & 0.741\\
+      \bottomrule
+    \end{tabular}
+  \end{columns}
+  \medskip
+  The curve is not monotone: $h=20$ is hardest for both models. At $h=10$ and $h=20$ both lose to the last-move rule (0.795, 0.683); from $h=30$ they beat it by a wide margin.
+\end{frame}
+
+\begin{frame}{Where the model beats the naive rule}
+  Macro-F1 on days 9--10, $L=10$, $T=100$.
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
+    \midrule
+    Last-move & 0.795 & 0.683 & 0.570 & 0.462 & 0.350\\
+    OFI + LR & 0.43 & 0.43 & 0.48 & 0.55 & 0.68\\
+    CNN & 0.697 & 0.619 & 0.687 & 0.742 & 0.741\\
+    DeepLOB & 0.704 & 0.621 & 0.693 & 0.743 & 0.745\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The learned models add real information only at medium and long horizons.
+    \item At $h=100$ the gap to OFI is small (0.745 vs 0.68): hand-crafted flow features capture most of the long-horizon signal.
+  \end{itemize}
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{RQ3: robustness}
+
+\begin{frame}{RQ3, class weighting}
+  Weighted vs.\ plain cross-entropy, DeepLOB, 3 seeds, macro-F1 (selected cells).
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Setting & Weighted & Plain\\
+    \midrule
+    $L=1$ & 0.581 & 0.569\\
+    $L=5$ & 0.680 & 0.691\\
+    $L=10$ & 0.704 & 0.708\\
+    $h=50$ & 0.743 & 0.739\\
+    $h=100$ & 0.745 & 0.750\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Differences are mostly inside one standard deviation. Weighting lowers accuracy (e.g.\ 0.696 vs.\ 0.747 at $L=1$) without a consistent macro-F1 gain. CNN: plain CE 0.694 $\pm$ 0.006 vs.\ weighted 0.697 $\pm$ 0.008.
+\end{frame}
+
+\begin{frame}{RQ3, effective class balance}
+  \fig[0.95]{comparison_plot.png}
+  \small Training class priors varied from balanced to flat-dominant and flat-rare, one seed each (no variance estimate). A flat-dominant training mix is clearly worst (0.695); the other four land within 0.03 of each other.
+\end{frame}
+
+\begin{frame}{RQ3, normalisation (CNN)}
+  \begin{center}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Normalisation (CNN, $h=10$) & Macro-F1\\
+    \midrule
+    none & 0.696\\
+    released min--max & 0.696\\
+    training-only z-score (3 seeds) & 0.697 $\pm$ 0.008\\
+    training-only global z-score & 0.700\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+  Within a stock the choice barely matters (single-seed rows differ by 0.004). It matters a lot across stocks, which is the next section.
+\end{frame}
+
+\begin{frame}{RQ3, label horizon and smoothing}
+  \fig[0.8]{rq3_released_metrics_vs_horizon.png}
+  \small Test metrics vs.\ horizon on the released split. The smoothed-label horizon changes the task more than any model choice: the horizon-20 dip and the long-horizon plateau are properties of the labels.
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{RQ2: transfer}
+
+\begin{frame}{RQ2, leave-one-stock-out (DeepLOB)}
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+    \fig[1]{loso_macro_f1.png}
+    \column{0.48\textwidth}
+    \small
+    Train and validate on 4 stocks, test on the fifth. 3 seeds per fold.
+    \medskip
+
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      Held out & Accuracy & Macro-F1\\
+      \midrule
+      0 & 0.461 & 0.391\\
+      1 & 0.755 & 0.754\\
+      2 & 0.743 & 0.743\\
+      3 & 0.763 & 0.747\\
+      4 & 0.278 & 0.149\\
+      \bottomrule
+    \end{tabular}
+  \end{columns}
+  \medskip
+  Three stocks transfer well (macro-F1 about 0.75, at the in-distribution level). Stocks 0 and 4 collapse.
+\end{frame}
+
+\begin{frame}{Why stocks 0 and 4 collapse, and the fix}
+  The collapse is a normalisation effect, not a lack of signal. Per-stock normalised inputs, same protocol:
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Held out & Acc.\ original & Acc.\ per-stock & F1 original & F1 per-stock\\
+    \midrule
+    0 & 0.461 & 0.842 & 0.391 & 0.682\\
+    1 & 0.755 & 0.793 & 0.754 & 0.786\\
+    2 & 0.743 & 0.828 & 0.743 & 0.828\\
+    3 & 0.763 & 0.860 & 0.747 & 0.854\\
+    4 & 0.278 & 0.597 & 0.149 & 0.571\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Price and volume scales differ per stock, so a shared scaling pushes a held-out stock out of distribution. Diagnostics and boundary checks are in \texttt{results/loso\_diag/}.
+\end{frame}
+
+\begin{frame}{RQ2, train on one stock, test on all five}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{DeepLOB (4 seeds)}
+    \medskip
+
+    \begin{tabular}{@{}lc@{}}
+      \toprule
+      & Macro-F1\\
+      \midrule
+      same stock & 0.547 $\pm$ 0.021\\
+      other stocks & 0.238 $\pm$ 0.006\\
+      \bottomrule
+    \end{tabular}
+    \column{0.48\textwidth}
+    \textbf{CNN (3 seeds per source stock)}
+    \medskip
+
+    Macro-F1 0.27 to 0.31 and MCC 0.01 to 0.05 for every source stock: near chance.
+  \end{columns}
+  \medskip
+  A model fitted on one stock does not carry over. The cross-stock number is only slightly above a constant guess, so the learned features are stock-specific when scaling is not harmonised. Pooling several stocks (leave-one-out) is what makes transfer work.
+\end{frame}
+
+\begin{frame}{Cross-market: LOBSTER}
+  Frozen DeepLOB encoder plus a small MLP head, $h=10$, three seeds, scaling matched to the source marginals:
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    & Macro-F1\\
+    \midrule
+    Frozen encoder + MLP probe & 0.308 $\pm$ 0.029\\
+    Last-move baseline & 0.378\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  FI-2010 representations do not transfer zero-shot to LOBSTER: the probe stays below the naive rule. Calibrated and pairwise variants are in \texttt{results/lobster\_transfer*/}.
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{Interpretability}
+
+\begin{frame}{Integrated Gradients (DeepLOB, Captum)}
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+    \fig[1]{level_importance_across_horizons.png}
+    \column{0.5\textwidth}
+    \fig[1]{ig_cumulative_history_across_horizons.png}
+  \end{columns}
+  \medskip
+  \small Attribution mass per level (left) and cumulative attribution over the history window (right), horizons 10, 20 and 50. It concentrates on the inner levels and on the most recent events, consistent with the sweeps: little is gained from the far levels or the old past.
+\end{frame}
+
+\begin{frame}{Occlusion on the CNN: volumes carry the signal}
+  \fig[0.85]{cnn_occlusion.png}
+  \small Macro-F1 drop (points) when a group of inputs is masked, test days 9--10. Hiding volumes costs 29 to 43 points; hiding prices costs only 5 to 14. The model reads queue sizes far more than price levels, and prices matter more as the horizon grows.
+\end{frame}
+
+\begin{frame}{Interpretability, honest status}
+  \begin{itemize}
+    \item Integrated Gradients: run for DeepLOB through Captum at three horizons (attribution tables and figures in \texttt{deeplob\_captum\_bundle/captum\_visualizations/}); a separate IG implementation for the CNN lives in \texttt{results/cnn\_ig/}.
+    \item Occlusion: CNN only, five horizons, ask/bid side and price/volume field groups.
+    \item Not done: an attention-vs-LSTM significance test, because TransLOB is a different architecture, not DeepLOB with attention swapped in.
+  \end{itemize}
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{Reproduction and caveats}
+
+\begin{frame}{DeepLOB paper reproduction}
+  Paper-style protocol (``Setup 2''), 4 seeds, mean $\pm$ std:
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    $h$ & Accuracy & Macro-F1 & Balanced acc.\\
+    \midrule
+    10 & 0.826 $\pm$ 0.003 & 0.707 $\pm$ 0.005 & 0.665 $\pm$ 0.005\\
+    20 & 0.728 $\pm$ 0.003 & 0.623 $\pm$ 0.002 & 0.599 $\pm$ 0.001\\
+    50 & 0.777 $\pm$ 0.005 & 0.760 $\pm$ 0.005 & 0.757 $\pm$ 0.004\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+  The numbers are not directly comparable with the paper: it used a different validation split, tested on days 8--10, and slid windows across stocks and days (see \texttt{docs/data\_audit.md}). Our protocol keeps windows inside a stock-day.
+\end{frame}
+
+\begin{frame}{Limitations}
+  \begin{itemize}
+    \item CNN depth, history, normalisation and class-balance sweeps are mostly single-seed; the horizon sweep and the weighted-loss baseline have 3 seeds.
+    \item The class-balance experiment is one seed per condition.
+    \item The LOBSTER data is one day per stock, so transfer there is a small test.
+    \item TransLOB: implemented with the paper's hyperparameters and a 15-run protocol (5 horizons, 3 seeds); results are not in this deck.
+    \item OFI uses logistic regression only; gradient boosting is not run.
+    \item Parameter counts and inference time are not comparable across models (batched vs.\ single-window timing).
+  \end{itemize}
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{Conclusions}
+
+\begin{frame}{Answers to the research questions}
+  \begin{description}
+    \item[RQ1] Depth helps monotonically with diminishing returns after $L=3$ to $5$; about 10 to 20 time steps are enough; the horizon matters more than either, and learned models beat the naive rule only at $h\ge30$.
+    \item[RQ2] Pooled-stock models transfer to three of five unseen stocks at in-distribution quality. Single-stock models and the LOBSTER probe do not. Per-stock normalisation recovers the failing folds (macro-F1 0.39 $\to$ 0.68 and 0.15 $\to$ 0.57).
+    \item[RQ3] Class weighting, normalisation within a stock and the label threshold move macro-F1 by less than the seed noise or about one point; training class priors and the cross-stock scaling are the sensitive choices.
+  \end{description}
+\end{frame}
+
+\begin{frame}{What we would do next}
+  \begin{itemize}
+    \item Finish the TransLOB runs and report the attention comparison at matched horizons.
+    \item Multi-seed CNN sweeps for depth, history and normalisation.
+    \item Per-stock normalisation as the default for any transfer experiment.
+    \item Evaluate on point-in-time labels (not smoothed) to measure tradeable signal.
+  \end{itemize}
+  \bigskip
+  \centering
+  \Large Thank you. Questions?
+\end{frame}
+
+\appendix
+\begin{frame}{Appendix: reproducing the results}
+  \small
+  \begin{itemize}
+    \item Package and scripts: \texttt{pip install -e ".[dev]"}; \texttt{scripts/train.py} for single runs, \texttt{run\_grid.py} and \texttt{aggregate\_grid.py} for the 66-run DeepLOB grid.
+    \item Leave-one-stock-out: \texttt{deeplob\_captum\_bundle/run\_loso.py}, \texttt{run\_loso\_norm.py}, \texttt{loso\_diagnose.py}.
+    \item Transfer matrix: \texttt{pairwise\_transfer.py}; Captum: \texttt{captum\_wrapper.py}, \texttt{visualize\_all\_attributions.py}.
+    \item Tables: \texttt{results/tables/}; figures: \texttt{results/figures/}; CNN runs: \texttt{results/cnn\_aiganesh/}, \texttt{results/cnn\_experiments/}.
+  \end{itemize}
+\end{frame}
+
+\end{document}

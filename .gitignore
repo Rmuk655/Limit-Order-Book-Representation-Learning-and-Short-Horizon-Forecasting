@@ -68,3 +68,5 @@ results/class_balance_sensitivity/natural/test_predictions.csv
 
 # raw data archives
 *.tgz
+IndividualBenchmarkDatasetsComplete/
+.lob_cache/
