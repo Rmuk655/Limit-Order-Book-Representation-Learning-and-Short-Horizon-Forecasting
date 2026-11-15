@@ -101,6 +101,8 @@ class CNNConfig:
     norm: str = "train"          # lobrl.data.FI_NORMS
     train_stock: int = 0         # 1..5: train/validate on that stock only (test on all 5); 0 = all stocks
     model: str = "cnn"           # "cnn" (LOBCNN) or "translob" (lobrl.translob.TransLOB)
+    translob_l2: float = 0.01    # TransLOB only: L2 strength on its 64-unit layer (paper gives no value)
+    translob_channels: int = 14  # TransLOB only: conv features (paper: 14, so d = 15); channels + 1 must divide by 3
 
     @property
     def pad_time(self):
@@ -112,7 +114,10 @@ class CNNConfig:
         return ((f"{self.model}_" if self.model != "cnn" else "")
                 + f"h{self.horizon}_L{self.levels}_T{self.history}_{'wce' if self.weighted_loss else 'ce'}"
                 + (f"_{self.norm}" if self.norm != "train" else "")
-                + (f"_tr{self.train_stock}" if self.train_stock else "") + f"_s{self.seed}")
+                + (f"_tr{self.train_stock}" if self.train_stock else "")
+                + (f"_l2{self.translob_l2:g}" if self.model == "translob" and self.translob_l2 != 0.01 else "")
+                + (f"_c{self.translob_channels}" if self.model == "translob" and self.translob_channels != 14 else "")
+                + f"_s{self.seed}")
 
 
 def build_model(cfg):
@@ -120,7 +125,7 @@ def build_model(cfg):
         return LOBCNN(cfg.levels, cfg.pad_time, cfg.channels)
     if cfg.model == "translob":
         from lobrl.translob import TransLOB
-        return TransLOB(cfg.levels, cfg.history)
+        return TransLOB(cfg.levels, cfg.history, channels=cfg.translob_channels, l2=cfg.translob_l2)
     raise ValueError(f"unknown model {cfg.model!r}")
 
 
