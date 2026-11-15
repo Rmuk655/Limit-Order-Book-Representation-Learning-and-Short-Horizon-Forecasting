@@ -1,48 +1,40 @@
 #!/usr/bin/env python3
 """
-TransLOB on FI-2010 (Wallbridge 2020; the CNN + Transformer extension of the report): standalone version
-of the team's TransLOB code (CNN/src/lobrl/translob.py run through lobrl.cnn.run, as in
-CNN/scripts/train_translob.py, together with lobrl.data, lobrl.features and lobrl.metrics), reading the local
-IndividualBenchmarkDatasetsComplete files. No package install and no other project file is needed.
+Tuned TransLOB on FI-2010: transLOB.py with a modified architecture and training recipe. Everything else
+(data, splits, normalisation, class weights, checkpoint selection on day-8 macro-F1, evaluation, the
+--experiment sweeps, Integrated Gradients, CSV tables) is copied unchanged from transLOB.py, so results are
+directly comparable with transLOB.py, cnn.py, deepLOB.py, mlp.py and ofi.py.
 
-Unchanged from the team code (copied, not rewritten)
------------------------------------------------------
-* Model (lobrl.translob.TransLOB): five dilated causal Conv1d layers over time (14 channels, kernel 2,
-  dilations 1-16, ReLU) -> LayerNorm -> + a linspace(-1, 1, T) temporal encoding (d = 15) -> one masked
-  transformer block (3 heads, post-norm, MLP 60) applied twice with shared weights -> flatten ->
-  Linear(T * 15, 64) -> ReLU -> Dropout(0.1) -> Linear(64, 3). L2 penalty 0.01 * sum(W^2) on the 64-unit
-  layer added to the training loss.
-* Settings of CNN/scripts/train_translob.py (paper Table 2): Adam, lr 1e-4, batch 32, up to 150 epochs,
-  early stopping after 20 epochs without a better day-8 macro-F1.
-* Data pipeline (lobrl.data.get_fi2010): ONE model on all five stocks; train days 1-7, validation day 8,
-  test days 9 and 10; the 40 raw DecPre LOB columns; per-column z-score fitted on the training days
-  (all stocks pooled). A window never leaves its stock-day, the first row of each stock-day is never a
-  window end (its released label is a placeholder), and the label horizon (h / 10 rows) must stay inside
-  the stock-day. Class weights w_k = n / (3 n_k) over the training windows (Eq. 5).
-* Training (lobrl.cnn.run / _fit): one model per --lr value, best day-8 macro-F1 kept, best checkpoint
-  restored. torch.manual_seed(seed) before the model is built; a seeded generator orders the batches.
-* Evaluation: days 9 and 10 separately (accuracy, macro precision / recall / F1, MCC, ROC-AUC OvR,
-  directional AUC), the last-move and majority baselines, per-stock scores, parameter count and batch-1
-  latency, written to <run>/metrics.json with the checkpoint <run>/best.pt, as before.
+The configuration was chosen by short screening runs (CNN/scripts/tune_translob.py: 8 epochs, seed 0,
+h = 10 and 50, ranked on validation day 8 only; see CNN/results/tables/translob_tuning.md).
 
-What differs: input and output only
------------------------------------
-* Data come from IndividualBenchmarkDatasetsComplete (one file per stock and day) instead of
-  data/processed/fi2010.npz. The rows, their order (day by day, stocks 1-5 inside a day) and the labels
-  are the same; row counts per stock-day match CNN/results/data_audit.md. A cache is written to
-  .lob_cache/fi2010.npz on the first run.
-* Extra outputs computed from the same predictions: <run>/predictions.npz, and CSV files like
-  mlp.py / ofi.py: metrics_*.csv (every seed; days 9-10 together, each day, each stock)
-  and results_*.csv (mean +/- std over seeds of horizon, accuracy, macro F1, MCC, macro precision,
-  macro recall, ROC-AUC OvR and directional AUC; one block per test stock).
-* --experiment runs the report's one-factor sweeps, which cover the team's grid() and experiments 5, 6b
-  and 7. Finished runs (metrics.json present) are skipped, as before.
+What differs from transLOB.py
+-----------------------------
+* Model (TunedTransLOB):
+  - inputs: the 40 LOB columns plus their first differences x_t - x_(t-1) (80 conv input columns)
+  - wider: 32 conv features (paper 14), Linear(33, 64) projection -> d = 64, 4 heads (paper d = 15, 3 heads)
+  - pre-norm blocks (x + MHA(LN(x)), x + MLP(LN(x))) and a final LayerNorm (paper: post-norm)
+  - head: [last time step, time mean] of the transformer output -> Linear(128, 64) -> ReLU -> Dropout(0.1)
+    -> Linear(64, 3), instead of flattening all T x d values (paper: Linear(T * 15, 64), 96k weights)
+  - unchanged: five dilated causal convs (kernel 2, dilations 1-16, ReLU) -> LayerNorm -> linspace(-1, 1, T)
+    temporal encoding; causal multi-head attention; one block applied twice with shared weights
+  - 74,275 parameters at 10 levels, T = 100 (paper 101,940)
+* Training (_fit): AdamW, lr 1e-3, weight decay 0.01 on weight matrices (no L2 penalty on the head),
+  batch 256, 1-epoch linear warm-up then per-step cosine decay over --epochs, gradient-norm clipping at 1.
+  Defaults: 30 epochs, early stopping after 8 epochs without a better day-8 macro-F1.
+* Run folders are named translob_tuned_..., default output folder translob_tuned_results.
+
+* Attention maps (--experiment attention, TransLOB only): the self-attention probabilities of the trained
+  default-setting models on the Integrated-Gradients windows -> translob_tuned_results/attention/<setting>/
+  (attention_maps.npz, attention_lags.csv, attention_summary.csv, attention_maps_test.png).
 
 Usage (run from the "AI in Finance" folder)
 -----
-    python transLOB.py                                  # default: h=10, 10 levels, T=100, weighted CE
-    python transLOB.py --experiment horizon             # 5 horizons x 3 seeds (= train_translob.py)
+    python transLOB.py                                        # default: h=10, 10 levels, T=100, weighted CE
+    python transLOB.py --experiment horizon                   # 5 horizons x 3 seeds
     python transLOB.py --experiment horizon imbalance normalisation
+    python transLOB.py --experiment ig                        # Integrated Gradients on the default setting
+    python transLOB.py --experiment attention                 # attention maps on the default setting
 """
 from __future__ import annotations
 
@@ -65,7 +57,7 @@ from torch.utils.data import DataLoader, Dataset
 
 DATA_DIR = Path("IndividualBenchmarkDatasetsComplete")
 CACHE = Path(".lob_cache") / "fi2010.npz"
-OUT = Path("translob_results")
+OUT = Path("translob_tuned_results")
 
 
 # ================================================================ data (lobrl.data, local files)
@@ -245,12 +237,11 @@ def classification_scores(y, p) -> dict:
             "confusion": cm.tolist()}
 
 
-# ================================================================ model (lobrl.translob, unchanged)
-# Details the paper does not pin down, and the choice made in the team code:
-#   * temporal encoding: a fixed ramp linspace(-1, 1, T) (one scalar per position)
-#   * attention scale: 1/sqrt(d) with d = 15, as written in the paper's attention formula
-#   * L2 strength on the 64-unit layer: 0.01 * sum(W^2) added to the loss (Keras default for "l2")
-#   * causal padding: zeros on the left of each convolution, so output step t only sees inputs <= t
+# ================================================================ model (tuned; see the header)
+# Kept from the paper model: the temporal encoding is a fixed ramp linspace(-1, 1, T) (one scalar per position),
+# and every convolution pads zeros on the left only, so output step t only sees inputs <= t. Attention is
+# torch's nn.MultiheadAttention (scale 1/sqrt(d_model / heads) = 1/4); regularisation is AdamW weight decay on
+# the weight matrices (no extra L2 term in the loss).
 class CausalConv1d(nn.Conv1d):
     """Conv1d over time that pads only on the left, so the output at step t depends on inputs <= t."""
 
@@ -262,81 +253,70 @@ class CausalConv1d(nn.Conv1d):
         return super().forward(F.pad(x, (self.left, 0)))
 
 
-class MaskedMultiHeadAttention(nn.Module):
-    """Paper S3: per head a = 1..C, Q_a = X W^Q_a, K_a = X W^K_a, V_a = X W^V_a with W in R^{d x d/C};
-    head_a = softmax(Mask(Q_a K_a^T / sqrt(d))) V_a; MultiHead(X) = concat(head_a) W^O, W^O in R^{d x d}."""
+class Block(nn.Module):
+    """Pre-norm causal transformer block: x + MHA(LN(x)), then x + MLP(LN(x)), MLP inner size 4d. No dropout."""
 
     def __init__(self, d, heads):
         super().__init__()
-        assert d % heads == 0
-        self.heads, self.dh, self.scale = heads, d // heads, 1 / math.sqrt(d)
-        self.qkv = nn.Linear(d, 3 * d)
-        self.out = nn.Linear(d, d)
-
-    def forward(self, x, return_weights=False):              # x: (B, N, d)
-        b, n, d = x.shape
-        q, k, v = self.qkv(x).view(b, n, 3, self.heads, self.dh).permute(2, 0, 3, 1, 4)   # each (B, C, N, d/C)
-        scores = q @ k.transpose(-2, -1) * self.scale
-        future = torch.ones(n, n, dtype=torch.bool, device=x.device).triu(1)               # key j > query i
-        weights = scores.masked_fill(future, float("-inf")).softmax(-1)
-        out = self.out((weights @ v).transpose(1, 2).reshape(b, n, d))
-        return (out, weights) if return_weights else out
-
-
-class TransformerBlock(nn.Module):
-    """Post-norm block: Z = LN(MHA(X) + X); out = LN(MLP(Z) + Z), MLP inner size 4d. No dropout."""
-
-    def __init__(self, d, heads):
-        super().__init__()
-        self.attn = MaskedMultiHeadAttention(d, heads)
-        self.norm1 = nn.LayerNorm(d)
+        self.attn = nn.MultiheadAttention(d, heads, batch_first=True)
+        self.norm1, self.norm2 = nn.LayerNorm(d), nn.LayerNorm(d)
         self.mlp = nn.Sequential(nn.Linear(d, 4 * d), nn.ReLU(), nn.Linear(4 * d, d))
-        self.norm2 = nn.LayerNorm(d)
 
-    def forward(self, x):
-        z = self.norm1(self.attn(x) + x)
-        return self.norm2(self.mlp(z) + z)
+    def forward(self, x, mask, return_attention=False):
+        """return_attention=True also returns the attention probabilities (B, heads, T, T) of this pass
+        (same output; used only by the attention-map analysis)."""
+        h = self.norm1(x)
+        a, w = self.attn(h, h, h, attn_mask=mask, need_weights=return_attention, average_attn_weights=False)
+        x = x + a
+        x = x + self.mlp(self.norm2(x))
+        return (x, w) if return_attention else x
 
 
-class TransLOB(nn.Module):
-    """(B, 1, T, 4L) -> 3 logits. Same input layout as the CNN, so the whole CNN pipeline applies."""
+class TunedTransLOB(nn.Module):
+    """(B, 1, T, 4L) -> 3 logits. Same input layout as the CNN, so the whole pipeline applies."""
 
-    def __init__(self, levels=10, history=100, channels=14, dilations=(1, 2, 4, 8, 16), heads=3, iterations=2,
-                 hidden=64, dropout=0.1, l2=0.01, n_classes=3):
+    def __init__(self, levels=10, history=100, channels=32, d_model=64, heads=4, dilations=(1, 2, 4, 8, 16),
+                 iterations=2, hidden=64, dropout=0.1, n_classes=3):
         super().__init__()
-        convs, cin = [], 4 * levels
+        convs, cin = [], 2 * 4 * levels                       # LOB columns and their first differences
         for dil in dilations:
             convs += [CausalConv1d(cin, channels, 2, dil), nn.ReLU()]
             cin = channels
         self.convs = nn.Sequential(*convs)
         self.norm = nn.LayerNorm(channels)
         self.register_buffer("position", torch.linspace(-1, 1, history).view(1, history, 1))
-        d = channels + 1
-        self.block = TransformerBlock(d, heads)              # one block, applied `iterations` times (shared weights)
+        self.proj = nn.Linear(channels + 1, d_model)
+        self.block = Block(d_model, heads)                    # one block, applied `iterations` times (shared weights)
         self.iterations = iterations
-        self.hidden = nn.Linear(history * d, hidden)
+        self.final_norm = nn.LayerNorm(d_model)
+        self.register_buffer("mask", torch.ones(history, history, dtype=torch.bool).triu(1))   # key j > query i
+        self.hidden = nn.Linear(2 * d_model, hidden)
         self.dropout = nn.Dropout(dropout)
         self.fc = nn.Linear(hidden, n_classes)
-        self.l2 = l2
 
-    def features(self, x):
-        """(B, 1, T, 4L) -> transformer output (B, T, d)."""
-        h = self.convs(x.squeeze(1).transpose(1, 2)).transpose(1, 2)            # (B, T, 14)
-        h = self.norm(h)
-        h = torch.cat([h, self.position.expand(len(h), -1, -1)], -1)            # (B, T, 15)
+    def features(self, x, return_attention=False):
+        """(B, 1, T, 4L) -> transformer output (B, T, d_model); with return_attention=True also the list of
+        attention probabilities (B, heads, T, T), one per pass of the shared block."""
+        x = x.squeeze(1)                                                          # (B, T, 4L)
+        x = torch.cat([x, torch.diff(x, dim=1, prepend=x[:, :1])], -1)           # (B, T, 8L)
+        h = self.norm(self.convs(x.transpose(1, 2)).transpose(1, 2))             # (B, T, channels)
+        h = self.proj(torch.cat([h, self.position.expand(len(h), -1, -1)], -1))  # (B, T, d_model)
+        maps = []
         for _ in range(self.iterations):
-            h = self.block(h)
-        return h
+            if return_attention:
+                h, w = self.block(h, self.mask, return_attention=True)
+                maps.append(w)
+            else:
+                h = self.block(h, self.mask)
+        h = self.final_norm(h)
+        return (h, maps) if return_attention else h
 
     def encode(self, x):
-        return F.relu(self.hidden(self.features(x).flatten(1)))
+        h = self.features(x)
+        return F.relu(self.hidden(torch.cat([h[:, -1], h.mean(1)], 1)))
 
     def forward(self, x):
         return self.fc(self.dropout(self.encode(x)))
-
-    def regularization(self):
-        """L2 penalty on the 64-unit layer's weights, added to the training loss."""
-        return self.l2 * self.hidden.weight.pow(2).sum()
 
 
 # ================================================================ experiment (lobrl.cnn, unchanged)
@@ -345,21 +325,23 @@ class TransLOB(nn.Module):
 MIN_UNPADDED_HISTORY = 19
 @dataclass(frozen=True)
 class CNNConfig:
-    """lobrl.cnn.CNNConfig; TransLOB runs use model="translob", batch 32, 150 epochs, patience 20
-    (CNN/scripts/train_translob.py)."""
+    """lobrl.cnn.CNNConfig with the tuned TransLOB defaults: batch 256, lr 1e-3, 30 epochs, patience 8."""
     horizon: int = 10            # events: 10, 20, 30, 50, 100
     levels: int = 10             # LOB depth 1..10
     history: int = 100           # window length T
     weighted_loss: bool = True   # class-weighted CE (midterm Eq. 5) or plain CE
     seed: int = 0
-    lrs: tuple = (1e-4,)         # several values -> best on validation macro-F1
-    batch_size: int = 32
-    epochs: int = 150
-    patience: int = 20           # early stopping on validation macro-F1
-    channels: int = 64
+    lrs: tuple = (1e-3,)         # several values -> best on validation macro-F1
+    batch_size: int = 256
+    epochs: int = 30
+    patience: int = 8            # early stopping on validation macro-F1
+    channels: int = 32           # record only: TunedTransLOB's conv width (build_model uses the model default)
     norm: str = "train"          # FI_NORMS
     train_stock: int = 0         # 1..5: train/validate on that stock only (test on all 5); 0 = all stocks
-    model: str = "translob"
+    model: str = "translob_tuned"
+    warmup_epochs: float = 1.0   # linear warm-up, then cosine decay to 0 at `epochs`
+    weight_decay: float = 0.01   # AdamW, weight matrices only
+    clip: float = 1.0            # gradient-norm clipping
     holdout_stock: int = 0       # 1..5: train/validate on the other four stocks (leave-one-stock-out)
 
     @property
@@ -385,7 +367,7 @@ class CNNConfig:
 
 
 def build_model(cfg):
-    return TransLOB(cfg.levels, cfg.history)
+    return TunedTransLOB(cfg.levels, cfg.history)
 
 
 def _on_device(ds, device):
@@ -420,9 +402,17 @@ def scores(y, logits):
 
 
 def _fit(cfg, lr, sets, weights, device):
+    """Best state on day-8 macro-F1 with early stopping (as transLOB.py), trained with AdamW, warm-up + cosine
+    decay per step and gradient clipping."""
     torch.manual_seed(cfg.seed)
     model = build_model(cfg).to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=lr)
+    params = list(model.parameters())
+    opt = torch.optim.AdamW([{"params": [p for p in params if p.ndim >= 2], "weight_decay": cfg.weight_decay},
+                             {"params": [p for p in params if p.ndim < 2], "weight_decay": 0.0}], lr=lr)
+    steps_per_epoch = math.ceil(len(sets["train"][2]) / cfg.batch_size)
+    total, warm = cfg.epochs * steps_per_epoch, max(1, int(cfg.warmup_epochs * steps_per_epoch))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: (s + 1) / warm if s < warm else 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, total - warm))))
     gen = torch.Generator().manual_seed(cfg.seed)
     y_val = sets["val"][1][sets["val"][2]].cpu().numpy()
     best, bad, history = None, 0, []
@@ -432,12 +422,11 @@ def _fit(cfg, lr, sets, weights, device):
         for x, y in _batches(sets["train"], cfg.batch_size, gen):
             opt.zero_grad(set_to_none=True)
             loss = F.cross_entropy(model(x), y, weight=weights)
-            reported = loss.item()
-            if hasattr(model, "regularization"):
-                loss = loss + model.regularization()
             loss.backward()
+            nn.utils.clip_grad_norm_(params, cfg.clip)
             opt.step()
-            model_loss, n = model_loss + reported * len(y), n + len(y)
+            sched.step()
+            model_loss, n = model_loss + loss.item() * len(y), n + len(y)
         val = scores(y_val, _predict(model, sets["val"]))
         history.append(dict(epoch=epoch, train_loss=model_loss / n, val_macro_f1=val["macro_f1"],
                             val_accuracy=val["accuracy"], seconds=time.perf_counter() - start))
@@ -507,7 +496,7 @@ def run(cfg=CNNConfig(), out=OUT, device=None):
             per_stock={int(s): dict(cnn=_short(scores(y[m], logits[m])), last_move=_short(classification_scores(y[m], move[m])))
                        for s in np.unique(stock) for m in [stock == s]})
         saved.update({f"y_{day}": y, f"logits_{day}": logits, f"stock_{day}": stock})
-        print(f"  {day}: TransLOB F1 {test[day]['cnn']['macro_f1']:.4f}  MCC {test[day]['cnn']['mcc']:.4f}  | "
+        print(f"  {day}: Tuned TransLOB F1 {test[day]['cnn']['macro_f1']:.4f}  MCC {test[day]['cnn']['mcc']:.4f}  | "
               f"last-move F1 {test[day]['last_move']['macro_f1']:.4f}", flush=True)
 
     path.mkdir(parents=True, exist_ok=True)
@@ -546,7 +535,7 @@ def summarize(out=OUT):
             row[f"last_move_{m}"] = np.mean([t[d]["last_move"][m] for d in t])
         rows.append({**row, "parameters": r["parameters"], "latency_ms": r["latency_ms"], "best_epoch": r["best_epoch"]})
     if not rows:
-        raise FileNotFoundError(f"No TransLOB runs under {out}")
+        raise FileNotFoundError(f"No tuned TransLOB runs under {out}")
     runs = pd.DataFrame(rows)
     keys = [k for k in ("model", "horizon", "levels", "history", "weighted_loss", "norm", "train_stock",
                     "holdout_stock")
@@ -562,8 +551,10 @@ def summarize(out=OUT):
 # ================================================================ added: sweeps and CSV tables (evaluation only)
 DEPTHS = (1, 2, 3, 5, 10)
 HISTORIES = (10, 20, 50, 100)
-EXPERIMENTS = ("default", "depth", "history", "horizon", "imbalance", "normalisation", "transfer", "loso", "ig")
-MODEL_NAME = "TransLOB"
+EXPERIMENTS = ("default", "depth", "history", "horizon", "imbalance", "normalisation", "transfer", "loso", "ig",
+               "attention")
+POST_HOC = ("ig", "attention")   # run after the sweeps, on the base-setting models of every seed
+MODEL_NAME = "TransLOB (tuned)"
 RESULT_COLUMNS = ["Horizon h", "Accuracy (%)", "Macro F1-score (%)", "MCC", "Macro Precision (%)",
                   "Macro Recall (%)", "ROC-AUC (macro OvR)", "Directional ROC-AUC"]
 METRICS = RESULT_COLUMNS[1:]
@@ -621,7 +612,7 @@ def run_rows(experiment, cfg, result, out):
     y = {d: p[f"y_{d}"] for d in ("day9", "day10")}
     logits = {d: p[f"logits_{d}"] for d in ("day9", "day10")}
     stock = {d: p[f"stock_{d}"] for d in ("day9", "day10")}
-    common = {"Experiment": experiment, "Model": "TransLOB", "Train stocks": "+".join(map(str, cfg.train_stocks)) if cfg.train_stocks else "pooled",
+    common = {"Experiment": experiment, "Model": MODEL_NAME, "Train stocks": "+".join(map(str, cfg.train_stocks)) if cfg.train_stocks else "pooled",
               "Held-out stock": cfg.holdout_stock or "",
               "Levels N": cfg.levels, "History T": cfg.history, "Horizon h": cfg.horizon,
               "Loss": "Weighted CE" if cfg.weighted_loss else "Standard CE", "Normalisation": cfg.norm,
@@ -855,17 +846,172 @@ def run_ig(base, seeds, out, model_name):
     write_ig(maps, checks, out / "ig" / base.name[:-3], base.history, model_name)
 
 
+# ================================================================ attention maps (TransLOB only)
+# The attention probabilities of the causal self-attention, read from the trained default-setting models of every
+# seed on the same windows as Integrated Gradients (8000 per split, default_rng(horizon)). One map per pass of the
+# shared block (iteration 1, 2): mean over windows of the (heads, T, T) probabilities, rows = query step,
+# columns = key step (causal, so keys are never in the future). Summaries per head:
+#   last-query profile  attention of the newest step (t) to each lag t - j (the prediction is read from the last
+#                       step and the time mean of the transformer output)
+#   look-back           expected lag sum_j w_ij (i - j): of the last query, and averaged over all queries
+#   entropy             -sum_j w_ij log w_ij / log(i + 1), averaged over queries i >= 1 (1 = uniform over the past)
+#   self share          mean w_ii (attention to the step itself)
+ATTN_BATCH = 500
+HEAD_COLOURS = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300")   # validated categorical order
+MUTED, PANEL = "#8a8984", "#f3f2ee"
+
+
+@torch.no_grad()
+def attention_map(model, X, ends, history, batch=ATTN_BATCH):
+    """Mean attention probabilities over the windows ending at `ends`: one (heads, T, T) array per block pass."""
+    offsets = torch.arange(-history + 1, 1, device=X.device)
+    totals = None
+    for i in range(0, len(ends), batch):
+        x = X[ends[i:i + batch, None] + offsets].unsqueeze(1)
+        _, maps = model.features(x, return_attention=True)
+        sums = [w.double().sum(0) for w in maps]
+        totals = sums if totals is None else [t + s for t, s in zip(totals, sums)]
+    return [(t / len(ends)).cpu().numpy() for t in totals]
+
+
+def attention_summary(m):
+    """(heads, T, T) mean attention -> per-head look-back (last query, all queries), entropy and self share."""
+    heads, T, _ = m.shape
+    lag = np.arange(T)[:, None] - np.arange(T)[None, :]                      # i - j (>= 0 where allowed)
+    lookback_all = (m * np.clip(lag, 0, None)).sum(2)                         # (heads, T)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ent = -(np.where(m > 0, m * np.log(m), 0.0)).sum(2) / np.log(np.arange(T) + 1)[None, :]
+    return [dict(head=h + 1, lookback_last=lookback_all[h, -1], lookback_all=lookback_all[h, 1:].mean(),
+                 entropy=np.nanmean(ent[h, 1:]), self_share=np.diag(m[h]).mean()) for h in range(heads)]
+
+
+def write_attention(maps, folder, history):
+    """maps: {(seed, split, iteration): (heads, T, T)} -> npz, CSV tables, printed summary and the figure."""
+    folder.mkdir(parents=True, exist_ok=True)
+    np.savez(folder / "attention_maps.npz", **{f"s{s}_{sp}_it{it}": m for (s, sp, it), m in maps.items()})
+    seeds = sorted({s for s, _, _ in maps})
+    iterations = sorted({it for _, _, it in maps})
+    lags, summary, test = [], [], {}
+    for seed in seeds:
+        for it in iterations:
+            t = (maps[(seed, "day9", it)] + maps[(seed, "day10", it)]) / 2
+            test[(seed, it)] = t
+            for split, m in (("val", maps[(seed, "val", it)]), ("test", t)):
+                last = m[:, -1, ::-1]                                           # (heads, lag 0 .. T-1)
+                lags += [dict(split=split, seed=seed, iteration=it, head=h + 1, lag=k, weight=last[h, k])
+                         for h in range(m.shape[0]) for k in range(history)]
+                summary += [dict(split=split, seed=seed, iteration=it, **r) for r in attention_summary(m)]
+    lags, summary = pd.DataFrame(lags), pd.DataFrame(summary)
+    lags.to_csv(folder / "attention_lags.csv", index=False, float_format="%.6f")
+    summary.to_csv(folder / "attention_summary.csv", index=False, float_format="%.4f")
+
+    print(f"\nAttention maps - {MODEL_NAME} (test days 9-10, mean over {len(seeds)} seeds)")
+    s = summary[summary["split"] == "test"].groupby(["iteration", "head"])[
+        ["lookback_last", "lookback_all", "entropy", "self_share"]].mean()
+    print(s.round(3).to_string())
+    last = lags[lags["split"] == "test"].groupby(["iteration", "lag"])["weight"].mean()
+    for it in iterations:
+        w = last.loc[it]
+        print(f"  pass {it}, newest step (mean over heads): lags 0-4 {100 * w.loc[0:4].sum() / w.sum():.1f}%, "
+              f"5-19 {100 * w.loc[5:19].sum() / w.sum():.1f}%, 20+ {100 * w.loc[20:].sum() / w.sum():.1f}%")
+    mean_maps = {it: np.mean([test[(s_, it)] for s_ in seeds], axis=0) for it in iterations}
+    plot_attention(mean_maps, folder, history, len(seeds))
+    print(f"  saved to {folder.resolve()}")
+
+
+def plot_attention(mean_maps, folder, history, n_seeds):
+    """attention_maps_test.png: per block pass, the head-averaged attention map and the newest step's attention
+    to each lag, per head."""
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        from matplotlib.colors import LinearSegmentedColormap, PowerNorm
+    except ImportError:
+        return
+    plt.rcParams.update({"font.size": 9, "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2,
+                         "ytick.color": INK2})
+    iterations = sorted(mean_maps)
+    fig, axes = plt.subplots(len(iterations), 2, figsize=(12, 4.6 * len(iterations)), layout="constrained",
+                             facecolor=SURFACE, gridspec_kw={"width_ratios": [1, 1.25]})
+    axes = np.atleast_2d(axes)
+    cmap = LinearSegmentedColormap.from_list("seq_blue", SEQ_BLUE)
+    cmap.set_bad(PANEL)
+    lag = np.arange(history)
+    for row, it in enumerate(iterations):
+        m = mean_maps[it]
+        ax = axes[row, 0]
+        avg = m.mean(0).copy()
+        avg[np.triu_indices(history, 1)] = np.nan                         # future keys: masked
+        im = ax.imshow(avg, cmap=cmap, norm=PowerNorm(0.4, vmin=0, vmax=np.nanmax(avg)), aspect="equal")
+        ax.set_xlabel("Key step (0 = oldest, T-1 = newest)")
+        ax.set_ylabel("Query step")
+        ax.set_title(f"Pass {it}: attention map (mean over heads)", loc="left", color=INK, fontweight="bold")
+        ax.tick_params(length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+        bar = fig.colorbar(im, ax=ax, shrink=0.8, pad=0.02)
+        bar.outline.set_visible(False)
+        bar.ax.tick_params(length=0)
+
+        ax = axes[row, 1]
+        ax.set_facecolor(SURFACE)
+        for h in range(m.shape[0]):
+            ax.plot(lag, 100 * m[h, -1, ::-1], color=HEAD_COLOURS[h % len(HEAD_COLOURS)], linewidth=2,
+                    label=f"head {h + 1}", zorder=3)
+        ax.axhline(100 / history, color=MUTED, linewidth=1, linestyle=(0, (4, 3)), zorder=2)
+        ax.annotate("uniform over the window", (history - 1, 100 / history), xytext=(0, 4),
+                    textcoords="offset points", ha="right", fontsize=8, color=INK2)
+        ax.set_xscale("symlog", linthresh=1)
+        ticks = [t for t in (0, 1, 2, 5, 10, 20, 50, 99) if t < history]
+        ax.set_xticks(ticks, [str(t) for t in ticks])
+        ax.minorticks_off()
+        ax.set_xlabel("Lag of the key from the newest step (0 = the newest step itself)")
+        ax.set_ylabel("Attention of the newest step (%)")
+        ax.set_title(f"Pass {it}: where the newest step looks", loc="left", color=INK, fontweight="bold")
+        ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
+        ax.tick_params(length=0)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color(GRID)
+        ax.legend(frameon=False, labelcolor=INK2, loc="upper right")
+    fig.suptitle(f"Attention - {MODEL_NAME}, test days 9-10 (mean over {n_seeds} seed{'s' if n_seeds > 1 else ''})",
+                 x=0.0, ha="left", fontweight="bold", color=INK)
+    fig.savefig(folder / "attention_maps_test.png", dpi=170, bbox_inches="tight", facecolor=SURFACE)
+    plt.close(fig)
+
+
+def run_attention(base, seeds, out):
+    """Attention maps for the base setting: train (or reuse) each seed's model, then read its attention on the
+    Integrated-Gradients windows -> out/attention/<setting>/."""
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    for seed in seeds:
+        run(replace(base, seed=seed), out)
+    data = get_fi2010(base.horizon, base.levels, base.history, norm=base.norm, batch_size=base.batch_size,
+                      train_stocks=base.train_stocks)
+    sets = {s: data[s].dataset for s in IG_SPLITS}
+    idx = ig_indices({s: len(ds) for s, ds in sets.items()}, base.horizon)
+    maps = {}
+    for seed in seeds:
+        model, _ = load_checkpoint(out / replace(base, seed=seed).name, device)
+        for split, ds in sets.items():
+            X, ends = ds.x.to(device), torch.as_tensor(ds.ends[idx[split]], device=device)
+            for it, m in enumerate(attention_map(model, X, ends, base.history), 1):
+                maps[(seed, split, it)] = m
+    write_attention(maps, out / "attention" / base.name[:-3], base.history)
+
+
 def main():
-    ap = argparse.ArgumentParser(description="TransLOB on FI-2010.")
+    ap = argparse.ArgumentParser(description="Tuned TransLOB on FI-2010.")
     ap.add_argument("--experiment", nargs="+", default=["default"], choices=(*EXPERIMENTS, "all"))
     ap.add_argument("--horizon", type=int, default=10, choices=FI_HORIZONS, help="events (notebook 1, 2, 3, 5, 10)")
     ap.add_argument("--levels", type=int, default=10)
     ap.add_argument("--history", type=int, default=100)
     ap.add_argument("--unweighted", action="store_true", help="plain cross-entropy instead of class-weighted")
     ap.add_argument("--norm", default="train", choices=FI_NORMS)
-    ap.add_argument("--lr", type=float, nargs="+", default=[1e-4])
-    ap.add_argument("--epochs", type=int, default=150)
-    ap.add_argument("--patience", type=int, default=20)
+    ap.add_argument("--lr", type=float, nargs="+", default=[1e-3])
+    ap.add_argument("--epochs", type=int, default=30)
+    ap.add_argument("--patience", type=int, default=8)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--output-dir", type=Path, default=OUT)
     a = ap.parse_args()
@@ -875,8 +1021,8 @@ def main():
     experiments = EXPERIMENTS if "all" in a.experiment else a.experiment
     rows = []
     for experiment in experiments:
-        if experiment == "ig":
-            continue  # experiment 8 runs after the sweeps, on the base-setting models
+        if experiment in POST_HOC:
+            continue  # IG (experiment 8) and the attention maps run after the sweeps, on the base-setting models
         print(f"\n=== {experiment} ===", flush=True)
         configs = experiment_configs(experiment, base, a.seeds)
         for i, cfg in enumerate(configs, 1):
@@ -885,7 +1031,7 @@ def main():
             rows += run_rows(experiment, cfg, result, a.output_dir)
 
     if rows:
-        label = "-".join(e for e in experiments if e != "ig") if "all" not in a.experiment else "all"
+        label = "-".join(e for e in experiments if e not in POST_HOC) if "all" not in a.experiment else "all"
         name = f"{label}_base-{base.name[:-3]}"
         results = pd.DataFrame(rows)
         results.to_csv(a.output_dir / f"metrics_{name}.csv", index=False)
@@ -899,6 +1045,9 @@ def main():
     if "ig" in experiments:
         print("\n=== ig (experiment 8) ===", flush=True)
         run_ig(base, a.seeds, a.output_dir, MODEL_NAME)
+    if "attention" in experiments:
+        print("\n=== attention maps ===", flush=True)
+        run_attention(base, a.seeds, a.output_dir)
     print(f"\nSaved to {a.output_dir.resolve()}")
 
 

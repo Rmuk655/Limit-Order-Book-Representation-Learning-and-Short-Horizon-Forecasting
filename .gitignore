@@ -70,3 +70,6 @@ results/class_balance_sensitivity/natural/test_predictions.csv
 *.tgz
 IndividualBenchmarkDatasetsComplete/
 .lob_cache/
+*.nav
+*.snm
+*.vrb
