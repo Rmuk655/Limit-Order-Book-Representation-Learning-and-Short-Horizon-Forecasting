@@ -135,12 +135,6 @@ say("## 2. Sanity checks (all 10 days, DecPre)", "", *table(["Check", "Rows"], [
 
 
 # ================================================================ 3. normalisation
-def recover(x, z):
-    """ZScore = (DecPre - mu) / sd is exact per column: least squares recovers sd and mu."""
-    a, b = np.linalg.lstsq(np.c_[x, np.ones_like(x)], z, rcond=None)[0]
-    return -b / a, 1 / a, np.abs(a * x + b - z).max()
-
-
 def stats(days):
     x = np.concatenate([dec[d][:, :40] for d in days])
     return x.mean(0), x.std(0)
@@ -267,7 +261,7 @@ say("**4.3 The label alignment differs from the paper's stated definition: the l
     "nine folds (fold i = i training days and the next day for testing, all five stocks), rows 145-149 hold labels for 5 classification problems "
     "(1 up, 2 stationary, 3 down). It gives no formula, horizon or reference price; the paper's Eq. 8 (4.1) is the only definition, and the data does not follow it.",
     "- *Not an indexing error in this project's code.* Reading three raw lines of a text file (best ask, best bid, label k=1) with no project code, the label of row t "
-    "equals the move into row t (m_t vs m_{t-1}) in " + ", ".join(f"{a:.1%}" for _, a, _, _ in raw) + f" of rows (days 2, 6, 10) and the move out of row t in "
+    "equals the move into row t (m_t vs m_{t-1}) in " + ", ".join(f"{a:.1%}" for _, a, _, _ in raw) + " of rows (days 2, 6, 10) and the move out of row t in "
     + ", ".join(f"{b:.1%}" for _, _, b, _ in raw) + ". A synthetic test (`tests/test_basic.py`) checks that a window ending at row t gets label row t (+ shift) and that a "
     "deliberate off-by-one in `LOBWindows` makes it fail.",
     f"- The first row of each of the 50 stock-day segments has the stationary label in all five columns ({(first == 2).mean():.0%}), against 25-64% "

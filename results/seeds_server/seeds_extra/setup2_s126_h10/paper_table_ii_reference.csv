@@ -1,0 +1,4 @@
+horizon_ticks,accuracy,precision_weighted,recall_weighted,f1_weighted
+10,84.47,84.0,84.47,83.4
+20,74.85,74.06,74.85,72.82
+50,80.51,80.38,80.51,80.35

@@ -75,7 +75,7 @@ representation is *general* or tied to one task, which is the LOBench argument.
 | E7 | Interpretability | Integrated Gradients (Captum) over the level × time grid; permutation importance per level; correlation of learned features with OFI |
 | E8 | Other targets | Spread and realised volatility at horizon $h$ (regression) with the same encoders |
 
-All runs use 3 seeds and report mean ± std. Each split is chronological and purged.
+Reruns use 3-4 seeds (DeepLOB Setup 2 and leave-one-stock-out: 4; LOBSTER transfer: 3; RQ3 sweeps: 4) and report mean ± std. Each split is chronological and purged.
 
 ### 3.3 Metrics
 
@@ -93,18 +93,36 @@ The code is deliberately small (~450 lines). It is a starting point, not a frame
 - `src/lobrl/models.py`: DeepLOB (any $L$), MLP and LSTM, each with `encode()` to expose the representation.
 - `scripts/train.py` and `configs/fi2010_deeplob.yaml`: an end-to-end FI-2010 run with metrics saved to `results/runs/`.
 - `tests/test_basic.py`: sanity checks. All pass.
+- `run_grid.py`, `aggregate_grid.py`, `scripts/build_grid_tables.py`: DeepLOB sensitivity grid (66 runs, 3 seeds); tables in `results/grid_summary.csv`.
+- `deeplob_captum_bundle/`: Setup 2 reproduction, leave-one-stock-out (`run_loso.py`, `run_loso_norm.py`, `loso_diagnose.py`), LOBSTER transfer, Captum code and `captum_visualizations/`.
+- `run_rq3_*.py`, `run_class_balance_sensitivity.py`, `scripts/experiment_rq3_labels.py`: RQ3 sweeps (label shift, threshold, horizon, class balance).
+- `cnn_rq1_results/`, `cnn_results_all_stocks/`: CNN RQ1 sweep on the 5 FI-2010 stocks (h=10; levels L=1,2,5,10 at T=100; history T=1,10,20,50,100 at L=10; standard vs weighted CE; seed 42 only).
 
-## 5. Timeline (today is 1 Oct 2026)
+## 5. Status (updated 10 Nov 2026)
+
+| Item | Status | Note |
+|---|---|---|
+| E1 baselines, DeepLOB on FI-2010 | Done | |
+| E2/E3 levels and history (DeepLOB grid) | Done | 66 runs, 3 seeds, mean ± std |
+| E2/E3 levels and history (CNN) | Done, 1 seed | Gain saturates at L=5; T=1 is near chance, T=10 captures nearly all signal. Multi-seed pending |
+| E4/E5 normalisation, labels, class balance (RQ3) | Done | Weighted CE lowers accuracy and does not raise macro-F1 |
+| E6 transfer: leave-one-stock-out | Done | Folds 0 and 4 collapse under the original normalisation; diagnosed, per-stock-normalised rerun added |
+| E6 transfer: LOBSTER | Done | Combined, calibrated and pairwise variants |
+| E7 interpretability (Captum) | Code and output folder present | Check figures against the report |
+| CNN single-stock training (`cnn_experiments`, e5/e6b/e7) | Done | Backed up in `results/server_backup_2026-11-10/` |
+| Final ~8-page report | Not in repo | Deadline 22 Nov 2026 |
+| Presentation | Not started in repo | Deadline 22 Nov 2026 |
+| LLM-use declaration | To write | Required by the course |
+| IITH server backup | Done 8 and 10 Nov | Account deleted 20 Nov 2026 |
+
+## 5a. Timeline
 
 | When | Milestone |
 |---|---|
-| **by 5 Oct** | Email TAs the team number, project number (13) and preferred meeting window (one person sends it) |
-| **5–7 Oct** | Midterm write-up: literature survey (3 pp), problem statement (1 pp), investigation plan (2 pp), outcomes and work allocation. Email it to Prof. Ghalme, CC Vishnu and Kush, **one sender**. The handbook deadline was end-September, so send ASAP |
-| 9/10 Oct | Progress meeting (C-706, MAE). Bring E1 numbers on FI-2010 |
-| 11–20 Oct | E1–E3 (baselines, level and history ablations) |
-| 21–31 Oct | E4–E5 (normalisation and label robustness), R5 self-supervised encoder |
-| 1–10 Nov | E6 transfer, E7 interpretability, E8 other targets |
-| mid-Nov | Final ~8-page report, presentation/demo, cleaned repo with reproduction instructions |
+| Done | Midterm write-up and report, progress meeting, E1–E7 experiments |
+| by 15 Nov | CNN multi-seed runs, CNN vs DeepLOB comparison at matched horizon, final tables and figures |
+| by 18 Nov | Final backup of everything still on the server (before 20 Nov account deletion) |
+| 22 Nov | Final ~8-page report, presentation, cleaned repo with reproduction instructions |
 
 ## 6. Work allocation (proposal, to agree as a team)
 

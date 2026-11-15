@@ -1,0 +1,16 @@
+horizon,ticker,rows,train_windows,val_windows,test_windows,train_cut_row,test_cut_row,input_calibration_prefix_rows,probe_input_scaling
+10,AAPL,40039,23923,7908,7908,24023,32031,24023,source_marginal_matched
+10,AMZN,26974,16084,5295,5295,16184,21579,16184,source_marginal_matched
+10,GOOG,14791,8774,2858,2859,8874,11832,8874,source_marginal_matched
+10,INTC,62404,37342,12381,12381,37442,49923,37442,source_marginal_matched
+10,MSFT,66876,40025,13275,13276,40125,53500,40125,source_marginal_matched
+20,AAPL,40039,23922,7907,7907,24023,32031,24023,source_marginal_matched
+20,AMZN,26974,16083,5294,5294,16184,21579,16184,source_marginal_matched
+20,GOOG,14791,8773,2857,2858,8874,11832,8874,source_marginal_matched
+20,INTC,62404,37341,12380,12380,37442,49923,37442,source_marginal_matched
+20,MSFT,66876,40024,13274,13275,40125,53500,40125,source_marginal_matched
+50,AAPL,40039,23919,7904,7904,24023,32031,24023,source_marginal_matched
+50,AMZN,26974,16080,5291,5291,16184,21579,16184,source_marginal_matched
+50,GOOG,14791,8770,2854,2855,8874,11832,8874,source_marginal_matched
+50,INTC,62404,37338,12377,12377,37442,49923,37442,source_marginal_matched
+50,MSFT,66876,40021,13271,13272,40125,53500,40125,source_marginal_matched

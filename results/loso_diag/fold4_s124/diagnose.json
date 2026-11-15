@@ -1,0 +1,89 @@
+{
+  "fold": 4,
+  "seed": 124,
+  "best_epoch": 4,
+  "best_val_loss": 0.6047687976059312,
+  "minutes": 7.637559215227763,
+  "test_heldout": {
+    "confusion": [
+      [
+        15400,
+        0,
+        1709
+      ],
+      [
+        19665,
+        0,
+        2010
+      ],
+      [
+        13247,
+        0,
+        1511
+      ]
+    ],
+    "true_fraction": [
+      0.3195,
+      0.4048,
+      0.2756
+    ],
+    "predicted_fraction": [
+      0.9023,
+      0.0,
+      0.0977
+    ],
+    "recall_per_class": [
+      0.9001,
+      0.0,
+      0.1024
+    ],
+    "accuracy": 0.31584550446378545
+  },
+  "val_train_stocks": {
+    "confusion": [
+      [
+        10932,
+        500,
+        2285
+      ],
+      [
+        751,
+        2706,
+        624
+      ],
+      [
+        3000,
+        559,
+        10535
+      ]
+    ],
+    "true_fraction": [
+      0.4301,
+      0.128,
+      0.4419
+    ],
+    "predicted_fraction": [
+      0.4604,
+      0.1181,
+      0.4215
+    ],
+    "recall_per_class": [
+      0.797,
+      0.6631,
+      0.7475
+    ],
+    "accuracy": 0.7579643797817635
+  },
+  "feature_shift": {
+    "mean_abs_shift_in_train_std": 2.4638511294216263,
+    "max_abs_shift": 4.202859445928691,
+    "worst_features": [
+      38,
+      34,
+      30,
+      26,
+      22
+    ],
+    "std_ratio_test_over_train_median": 0.1176420329323459
+  }
+}

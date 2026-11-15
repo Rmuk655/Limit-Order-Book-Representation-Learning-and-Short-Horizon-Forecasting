@@ -367,7 +367,7 @@ def main() -> None:
             raise FileNotFoundError(f"Checkpoint not found: {checkpoint_path}. This script does not train models.")
 
         model = setup2.DeepLOB(num_classes=3)
-        ckpt = _load_checkpoint(model, checkpoint_path, device)
+        _load_checkpoint(model, checkpoint_path, device)
         ds = setup2.WindowDataset(test_matrix, args.T, setup2.HORIZON_TO_INDEX[horizon])
         # Choose approximately evenly spaced examples across the complete test
         # stream, rather than taking only the first few adjacent windows.

@@ -7,7 +7,7 @@ Install: pip install captum pandas scikit-learn
 """
 from __future__ import annotations
 
-from typing import Dict, Iterable, Mapping, Optional, Sequence
+from typing import Dict, Mapping, Optional, Sequence
 
 import numpy as np
 import pandas as pd
@@ -377,7 +377,7 @@ def extract_lstm_embeddings(model: nn.Module, loader,
         seq = output[0]
         captured.append(seq[:, -1, :].detach().cpu())
     handle = model.lstm.register_forward_hook(hook)
-    ys, xs, n = [], [], 0
+    ys, n = [], 0
     try:
         with torch.no_grad():
             for x, y in loader:
@@ -443,17 +443,6 @@ def make_class_weights(y_train: Sequence[int], num_classes: int = 3,
         raise ValueError(f"At least one class is absent from train split: {counts}")
     weights = len(y) / (num_classes * counts)
     return torch.tensor(weights, dtype=torch.float32, device=device)
-
-
-def make_feature_attribution_baseline(x_train: torch.Tensor,
-                                      mode: str = "train_mean") -> torch.Tensor:
-    """Return a feature-wise baseline [1,1,1,40] computed from train inputs only."""
-    validate_lob_batch(x_train)
-    if mode == "zeros":
-        return torch.zeros((1, 1, 1, 40), device=x_train.device)
-    if mode == "train_mean":
-        return x_train.float().mean(dim=(0, 1, 2), keepdim=True)
-    raise ValueError("mode must be 'zeros' or 'train_mean'")
 
 
 def run_captum_report(model: nn.Module, test_loader, out_dir: str = "captum_results",

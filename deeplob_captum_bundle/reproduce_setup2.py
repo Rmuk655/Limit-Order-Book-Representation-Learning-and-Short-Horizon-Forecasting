@@ -43,7 +43,7 @@ import json
 import random
 import time
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -329,7 +329,7 @@ def run_one_horizon(
         train_loss = train_loss_sum / max(train_n, 1)
         train_acc = float(accuracy_score(train_y, train_p))
 
-        val_metrics, val_y, val_prob = probabilities_and_metrics(model, val_loader, device)
+        val_metrics, _, _ = probabilities_and_metrics(model, val_loader, device)
         val_acc = val_metrics["accuracy"]
         row = {
             "horizon_ticks": horizon, "epoch": epoch,
@@ -356,7 +356,7 @@ def run_one_horizon(
                 "best_epoch": best_epoch,
                 "best_val_accuracy": best_val_accuracy,
                 "best_val_loss": best_val_loss,
-                "config": vars(args) | {"data_dir": str(args.data_dir), "out_dir": str(out_dir)},
+                "config": {**vars(args), "data_dir": str(args.data_dir), "out_dir": str(out_dir)},
             }, checkpoint)
             stale_epochs = 0
         else:
