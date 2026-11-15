@@ -10,3 +10,6 @@
 - `tables/seed_aggregate/` — mean ± sample std (ddof=1) over seeds, built by `python scripts/aggregate_seeds.py`
   (`seed_aggregate.md` has all tables in one file). The original LOBSTER seed-42 run is excluded because it predates the
   `input_scaling` protocol column.
+- `translob/<run>/metrics.json` — TransLOB runs (5 horizons × 3 seeds, `scripts/train_translob.py`); `summary.csv` per horizon.
+- `translob_figures/attention_*.png` and `tables/translob_attention_lookback.csv` — TransLOB attention maps and
+  look-back per horizon, from the trained checkpoints (`python scripts/plot_translob_attention.py`).
