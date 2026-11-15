@@ -5,6 +5,13 @@
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\tikzset{
+  blk/.style={draw=iithblue,fill=iithblue!8,rounded corners=2pt,text width=6.6cm,minimum height=0.55cm,inner sep=2.5pt,align=center,font=\footnotesize},
+  io/.style={blk,fill=gray!12,draw=gray!70},
+  arr/.style={-{Stealth[length=4pt]},draw=iithblue!80}
+}
 
 \usetheme{Boadilla}
 \usecolortheme{seahorse}
@@ -32,11 +39,11 @@
 \end{frame}
 
 \begin{frame}{Outline}
-  \tableofcontents
+  \tableofcontents[hideallsubsections]
 \end{frame}
 
-%% ------------------------------------------------------------
-\section{Problem and setup}
+% ------------------------------------------------------------
+\section{Introduction}
 
 \begin{frame}{What we were asked to study}
   Turn limit-order-book (LOB) snapshots into tensors and forecast the short-horizon mid-price move. The handbook grades the \emph{study}, not leaderboard accuracy.
@@ -81,7 +88,7 @@
     \end{itemize}
   \end{columns}
   \medskip
-  Training: Adam, learning rate $10^{-4}$, batch 64 (DeepLOB), up to 20 epochs, patience 5. Seeds: 3 for the grid and leave-one-stock-out, 4 for the reproduction runs.
+  Per-model training settings are on each model's slides. Seeds: 3 per configuration (4 for the paper reproduction).
 \end{frame}
 
 \begin{frame}{Pitfalls we designed around}
@@ -99,63 +106,317 @@
 
 \begin{frame}{Models compared}
   \begin{center}\small
-  \begin{tabular}{@{}lll@{}}
+  \begin{tabular}{@{}llr@{}}
     \toprule
-    Model & Input & Role\\
+    Model & Input representation & Parameters\\
     \midrule
-    Majority class & none & floor\\
-    Last-move baseline & last observed price change & strong naive reference\\
-    OFI + logistic regression & multi-level order-flow imbalance & hand-crafted representation\\
-    MLP & flattened window & no structure\\
-    CNN & window as level$\times$time image & own design, 140k parameters\\
-    DeepLOB & CNN + Inception + LSTM & main model\\
-    TransLOB & dilated convolutions + transformer & attention comparison\\
+    Majority class / last-move rule & none / last mid-price change & 0\\
+    OFI + logistic regression & hand-crafted order-flow features & $\approx$ 200\\
+    MLP & flattened window, $100\times40$ & 1.06\,M\\
+    CNN (our design) & window as level $\times$ time image & 140\,k\\
+    DeepLOB & CNN + Inception + LSTM & 144\,k\\
+    TransLOB & dilated convolutions + transformer & 102\,k\\
     \bottomrule
   \end{tabular}
   \end{center}
-
-  DeepLOB is generalised to any number of levels $L$ so depth can be swept; kernels are adapted when $L$ changes.
-\end{frame}
-
-\begin{frame}{DeepLOB in one slide}
-  \begin{itemize}
-    \item \textbf{Convolutional block:} three stages that first pool across price/volume pairs, then across the bid--ask pair, then across levels, turning each time step into a compact feature vector.
-    \item \textbf{Inception module:} parallel $1\times3$, $1\times5$ and pooling branches over time, concatenated.
-    \item \textbf{LSTM:} 64 units over the window; the last state feeds a softmax over \{down, flat, up\}.
-    \item With $L=10$ and $T=100$ a 10-epoch run took about 27 minutes on an RTX 4050 (6\,GB), roughly 3 minutes per epoch.
-  \end{itemize}
   \medskip
-  Code: \texttt{src/lobrl/models.py}; the paper-protocol reproduction is \texttt{deeplob\_captum\_bundle/reproduce\_setup2.py}.
+  Common protocol: all five stocks pooled, train days 1--7, early stopping on day 8 macro-F1, test days 9--10 pooled, $L=10$, $T=100$, class-weighted cross-entropy $w_k=N/(3n_k)$, 3 seeds.
 \end{frame}
 
-%% ------------------------------------------------------------
-\section{Baselines}
+%% ---- Baselines
+\subsection{Baselines}
 
-\begin{frame}{Baselines set the bar}
-  Test macro-F1 (mean of days 9 and 10, training-only z-score, released split).
+\begin{frame}{Baselines: last-move rule and OFI + logistic regression}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=0.17cm]
+      \node[io] (a) {LOB snapshots, 10 levels};
+      \node[blk,below=of a] (b) {Rolling OFI per level,\\windows 10, 50, 100 events};
+      \node[blk,below=of b] (c) {Spread, micro-price offset,\\depth imbalance (1, 5, all levels)};
+      \node[blk,below=of c] (d) {StandardScaler (fit on days 1--7)};
+      \node[blk,below=of d] (e) {Multinomial logistic regression};
+      \node[io,below=of e] (f) {\{up, flat, down\}};
+      \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\u) -- (\v);
+    \end{tikzpicture}
+    \column{0.5\textwidth}
+    \small
+    \textbf{Last-move rule}: predict the class of the last mid-price change $m_t-m_{t-1}$. No parameters.
+    \medskip
+
+    \textbf{OFI + LR hyperparameters}
+    \medskip
+
+    \footnotesize
+    \begin{tabular}{@{}ll@{}}
+      \toprule
+      Solver & lbfgs, \texttt{max\_iter} 2000\\
+      Regularisation & L2, $C=1$\\
+      Class weights & balanced\\
+      Features & order flow + book shape\\
+      Seeds & deterministic\\
+      \bottomrule
+    \end{tabular}
+    \medskip
+
+    \scriptsize Code: \texttt{scripts/baselines.py}, \texttt{src/lobrl/features.py}.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Baselines: metrics by horizon}
+  \small Test days 9--10 pooled, deterministic (one run).
   \medskip
   \begin{center}
-  \begin{tabular}{@{}lccccc@{}}
+  \begin{tabular}{@{}l ccc c ccc@{}}
     \toprule
-    & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
+    & \multicolumn{3}{c}{Last-move rule} && \multicolumn{3}{c}{OFI + LR}\\
+    \cmidrule{2-4}\cmidrule{6-8}
+    $h$ & Macro-F1 & MCC & Acc. && Macro-F1 & MCC & Acc.\\
     \midrule
-    Majority class & 0.27 & 0.25 & 0.23 & 0.15 & 0.18\\
-    Last-move baseline & 0.80 & 0.68 & 0.57 & 0.46 & 0.35\\
-    OFI + logistic regression & 0.43 & 0.43 & 0.48 & 0.55 & 0.68\\
-    MLP (preliminary) & 0.43 & -- & -- & -- & --\\
-    LSTM (preliminary) & 0.33 & -- & -- & -- & --\\
+    10  & 0.796 & 0.716 & 0.871 && 0.427 & 0.173 & 0.483\\
+    20  & 0.684 & 0.583 & 0.774 && 0.428 & 0.153 & 0.461\\
+    30  & 0.572 & 0.455 & 0.682 && 0.484 & 0.222 & 0.505\\
+    50  & 0.465 & 0.332 & 0.568 && 0.557 & 0.324 & 0.565\\
+    100 & 0.355 & 0.211 & 0.420 && 0.682 & 0.540 & 0.679\\
     \bottomrule
   \end{tabular}
   \end{center}
   \begin{itemize}
-    \item MLP and LSTM: one seed, $h=10$ only, short runs (10 and 5 epochs); the LSTM stopped early and is under-trained.
-    \item Because labels are smoothed, the last label is highly persistent at $h=10$: the last-move rule scores 0.80.
-    \item The ranking flips with horizon: last-move wins at short horizons, OFI at $h\ge 50$.
+    \item FI-2010 labels are smoothed, so the last label persists: the last-move rule is very strong at $h\le20$.
+    \item The ranking flips with horizon: OFI overtakes the last-move rule at $h\ge50$. Majority class: MCC 0.
   \end{itemize}
 \end{frame}
 
-%% ------------------------------------------------------------
-\section{RQ1: levels and history}
+%% ---- MLP
+\subsection{MLP}
+
+\begin{frame}{MLP: architecture, hyperparameters, metrics}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=0.17cm]
+      \node[io] (a) {Window $100\times40$, flattened to 4000};
+      \node[blk,below=of a] (b) {Linear 256, BatchNorm, ReLU, Dropout 0.2};
+      \node[blk,below=of b] (c) {Linear 128, BatchNorm, ReLU, Dropout 0.2};
+      \node[blk,below=of c] (d) {Linear 3, softmax};
+      \foreach \u/\v in {a/b,b/c,c/d} \draw[arr] (\u) -- (\v);
+    \end{tikzpicture}
+    \medskip
+
+    \footnotesize
+    \begin{tabular}{@{}ll@{}}
+      \toprule
+      Optimiser & AdamW, lr $10^{-4}$, wd $10^{-4}$\\
+      Batch, epochs & 256, up to 50, patience 8\\
+      Loss & class-weighted CE\\
+      Parameters & 1.06\,M\\
+      \bottomrule
+    \end{tabular}
+    \column{0.5\textwidth}
+    \small
+    \textbf{Metrics so far} (earlier 2-layer, 128-unit MLP, 1 seed):
+    \medskip
+
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      $h$ & Macro-F1 & MCC & Acc.\\
+      \midrule
+      10 & 0.427 & 0.142 & 0.556\\
+      20--100 & \multicolumn{3}{c}{to be added (\texttt{mlp.py}, 3 seeds)}\\
+      \bottomrule
+    \end{tabular}
+    \medskip
+
+    No spatial or temporal structure: the MLP is the ``no inductive bias'' reference. At $h=10$ it is no better than OFI + LR.
+  \end{columns}
+\end{frame}
+
+%% ---- CNN
+\subsection{CNN}
+
+\begin{frame}{CNN (our design): architecture and hyperparameters}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=0.15cm]
+      \node[io] (a) {Window $T\times40$ ($T=100$)};
+      \node[blk,below=of a] (b) {Conv $1{\times}2$/2, $4{\times}1$ $\times2$: price--volume pairs};
+      \node[blk,below=of b] (c) {Conv $1{\times}2$/2, $4{\times}1$ $\times2$: ask--bid pairs};
+      \node[blk,below=of c] (d) {Conv $1{\times}L$, $4{\times}1$ $\times2$: all levels (32 ch, BN)};
+      \node[blk,below=of d] (e) {Inception: $3{\times}1$ $|$ $5{\times}1$ $|$ max-pool, $3\times64=192$};
+      \node[blk,below=of e] (f) {3 dilated Conv1d, $k=3$, dilation 1, 2, 4, 64 ch};
+      \node[blk,below=of f] (g) {Pool [last step, time mean] = 128};
+      \node[io,below=of g] (h) {Linear $128\to3$, softmax};
+      \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h} \draw[arr] (\u) -- (\v);
+    \end{tikzpicture}
+    \column{0.47\textwidth}
+    \footnotesize
+    \begin{tabular}{@{}ll@{}}
+      \toprule
+      Optimiser & Adam, lr $10^{-4}$\\
+      Batch & 64\\
+      Epochs & up to 50, patience 8\\
+      Loss & class-weighted CE\\
+      Normalisation & z-score, days 1--7 only\\
+      Regularisation & BatchNorm; no dropout\\
+      $L$, $T$ & 10, 100\\
+      Seeds & 0, 1, 2\\
+      Parameters & 140{,}067\\
+      \bottomrule
+    \end{tabular}
+    \medskip
+
+    \small Same convolutional front end as DeepLOB, but the LSTM is replaced by dilated temporal convolutions and pooling.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{CNN: metrics by horizon}
+  \small Test days 9--10 pooled, 3 seeds, mean $\pm$ std.
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    $h$ & Macro-F1 & MCC & Accuracy\\
+    \midrule
+    10  & 0.698 $\pm$ 0.007 & 0.568 $\pm$ 0.009 & 0.787 $\pm$ 0.006\\
+    20  & 0.621 $\pm$ 0.001 & 0.454 $\pm$ 0.004 & 0.699 $\pm$ 0.005\\
+    30  & 0.689 $\pm$ 0.004 & 0.552 $\pm$ 0.004 & 0.734 $\pm$ 0.003\\
+    50  & 0.744 $\pm$ 0.005 & 0.627 $\pm$ 0.008 & 0.761 $\pm$ 0.005\\
+    100 & 0.746 $\pm$ 0.008 & 0.621 $\pm$ 0.011 & 0.746 $\pm$ 0.008\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item $h=20$ is the hardest horizon; the best scores are at $h\ge50$.
+    \item Below the last-move rule at $h\le20$, well above it from $h=30$.
+  \end{itemize}
+\end{frame}
+
+%% ---- DeepLOB
+\subsection{DeepLOB}
+
+\begin{frame}{DeepLOB: architecture and hyperparameters}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=0.15cm]
+      \node[io] (a) {Window $T\times40$ ($T=100$)};
+      \node[blk,below=of a] (b) {Conv $1{\times}2$/2, $4{\times}1$ $\times2$: price--volume pairs};
+      \node[blk,below=of b] (c) {Conv $1{\times}2$/2, $4{\times}1$ $\times2$: ask--bid pairs};
+      \node[blk,below=of c] (d) {Conv $1{\times}L$, $4{\times}1$ $\times2$: all levels (32 ch)};
+      \node[blk,below=of d] (e) {Inception: $1{\times}1{\to}3{\times}1$ $|$ $1{\times}1{\to}5{\times}1$ $|$ pool${\to}1{\times}1$};
+      \node[blk,below=of e] (f) {LSTM, 64 units, last hidden state};
+      \node[io,below=of f] (g) {Linear $64\to3$, softmax};
+      \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[arr] (\u) -- (\v);
+    \end{tikzpicture}
+    \column{0.47\textwidth}
+    \footnotesize
+    \begin{tabular}{@{}ll@{}}
+      \toprule
+      Optimiser & Adam, lr $10^{-4}$\\
+      Batch & 64\\
+      Epochs & up to 20, patience 5\\
+      Loss & weighted and plain CE\\
+      Normalisation & released FI-2010 z-score\\
+      Regularisation & none (no dropout)\\
+      $L$, $T$ & 10, 100 (swept in RQ1)\\
+      Seeds & 0, 1, 2\\
+      Parameters & $\approx$ 144\,k\\
+      \bottomrule
+    \end{tabular}
+    \medskip
+
+    \small Generalised to any number of levels $L$ so depth can be swept. 66-run grid: \texttt{run\_grid.py}.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{DeepLOB: metrics by horizon}
+  \small Test days 9--10 pooled, 3 seeds, mean $\pm$ std.
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lccc c cc@{}}
+    \toprule
+    & \multicolumn{3}{c}{Weighted CE} && \multicolumn{2}{c}{Plain CE}\\
+    \cmidrule{2-4}\cmidrule{6-7}
+    $h$ & Macro-F1 & MCC & Acc. && Macro-F1 & MCC\\
+    \midrule
+    10  & 0.704 $\pm$ 0.010 & 0.576 $\pm$ 0.012 & 0.790 && 0.708 $\pm$ 0.007 & 0.589\\
+    20  & 0.621 $\pm$ 0.004 & 0.452 $\pm$ 0.006 & 0.691 && 0.619 $\pm$ 0.003 & 0.466\\
+    30  & 0.693 $\pm$ 0.005 & 0.554 $\pm$ 0.007 & 0.733 && 0.690 $\pm$ 0.004 & 0.555\\
+    50  & 0.743 $\pm$ 0.003 & 0.626 $\pm$ 0.003 & 0.759 && 0.739 $\pm$ 0.008 & 0.621\\
+    100 & 0.745 $\pm$ 0.007 & 0.617 $\pm$ 0.012 & 0.744 && 0.750 $\pm$ 0.002 & 0.622\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Within 0.004 macro-F1 of the CNN at every horizon: the LSTM adds nothing over temporal convolutions.
+    \item Class weighting changes macro-F1 by less than one seed standard deviation.
+  \end{itemize}
+\end{frame}
+
+%% ---- TransLOB
+\subsection{TransLOB}
+
+\begin{frame}{TransLOB: architecture and hyperparameters}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=0.17cm]
+      \node[io] (a) {Window $T\times40$ ($T=100$)};
+      \node[blk,below=of a] (b) {5 dilated causal Conv1d, $k=2$,\\dilation 1, 2, 4, 8, 16, 14 ch, ReLU};
+      \node[blk,below=of b] (c) {LayerNorm + time position ($d=15$)};
+      \node[blk,below=of c] (d) {Transformer block $\times2$ (shared),\\3 heads, masked, MLP 60};
+      \node[blk,below=of d] (e) {Flatten 1500, Linear 64, ReLU, Dropout 0.1};
+      \node[io,below=of e] (f) {Linear $64\to3$, softmax};
+      \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\u) -- (\v);
+    \end{tikzpicture}
+    \column{0.47\textwidth}
+    \footnotesize
+    \begin{tabular}{@{}ll@{}}
+      \toprule
+      & Paper settings\\
+      \midrule
+      Optimiser & Adam, lr $10^{-4}$\\
+      Batch & 32\\
+      Epochs & up to 150, patience 20\\
+      Loss & class-weighted CE + L2 0.01\\
+      Normalisation & z-score, days 1--7 only\\
+      Seeds & 0, 1, 2\\
+      Parameters & 101{,}940\\
+      \bottomrule
+    \end{tabular}
+    \medskip
+
+    \small\textbf{Tuned variant} (74{,}275 parameters): adds first differences as input, 32 conv channels, $d=64$, 4 heads, pre-norm; AdamW lr $10^{-3}$, batch 256, cosine schedule, 30 epochs.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{TransLOB: metrics by horizon}
+  \small Test days 9--10 pooled.
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lccc c cc@{}}
+    \toprule
+    & \multicolumn{3}{c}{Paper settings, 3 seeds} && \multicolumn{2}{c}{Tuned, 1 seed (preliminary)}\\
+    \cmidrule{2-4}\cmidrule{6-7}
+    $h$ & Macro-F1 & MCC & Acc. && Macro-F1 & MCC\\
+    \midrule
+    10  & 0.666 $\pm$ 0.011 & 0.516 $\pm$ 0.016 & 0.764 && 0.791 & 0.686\\
+    20  & 0.599 $\pm$ 0.004 & 0.417 $\pm$ 0.006 & 0.675 && 0.688 & 0.535\\
+    30  & 0.648 $\pm$ 0.001 & 0.488 $\pm$ 0.001 & 0.694 && 0.791 & 0.686\\
+    50  & 0.685 $\pm$ 0.004 & 0.539 $\pm$ 0.006 & 0.703 && 0.863 & 0.792\\
+    100 & 0.676 $\pm$ 0.012 & 0.512 $\pm$ 0.017 & 0.675 && \multicolumn{2}{c}{running}\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item With the paper's settings TransLOB is below DeepLOB at every horizon (macro-F1 gap 0.02 to 0.07).
+    \item The tuned variant is far higher on one seed; seeds 0 and 2 are needed before it can be compared.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\section{RQ1: levels, history and horizon}
 
 \begin{frame}{RQ1, depth: DeepLOB}
   \begin{columns}[c]
@@ -228,41 +489,43 @@
       \toprule
       $h$ & DeepLOB & CNN\\
       \midrule
-      10 & 0.704 & 0.697\\
-      20 & 0.621 & 0.619\\
-      30 & 0.693 & 0.687\\
-      50 & 0.743 & 0.742\\
-      100 & 0.745 & 0.741\\
+      10 & 0.704 & 0.698\\
+      20 & 0.621 & 0.621\\
+      30 & 0.693 & 0.689\\
+      50 & 0.743 & 0.744\\
+      100 & 0.745 & 0.746\\
       \bottomrule
     \end{tabular}
   \end{columns}
   \medskip
-  The curve is not monotone: $h=20$ is hardest for both models. At $h=10$ and $h=20$ both lose to the last-move rule (0.795, 0.683); from $h=30$ they beat it by a wide margin.
+  The curve is not monotone: $h=20$ is hardest for both models. At $h=10$ and $h=20$ both lose to the last-move rule (0.796, 0.684); from $h=30$ they beat it by a wide margin.
 \end{frame}
 
-\begin{frame}{Where the model beats the naive rule}
-  Macro-F1 on days 9--10, $L=10$, $T=100$.
+\subsection{What the models read}
+
+\begin{frame}{Integrated Gradients (DeepLOB, Captum)}
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+    \fig[1]{level_importance_across_horizons.png}
+    \column{0.5\textwidth}
+    \fig[1]{ig_cumulative_history_across_horizons.png}
+  \end{columns}
   \medskip
-  \begin{center}
-  \begin{tabular}{@{}lccccc@{}}
-    \toprule
-    & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
-    \midrule
-    Last-move & 0.795 & 0.683 & 0.570 & 0.462 & 0.350\\
-    OFI + LR & 0.43 & 0.43 & 0.48 & 0.55 & 0.68\\
-    CNN & 0.697 & 0.619 & 0.687 & 0.742 & 0.741\\
-    DeepLOB & 0.704 & 0.621 & 0.693 & 0.743 & 0.745\\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \begin{itemize}
-    \item The learned models add real information only at medium and long horizons.
-    \item At $h=100$ the gap to OFI is small (0.745 vs 0.68): hand-crafted flow features capture most of the long-horizon signal.
-  \end{itemize}
+  \small Attribution mass per level (left) and cumulative attribution over the history window (right), horizons 10, 20 and 50. It concentrates on the inner levels and on the most recent events, consistent with the sweeps: little is gained from the far levels or the old past.
 \end{frame}
 
-\begin{frame}{TransLOB: is a transformer needed?}
-  \small Test days 9--10, $L=10$, $T=100$, weighted CE, 3 seeds, mean $\pm$ std.
+\begin{frame}{Occlusion on the CNN: volumes carry the signal}
+  \fig[0.85]{cnn_occlusion.png}
+  \small Macro-F1 drop (points) when a group of inputs is masked, test days 9--10. Hiding volumes costs 29 to 43 points; hiding prices costs only 5 to 14. The model reads queue sizes far more than price levels, and prices matter more as the horizon grows.
+\end{frame}
+
+\begin{frame}{TransLOB attention maps}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \centering\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{figs/attention_mean.png}
+    \column{0.5\textwidth}
+    \centering\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{figs/attention_lookback.png}
+  \end{columns}
   \medskip
   \begin{center}
   \footnotesize
@@ -270,71 +533,15 @@
     \toprule
     & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
     \midrule
-    TransLOB macro-F1 & 0.665 $\pm$ 0.010 & 0.598 $\pm$ 0.004 & 0.646 $\pm$ 0.001 & 0.683 $\pm$ 0.004 & 0.672 $\pm$ 0.013\\
-    DeepLOB macro-F1 & 0.704 $\pm$ 0.008 & 0.621 $\pm$ 0.004 & 0.693 $\pm$ 0.004 & 0.743 $\pm$ 0.002 & 0.745 $\pm$ 0.006\\
-    CNN macro-F1 & 0.697 & 0.619 & 0.687 & 0.742 & 0.741\\
-    \midrule
-    TransLOB MCC & 0.514 $\pm$ 0.016 & 0.414 $\pm$ 0.006 & 0.485 $\pm$ 0.001 & 0.536 $\pm$ 0.005 & 0.506 $\pm$ 0.019\\
-    DeepLOB MCC & 0.576 $\pm$ 0.010 & 0.452 $\pm$ 0.005 & 0.554 $\pm$ 0.006 & 0.626 $\pm$ 0.002 & 0.617 $\pm$ 0.010\\
+    Mean look-back (events) & 23.9 & 29.6 & 28.0 & 32.3 & 35.0\\
+    Attention share on last 10 events & 0.45 & 0.35 & 0.39 & 0.30 & 0.26\\
     \bottomrule
   \end{tabular}
   \end{center}
-  \begin{itemize}
-    \item TransLOB is below DeepLOB at every horizon: macro-F1 gap 0.02 to 0.07, MCC gap 0.04 to 0.11.
-    \item \textbf{Not on this data.} With 101,940 parameters (CNN: 140,067) the transformer adds nothing over convolutions.
-  \end{itemize}
+  \small Averaged over 3 seeds and all layer/head entries ($T=100$). Attention reaches further back as the horizon grows; heads vary widely.
 \end{frame}
 
-%% ------------------------------------------------------------
-\section{RQ3: robustness}
-
-\begin{frame}{RQ3, class weighting}
-  Weighted vs.\ plain cross-entropy, DeepLOB, 3 seeds, macro-F1 (selected cells).
-  \medskip
-  \begin{center}
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    Setting & Weighted & Plain\\
-    \midrule
-    $L=1$ & 0.581 & 0.569\\
-    $L=5$ & 0.680 & 0.691\\
-    $L=10$ & 0.704 & 0.708\\
-    $h=50$ & 0.743 & 0.739\\
-    $h=100$ & 0.745 & 0.750\\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  Differences are mostly inside one standard deviation. Weighting lowers accuracy (e.g.\ 0.696 vs.\ 0.747 at $L=1$) without a consistent macro-F1 gain. CNN: plain CE 0.694 $\pm$ 0.006 vs.\ weighted 0.697 $\pm$ 0.008.
-\end{frame}
-
-\begin{frame}{RQ3, effective class balance}
-  \fig[0.95]{comparison_plot.png}
-  \small Training class priors varied from balanced to flat-dominant and flat-rare, one seed each (no variance estimate). A flat-dominant training mix is clearly worst (0.695); the other four land within 0.03 of each other.
-\end{frame}
-
-\begin{frame}{RQ3, normalisation (CNN)}
-  \begin{center}
-  \begin{tabular}{@{}lc@{}}
-    \toprule
-    Normalisation (CNN, $h=10$) & Macro-F1\\
-    \midrule
-    none & 0.696\\
-    released min--max & 0.696\\
-    training-only z-score (3 seeds) & 0.697 $\pm$ 0.008\\
-    training-only global z-score & 0.700\\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \medskip
-  Within a stock the choice barely matters (single-seed rows differ by 0.004). It matters a lot across stocks, which is the next section.
-\end{frame}
-
-\begin{frame}{RQ3, label horizon and smoothing}
-  \fig[1]{rq3_released_metrics_vs_horizon.png}
-  \small Test metrics vs.\ horizon on the released split. The smoothed-label horizon changes the task more than any model choice: the horizon-20 dip and the long-horizon plateau are properties of the labels.
-\end{frame}
-
-%% ------------------------------------------------------------
+% ------------------------------------------------------------
 \section{RQ2: transfer}
 
 \begin{frame}{RQ2, leave-one-stock-out (DeepLOB)}
@@ -421,75 +628,100 @@
   FI-2010 representations do not transfer zero-shot to LOBSTER: the probe stays below the naive rule. Calibrated and pairwise variants are in \texttt{results/lobster\_transfer*/}.
 \end{frame}
 
-%% ------------------------------------------------------------
-\section{Interpretability}
+% ------------------------------------------------------------
+\section{RQ3: robustness}
 
-\begin{frame}{Integrated Gradients (DeepLOB, Captum)}
-  \begin{columns}[c]
-    \column{0.5\textwidth}
-    \fig[1]{level_importance_across_horizons.png}
-    \column{0.5\textwidth}
-    \fig[1]{ig_cumulative_history_across_horizons.png}
-  \end{columns}
-  \medskip
-  \small Attribution mass per level (left) and cumulative attribution over the history window (right), horizons 10, 20 and 50. It concentrates on the inner levels and on the most recent events, consistent with the sweeps: little is gained from the far levels or the old past.
-\end{frame}
-
-\begin{frame}{Occlusion on the CNN: volumes carry the signal}
-  \fig[0.85]{cnn_occlusion.png}
-  \small Macro-F1 drop (points) when a group of inputs is masked, test days 9--10. Hiding volumes costs 29 to 43 points; hiding prices costs only 5 to 14. The model reads queue sizes far more than price levels, and prices matter more as the horizon grows.
-\end{frame}
-
-\begin{frame}{TransLOB attention maps}
-  \begin{columns}[T]
-    \column{0.5\textwidth}
-    \centering\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{figs/attention_mean.png}
-    \column{0.5\textwidth}
-    \centering\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{figs/attention_lookback.png}
-  \end{columns}
+\begin{frame}{RQ3, class weighting}
+  Weighted vs.\ plain cross-entropy, DeepLOB, 3 seeds, macro-F1 (selected cells).
   \medskip
   \begin{center}
-  \footnotesize
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Setting & Weighted & Plain\\
+    \midrule
+    $L=1$ & 0.581 & 0.569\\
+    $L=5$ & 0.680 & 0.691\\
+    $L=10$ & 0.704 & 0.708\\
+    $h=50$ & 0.743 & 0.739\\
+    $h=100$ & 0.745 & 0.750\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Differences are mostly inside one standard deviation. Weighting lowers accuracy (e.g.\ 0.696 vs.\ 0.747 at $L=1$) without a consistent macro-F1 gain. CNN: plain CE 0.694 $\pm$ 0.006 vs.\ weighted 0.697 $\pm$ 0.008.
+\end{frame}
+
+\begin{frame}{RQ3, effective class balance}
+  \fig[0.95]{comparison_plot.png}
+  \small Training class priors varied from balanced to flat-dominant and flat-rare, one seed each (no variance estimate). A flat-dominant training mix is clearly worst (0.695); the other four land within 0.03 of each other.
+\end{frame}
+
+\begin{frame}{RQ3, normalisation (CNN)}
+  \begin{center}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Normalisation (CNN, $h=10$) & Macro-F1\\
+    \midrule
+    none & 0.696\\
+    released min--max & 0.696\\
+    training-only z-score (3 seeds) & 0.697 $\pm$ 0.008\\
+    training-only global z-score & 0.700\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+  Within a stock the choice barely matters (single-seed rows differ by 0.004). It matters a lot across stocks, which is the next section.
+\end{frame}
+
+\begin{frame}{RQ3, label horizon and smoothing}
+  \fig[1]{rq3_released_metrics_vs_horizon.png}
+  \small Test metrics vs.\ horizon on the released split. The smoothed-label horizon changes the task more than any model choice: the horizon-20 dip and the long-horizon plateau are properties of the labels.
+\end{frame}
+
+%% ------------------------------------------------------------
+\section{Model comparison}
+
+\begin{frame}{All models across horizons}
+  \fig[1]{model_comparison.png}
+  \small Test days 9--10 pooled; learned models are means over 3 seeds; TransLOB with the paper's settings. CNN and DeepLOB overlap almost everywhere.
+\end{frame}
+
+\begin{frame}{Final metric comparison}
+  \small Macro-F1 / MCC, test days 9--10 pooled, $L=10$, $T=100$. Best 3-seed learned model per column in bold.
+  \begin{center}
+  \scriptsize
   \begin{tabular}{@{}lccccc@{}}
     \toprule
     & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
     \midrule
-    Mean look-back (events) & 23.9 & 29.6 & 28.0 & 32.3 & 35.0\\
-    Attention share on last 10 events & 0.45 & 0.35 & 0.39 & 0.30 & 0.26\\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \small Averaged over 3 seeds and all layer/head entries ($T=100$). Attention reaches further back as the horizon grows; heads vary widely.
-\end{frame}
-
-\begin{frame}{Interpretability, honest status}
-  \begin{itemize}
-    \item Integrated Gradients: run for DeepLOB through Captum at three horizons (attribution tables and figures in \texttt{deeplob\_captum\_bundle/captum\_visualizations/}); a separate IG implementation for the CNN lives in \texttt{results/cnn\_ig/}.
-    \item Occlusion: CNN only, five horizons, ask/bid side and price/volume field groups.
-    \item TransLOB attention: maps and look-back from the trained checkpoints (5 horizons, 3 seeds).
-    \item Not done: an attention-vs-LSTM significance test, because TransLOB is a different architecture, not DeepLOB with attention swapped in.
-  \end{itemize}
-\end{frame}
-
-%% ------------------------------------------------------------
-\section{Reproduction and caveats}
-
-\begin{frame}{DeepLOB paper reproduction}
-  Paper-style protocol (``Setup 2''), 4 seeds, mean $\pm$ std:
-  \medskip
-  \begin{center}
-  \begin{tabular}{@{}lccc@{}}
-    \toprule
-    $h$ & Accuracy & Macro-F1 & Balanced acc.\\
+    Last-move rule & 0.796 / 0.716 & 0.684 / 0.583 & 0.572 / 0.455 & 0.465 / 0.332 & 0.355 / 0.211\\
+    OFI + LR & 0.427 / 0.173 & 0.428 / 0.153 & 0.484 / 0.222 & 0.557 / 0.324 & 0.682 / 0.540\\
+    MLP (1 seed) & 0.427 / 0.142 & -- & -- & -- & --\\
+    CNN & 0.698 / 0.568 & \textbf{0.621} / \textbf{0.454} & 0.689 / 0.552 & \textbf{0.744} / \textbf{0.627} & \textbf{0.746} / \textbf{0.621}\\
+    DeepLOB & \textbf{0.704} / \textbf{0.576} & \textbf{0.621} / 0.452 & \textbf{0.693} / \textbf{0.554} & 0.743 / 0.626 & 0.745 / 0.617\\
+    TransLOB & 0.666 / 0.516 & 0.599 / 0.417 & 0.648 / 0.488 & 0.685 / 0.539 & 0.676 / 0.512\\
     \midrule
-    10 & 0.826 $\pm$ 0.003 & 0.707 $\pm$ 0.005 & 0.665 $\pm$ 0.005\\
-    20 & 0.728 $\pm$ 0.003 & 0.623 $\pm$ 0.002 & 0.599 $\pm$ 0.001\\
-    50 & 0.777 $\pm$ 0.005 & 0.760 $\pm$ 0.005 & 0.757 $\pm$ 0.004\\
+    \textit{Tuned TransLOB$^*$} & \textit{0.791 / 0.686} & \textit{0.688 / 0.535} & \textit{0.791 / 0.686} & \textit{0.863 / 0.792} & \textit{running}\\
     \bottomrule
   \end{tabular}
   \end{center}
-  \medskip
-  The numbers are not directly comparable with the paper: it used a different validation split, tested on days 8--10, and slid windows across stocks and days (see \texttt{docs/data\_audit.md}). Our protocol keeps windows inside a stock-day.
+  \small
+  \begin{itemize}
+    \item The last-move rule wins at $h\le20$; learned models win from $h=30$; OFI comes close only at $h=100$.
+    \item CNN and DeepLOB tie within seed noise; TransLOB (paper settings) is 0.02 to 0.07 lower.
+  \end{itemize}
+  \scriptsize $^*$One seed so far; it needs all 3 seeds before it counts.
+\end{frame}
+
+% ------------------------------------------------------------
+\section{Conclusion}
+
+\begin{frame}{Answers to the research questions}
+  \begin{description}
+    \item[RQ1] Depth helps monotonically with diminishing returns after $L=3$ to $5$; about 10 to 20 time steps are enough; the horizon matters more than either, and learned models beat the naive rule only at $h\ge30$.
+    \item[RQ2] Pooled-stock models transfer to three of five unseen stocks at in-distribution quality. Single-stock models and the LOBSTER probe do not. Per-stock normalisation recovers the failing folds (macro-F1 0.39 $\to$ 0.68 and 0.15 $\to$ 0.57).
+    \item[RQ3] Class weighting, normalisation within a stock and the label threshold move macro-F1 by less than the seed noise or about one point; training class priors and the cross-stock scaling are the sensitive choices.
+    \item[Models] CNN and DeepLOB tie (3 seeds); neither the LSTM nor attention with the paper's settings adds anything. The tuned TransLOB is promising but has one seed so far.
+  \end{description}
 \end{frame}
 
 \begin{frame}{Limitations}
@@ -501,17 +733,6 @@
     \item OFI uses logistic regression only; gradient boosting is not run.
     \item Parameter counts and inference time are not comparable across models (batched vs.\ single-window timing).
   \end{itemize}
-\end{frame}
-
-%% ------------------------------------------------------------
-\section{Conclusions}
-
-\begin{frame}{Answers to the research questions}
-  \begin{description}
-    \item[RQ1] Depth helps monotonically with diminishing returns after $L=3$ to $5$; about 10 to 20 time steps are enough; the horizon matters more than either, and learned models beat the naive rule only at $h\ge30$.
-    \item[RQ2] Pooled-stock models transfer to three of five unseen stocks at in-distribution quality. Single-stock models and the LOBSTER probe do not. Per-stock normalisation recovers the failing folds (macro-F1 0.39 $\to$ 0.68 and 0.15 $\to$ 0.57).
-    \item[RQ3] Class weighting, normalisation within a stock and the label threshold move macro-F1 by less than the seed noise or about one point; training class priors and the cross-stock scaling are the sensitive choices.
-  \end{description}
 \end{frame}
 
 \begin{frame}{What we would do next}
@@ -534,6 +755,33 @@
     \item Leave-one-stock-out: \texttt{deeplob\_captum\_bundle/run\_loso.py}, \texttt{run\_loso\_norm.py}, \texttt{loso\_diagnose.py}.
     \item Transfer matrix: \texttt{pairwise\_transfer.py}; Captum: \texttt{captum\_wrapper.py}, \texttt{visualize\_all\_attributions.py}.
     \item Tables: \texttt{results/tables/}; figures: \texttt{results/figures/}; CNN runs: \texttt{results/cnn\_aiganesh/}, \texttt{results/cnn\_experiments/}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{DeepLOB paper reproduction}
+  Paper-style protocol (``Setup 2''), 4 seeds, mean $\pm$ std:
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    $h$ & Accuracy & Macro-F1 & Balanced acc.\\
+    \midrule
+    10 & 0.826 $\pm$ 0.003 & 0.707 $\pm$ 0.005 & 0.665 $\pm$ 0.005\\
+    20 & 0.728 $\pm$ 0.003 & 0.623 $\pm$ 0.002 & 0.599 $\pm$ 0.001\\
+    50 & 0.777 $\pm$ 0.005 & 0.760 $\pm$ 0.005 & 0.757 $\pm$ 0.004\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+  The numbers are not directly comparable with the paper: it used a different validation split, tested on days 8--10, and slid windows across stocks and days (see \texttt{docs/data\_audit.md}). Our protocol keeps windows inside a stock-day.
+\end{frame}
+
+\begin{frame}{Interpretability, honest status}
+  \begin{itemize}
+    \item Integrated Gradients: run for DeepLOB through Captum at three horizons (attribution tables and figures in \texttt{deeplob\_captum\_bundle/captum\_visualizations/}); a separate IG implementation for the CNN lives in \texttt{results/cnn\_ig/}.
+    \item Occlusion: CNN only, five horizons, ask/bid side and price/volume field groups.
+    \item TransLOB attention: maps and look-back from the trained checkpoints (5 horizons, 3 seeds).
+    \item Not done: an attention-vs-LSTM significance test, because TransLOB is a different architecture, not DeepLOB with attention swapped in.
   \end{itemize}
 \end{frame}
 
