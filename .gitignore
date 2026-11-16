@@ -5,6 +5,7 @@ private/
 *Chats*.zip
 AI in Finance.zip
 Files/
+Prompt.txt
 
 # Data (download with scripts/download_data.py; see data/README.md)
 data/raw/
