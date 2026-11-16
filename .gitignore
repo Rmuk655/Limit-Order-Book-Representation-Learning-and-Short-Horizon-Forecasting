@@ -75,3 +75,6 @@ IndividualBenchmarkDatasetsComplete/
 *.nav
 *.snm
 *.vrb
+
+# Slide decks
+*.pptx
