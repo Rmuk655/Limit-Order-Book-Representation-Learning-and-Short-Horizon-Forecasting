@@ -50,12 +50,17 @@ src/lobrl/                   reusable package (the benchmark artifact)
   features.py                hand-crafted order-flow features (OFI, imbalance, micro-price)
   models.py                  DeepLOB (any number of levels), MLP, LSTM
   metrics.py                 accuracy, macro P/R/F1, MCC, per-class recall, confusion matrix
+models/                      standalone model scripts: cnn.py, deepLOB.py, transLOB.py, mlp.py, ofi.py (run from repo root)
+analysis/                    RQ1-RQ3 analysis and grid aggregation (run from repo root)
+run_*.py, run_seeds*.sh      RQ3 / class-balance / grid experiment runners
 scripts/                     download, baselines, train/evaluate, experiment queues
 notebooks/                   exploratory analysis only
 tests/                       sanity checks for transformations and financial identities
 data/README.md               source, license, download/preparation instructions (data itself is git-ignored)
 results/                     machine-readable metrics and lightweight final figures/tables
-docs/                        plan, data pipeline (DATA.md), reference papers
+docs/                        plan, data pipeline (DATA.md), reference papers, architecture diagram
+final_results/               final metrics and RQ1-RQ3 figures/tables
+reports/                     final report (report.pdf), midterm report, slides (presentation/)
 ```
 
 ## Conventions
