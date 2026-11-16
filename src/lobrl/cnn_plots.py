@@ -124,7 +124,7 @@ def plot_cnn_report(run, test_report=None, show=True):
     history.to_csv(output / "training_history.csv", index=False)
     cfg = run["cfg"]
     inputs = len(run["transform"].mean)
-    context = f"FI-2010 | h={cfg.horizon} events | history={cfg.window} | inputs={inputs} | seed={cfg.seed}"
+    context = f"FI-2010 | h={cfg.horizon} events | history={cfg.history} | inputs={inputs} | seed={cfg.seed}"
     files = []
 
     def save(fig, name):

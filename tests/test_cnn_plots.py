@@ -30,7 +30,7 @@ def test_report_exports_saved_metrics_and_optional_probability_figures(tmp_path)
                     val_raw_accuracy=.7, val_accuracy=.8, val_raw_macro_f1=.65,
                     val_macro_f1=.75, lr=.001, stationary_bias=1., epoch_seconds=3.,
                     val_recall_per_class=[.6, .9, .7], val_prediction_counts=[3, 6, 3])]
-    run = dict(output=tmp_path, cfg=replace(CNNConfig(), window=20), best_epoch=1,
+    run = dict(output=tmp_path, cfg=replace(CNNConfig(), history=20), best_epoch=1,
                transform=SimpleNamespace(mean=np.zeros(144)), history=history,
                validation_baselines={"majority": majority})
     report = {"day9": dict(windows=12, majority=majority, last_move=scores,

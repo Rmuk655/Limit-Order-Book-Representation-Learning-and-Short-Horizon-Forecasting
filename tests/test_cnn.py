@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 
-from lobrl.cnn import CNNConfig, DeepLOBFrontEnd, LOBCNN, _batches, _on_device, grid, scores
+from lobrl.cnn import CNNConfig, LOBCNN, _batches, _on_device, grid, scores
 from lobrl.data import LOBWindows
 from lobrl.models import DeepLOB
 

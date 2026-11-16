@@ -11,7 +11,6 @@ horizon index 4 = 100 events, lr 1e-4, batch 64, patience 5 on val loss, 30 epoc
 Finished runs (result.json present) are skipped, so the launcher can be restarted.
 """
 import argparse
-import copy
 import json
 import os
 import subprocess
@@ -24,7 +23,6 @@ sys.path.insert(0, str(HERE))
 
 
 def run_one(args):
-    import numpy as np
     import torch
     from torch.utils.data import ConcatDataset, DataLoader
     from pairwise_transfer import _train_one_source, evaluate_loader

@@ -37,7 +37,7 @@ Legend:  [DL] = downloaded locally by scripts/download_data.py (git-ignored, not
 [LINK] ~31 GB LOB dataset shared in the group chat -- skipped (too large, poorly documented)
 
 ------------------------------------------------------------------------------------------
-2. PAPERS  (PDFs in references/papers/, git-ignored)
+2. PAPERS  (PDFs in docs/papers/)
 ------------------------------------------------------------------------------------------
 Core (named in the course handbook)
 [DL]   Zhang, Zohren, Roberts (2019). DeepLOB: Deep Convolutional Neural Networks for Limit Order Books.
