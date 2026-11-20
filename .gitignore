@@ -78,3 +78,6 @@ IndividualBenchmarkDatasetsComplete/
 
 # Slide decks
 *.pptx
+
+# Local backups of server results (2026-11-19)
+results/*_backup_*/
