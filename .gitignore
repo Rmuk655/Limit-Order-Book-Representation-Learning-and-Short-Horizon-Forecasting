@@ -16,7 +16,8 @@ data/published/
 # Third-party PDFs (papers + course handouts) -- links are in resources.txt
 *.pdf
 !docs/papers/*.pdf
-!reports/*.pdf
+!docs/course/report.pdf
+!docs/course/midterm_report.pdf
 
 # Model artifacts / logs
 checkpoints/

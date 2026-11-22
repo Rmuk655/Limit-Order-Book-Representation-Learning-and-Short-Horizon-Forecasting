@@ -58,9 +58,9 @@ notebooks/                   exploratory analysis only
 tests/                       sanity checks for transformations and financial identities
 data/README.md               source, license, download/preparation instructions (data itself is git-ignored)
 results/                     machine-readable metrics and lightweight final figures/tables
-docs/                        plan, data pipeline (DATA.md), reference papers, architecture diagram
+docs/                        plan, data pipeline (DATA.md), reference papers, architecture diagram;
+                             course/: final report (report.pdf, final_report/), midterm report, slides (presentation/)
 final_results/               final metrics and RQ1-RQ3 figures/tables
-reports/                     final report (report.pdf), midterm report, slides (presentation/)
 ```
 
 ## Conventions

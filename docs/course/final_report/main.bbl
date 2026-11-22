@@ -1,0 +1,72 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cont et~al.(2014)Cont, Kukanov, and Stoikov]{cont2014ofi}
+Rama Cont, Arseniy Kukanov, and Sasha Stoikov.
+\newblock The price impact of order book events.
+\newblock \emph{Journal of Financial Econometrics}, 12\penalty0 (1):\penalty0
+  47--88, 2014.
+
+\bibitem[Huang and Polak(2011)]{huang2011lobster}
+Ruihong Huang and Tomas Polak.
+\newblock {LOBSTER}: Limit order book reconstruction system.
+\newblock Technical report, Humboldt-Universit{\"a}t zu Berlin, 2011.
+\newblock SSRN 1977207.
+
+\bibitem[Kokhlikyan et~al.(2020)]{kokhlikyan2020captum}
+Narine Kokhlikyan et~al.
+\newblock Captum: A unified and generic model interpretability library for
+  {PyTorch}, 2020.
+
+\bibitem[Ntakaris et~al.(2018)Ntakaris, Magris, Kanniainen, Gabbouj, and
+  Iosifidis]{ntakaris2018benchmark}
+Adamantios Ntakaris, Martin Magris, Juho Kanniainen, Moncef Gabbouj, and
+  Alexandros Iosifidis.
+\newblock Benchmark dataset for mid-price forecasting of limit order book data
+  with machine learning methods.
+\newblock \emph{Journal of Forecasting}, 37\penalty0 (8):\penalty0 852--866,
+  2018.
+
+\bibitem[Prata et~al.(2024)Prata, Masi, Berti, Arrigoni, Coletta, Cannistraci,
+  Vyetrenko, Velardi, and Bartolini]{prata2024lobcast}
+Matteo Prata, Giuseppe Masi, Leonardo Berti, Viviana Arrigoni, Andrea Coletta,
+  Irene Cannistraci, Svitlana Vyetrenko, Paola Velardi, and Novella Bartolini.
+\newblock {LOB}-based deep learning models for stock price trend prediction: A
+  benchmark study.
+\newblock \emph{Artificial Intelligence Review}, 57, 2024.
+
+\bibitem[Sirignano and Cont(2019)]{sirignano2019universal}
+Justin Sirignano and Rama Cont.
+\newblock Universal features of price formation in financial markets:
+  Perspectives from deep learning.
+\newblock \emph{Quantitative Finance}, 19\penalty0 (9):\penalty0 1449--1459,
+  2019.
+
+\bibitem[Sundararajan et~al.(2017)Sundararajan, Taly, and
+  Yan]{sundararajan2017ig}
+Mukund Sundararajan, Ankur Taly, and Qiqi Yan.
+\newblock Axiomatic attribution for deep networks.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, pages 3319--3328, 2017.
+
+\bibitem[Wallbridge(2020)]{wallbridge2020translob}
+James Wallbridge.
+\newblock Transformers for limit order books, 2020.
+
+\bibitem[Zeiler and Fergus(2014)]{zeiler2014occlusion}
+Matthew~D. Zeiler and Rob Fergus.
+\newblock Visualizing and understanding convolutional networks.
+\newblock \emph{Lecture Notes in Computer Science (ECCV 2014)}, 8689:\penalty0
+  818--833, 2014.
+
+\bibitem[Zhang et~al.(2019)Zhang, Zohren, and Roberts]{zhang2019deeplob}
+Zihao Zhang, Stefan Zohren, and Stephen Roberts.
+\newblock {DeepLOB}: Deep convolutional neural networks for limit order books.
+\newblock \emph{IEEE Transactions on Signal Processing}, 67\penalty0
+  (11):\penalty0 3001--3012, 2019.
+
+\end{thebibliography}
