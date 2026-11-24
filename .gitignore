@@ -82,3 +82,14 @@ IndividualBenchmarkDatasetsComplete/
 
 # Local backups of server results (2026-11-19)
 results/*_backup_*/
+
+# Tool caches and local logs
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+logs/
+
+# Regenerable per-sample label dumps and superseded raw copies (kept locally)
+results/**/labels/
+results/server_backup_2026-11-08/
+results/old_experiments/
