@@ -135,7 +135,7 @@ and OFI features with logistic regression.
 reported as mean $\pm$ standard deviation over three seeds. The secondary
 metric is the multi-class Matthews correlation coefficient (MCC; 0 for a
 constant predictor). Accuracy is shown only for context, because predicting
-"flat" everywhere gives 64\% accuracy at $h=10$. A difference smaller than one
+"flat" everywhere gives 69\% test accuracy at $h=10$. A difference smaller than one
 seed standard deviation is treated as a tie.
 
 \paragraph{Assumptions and exclusions.} No information from after $t$ may
@@ -201,7 +201,10 @@ stock-day, so the overlap between neighbouring windows never crosses into
 another split.
 
 \paragraph{Normalisation.} Our default is a feature-wise z-score fitted on
-days 1--7 and applied unchanged to days 8--10. The released z-score files
+days 1--7 and applied unchanged to days 8--10. The DeepLOB rows of
+Tables~\ref{tab:main} and~\ref{tab:rq1} use the released z-score files instead;
+DeepLOB with the training-only z-score (three seeds) is within 0.005 macro-F1
+of those numbers at every horizon. The released z-score files
 instead normalise day $d$ with statistics of days $1..d-1$ (verified to
 $10^{-4}$). That has no look-ahead, but each test day then uses a different
 scaler. For day 8 the two coincide; days 9 and 10 differ by up to 0.64 z-units.
@@ -221,7 +224,7 @@ RQ3 variant.
 Model & Representation & What it isolates & Params\\
 \midrule
 Last-move rule & sign of $m_t-m_{t-1}$ & label persistence & 0\\
-OFI + LR & rolling OFI, spread, depth imbalance & hand-crafted microstructure & $\approx$200\\
+OFI + LR & rolling OFI, spread, depth imbalance & hand-crafted microstructure & 108\\
 MLP & flattened $100\times40$ window & no spatial or temporal prior & 1.06\,M\\
 CNN (ours) & window as level $\times$ time image & convolution without recurrence & 140\,k\\
 DeepLOB & CNN + Inception + LSTM & recurrence on top of the CNN & 144\,k\\
@@ -279,10 +282,9 @@ the best weights. Apart from the nine-configuration MLP search, hyperparameters
 follow the original papers and were not tuned on the test days.}\label{tab:hparams}
 \end{table}
 
-\paragraph{Software and hardware.} Python 3.12, PyTorch 2.5, scikit-learn,
-Captum 0.9. Training ran on an RTX 4050 laptop GPU and the IIT Hyderabad AI
-GPU server; one DeepLOB epoch on the full training set takes about 4.5 minutes
-on the laptop GPU. The repository contains the package, configurations, the
+\paragraph{Software and hardware.} Python, PyTorch, scikit-learn and
+Captum (versions in \texttt{requirements.txt}). Training ran on an RTX 4050 laptop GPU and the IIT Hyderabad AI
+GPU server. The repository contains the package, configurations, the
 script for every table and per-run JSON results.
 
 \paragraph{Pipeline check.} As a sanity check we also ran DeepLOB under its
@@ -305,8 +307,10 @@ recording the drop in test macro-F1; TransLOB attention maps averaged over
 seeds and heads.
 
 \paragraph{RQ2 transfer.} (a) Leave-one-stock-out (LOSO) with DeepLOB: train
-on four stocks, early-stop on the last 20\% of their training rows, test on
-the held-out stock's days 9--10; repeated with per-stock normalisation.
+on four stocks, early-stop on validation loss over the last 20\% of their
+training rows, test on the held-out stock's days 8--10 at $h=100$. Inputs are
+the released DecPre files; the experiment is repeated with per-stock
+normalisation.
 (b) Train on one stock, test on all five. (c) FI-2010 to LOBSTER: freeze a
 DeepLOB encoder trained on FI-2010, fit a small MLP probe on LOBSTER and
 compare with the last-move rule on LOBSTER.
@@ -336,8 +340,8 @@ independent replicates or report row-level confidence intervals.
 \toprule
 & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
 \midrule
-Last-move rule & 0.796 / 0.716 & 0.684 / 0.583 & 0.572 / 0.455 & 0.465 / 0.332 & 0.355 / 0.211\\
-OFI + LR & 0.427 / 0.173 & 0.428 / 0.153 & 0.484 / 0.222 & 0.557 / 0.324 & 0.682 / 0.540\\
+Last-move rule & 0.795 / 0.716 & 0.684 / 0.583 & 0.572 / 0.455 & 0.465 / 0.332 & 0.355 / 0.210\\
+OFI + LR & 0.427 / 0.173 & 0.428 / 0.153 & 0.484 / 0.222 & 0.556 / 0.324 & 0.682 / 0.540\\
 MLP & 0.529 / 0.297 & 0.469 / 0.207 & 0.504 / 0.257 & 0.553 / 0.326 & 0.587 / 0.382\\
 CNN & \textbf{0.698} / \textbf{0.568} & \textbf{0.621} / \textbf{0.454} & \textbf{0.689} / \textbf{0.552} & \textbf{0.744} / \textbf{0.627} & \textbf{0.746} / \textbf{0.621}\\
 DeepLOB & \textbf{0.704} / \textbf{0.576} & \textbf{0.621} / \textbf{0.452} & \textbf{0.693} / \textbf{0.554} & \textbf{0.743} / \textbf{0.626} & \textbf{0.745} / \textbf{0.617}\\
@@ -346,9 +350,11 @@ TransLOB & 0.666 / 0.516 & 0.599 / 0.417 & 0.648 / 0.488 & 0.685 / 0.539 & 0.676
 \textit{TransLOB tuned (1 seed)} & \textit{0.791 / 0.686} & \textit{0.688 / 0.535} & \textit{0.791 / 0.686} & \textit{0.863 / 0.792} & \textit{0.778 / 0.666}\\
 \bottomrule
 \end{tabular}
-\caption{Test macro-F1 / MCC (higher is better) on days 9--10, 84{,}109 rows
-minus the first row of each stock-day, $L=10$, $T=100$. Learned models: mean of
-three seeds (seed std 0.001--0.012 macro-F1). Bold: best learned model per
+\caption{Test macro-F1 / MCC (higher is better) on days 9--10 (the 84{,}109 test rows minus, in each stock-day, the rows
+without a full input window or a label), $L=10$, $T=100$. Learned models: mean
+of three seeds (seed std 0.001--0.013 macro-F1). CNN and TransLOB rows pool
+days 9 and 10; the RQ1 and RQ3 text averages the two days, so the CNN reads
+0.697 there at $h=10$. Bold: best learned model per
 column; values within one std are both bold.}\label{tab:main}
 \end{table}
 
@@ -360,7 +366,7 @@ LSTM with three dilated convolutions costs nothing, so DeepLOB's performance
 does not come from its recurrence.
 
 \emph{The last-move rule beats every three-seed model at $h=10$ and $h=20$}
-(0.796 against 0.704 at $h=10$). This follows from the label audit: at short
+(0.795 against 0.704 at $h=10$). This follows from the label audit: at short
 horizons the label partly encodes the last input step. From $h=30$ on, the
 CNN and DeepLOB are ahead by 0.12 to 0.39 macro-F1.
 
@@ -444,25 +450,26 @@ Held-out stock & Acc.\ shared & Acc.\ per-stock & Macro-F1 shared & Macro-F1 per
 5 & 0.278 & 0.597 & 0.149 & 0.571\\
 \bottomrule
 \end{tabular}
-\caption{Leave-one-stock-out, DeepLOB, $h=10$, three seeds per fold, test days
-9--10 of the held-out stock. Shared: one scaler for all stocks. Per-stock: each
+\caption{Leave-one-stock-out, DeepLOB, $h=100$, three seeds per fold, test days
+8--10 of the held-out stock. Shared: released DecPre inputs for all stocks. Per-stock: each
 stock scaled with its own training statistics.}\label{tab:loso}
 \end{table}
 
-\paragraph{Pooled training transfers, mostly.} With a shared scaler, models
+\paragraph{Pooled training transfers, mostly.} With the shared DecPre inputs, models
 trained on four stocks reach in-distribution quality on three held-out stocks
 (macro-F1 0.74--0.75) and collapse on the other two (Table~\ref{tab:loso}).
 These two are the extremes of activity: stock 1 is the least active, stock 5
 the most active. With per-stock normalisation every fold improves, and the two
 failing folds recover to 0.68 and 0.57. The error analysis is therefore
-simple: the shared scaler puts the held-out stock's prices and volumes outside
-the range seen in training, and the model cannot tell. The MLP shows the same
-ordering under LOSO (stock 5 worst at 0.41, stock 1 next at 0.49).
+simple: without per-stock scaling the held-out stock's prices and volumes fall
+outside the range seen in training, and the model cannot tell. The MLP shows the same
+ordering under LOSO at $h=10$ (held-out stock 5 worst at 0.16, stock 1 next at 0.27).
 
 \paragraph{Single-stock training does not transfer.} DeepLOB trained on one
 stock scores 0.547 $\pm$ 0.021 on that stock and 0.238 $\pm$ 0.006 on the
-others (four seeds). The CNN gives 0.27--0.31 macro-F1 (MCC 0.01--0.05) on
-other stocks for every source stock, and the MLP 0.31--0.38. All are near a
+others ($h=100$, test days 8--10, four seeds). At $h=10$ the CNN gives
+0.19--0.26 macro-F1 (MCC about 0.01) on the other stocks for every source
+stock, and the MLP 0.24--0.29 on average. All are near a
 constant guess. One stock is not enough to learn features that generalise;
 four are.
 
@@ -553,8 +560,8 @@ short-horizon mid-price moves are often smaller than the spread.
 \paragraph{Limitations.} No trading backtest, so no statement about profit
 after costs. The label-position and class-prior experiments use one seed per
 condition, and the class-prior runs use five epochs on the diagnostic label.
-Several CNN sweep points (normalisation, $T=10$) and the tuned TransLOB are
-single-seed. FI-2010 covers five stocks over ten days in 2010, and the LOBSTER
+The CNN depth points $L=1$--5, history points $T=10$--50 and normalisation
+variants, and the tuned TransLOB, are single-seed. FI-2010 covers five stocks over ten days in 2010, and the LOBSTER
 test one day per stock. OFI is fitted with logistic regression only. Attention
 was compared descriptively, without a significance test.
 
