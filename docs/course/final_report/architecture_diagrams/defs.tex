@@ -1,0 +1,61 @@
+% ---- research-paper style layer diagrams (vertical stacks, one box per layer, pastel fill by layer type)
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{accent}{HTML}{1C5CAB}
+\definecolor{lconv}{HTML}{E3DDF3}   % convolution
+\definecolor{lpool}{HTML}{FBEFC8}   % pooling / reshaping / feature computation
+\definecolor{lseq}{HTML}{D5EFDB}    % recurrence / attention
+\definecolor{lnorm}{HTML}{ECEBE7}   % normalisation
+\definecolor{lfc}{HTML}{F8DCE6}     % fully connected
+\tikzset{
+  L/.style={draw=black!60, line width=0.35pt, rounded corners=1.2pt, minimum width=4.7cm, minimum height=0.36cm,
+            inner sep=0.6pt, font=\scriptsize, align=center},
+  conv/.style={L, fill=lconv}, pool/.style={L, fill=lpool}, seq/.style={L, fill=lseq},
+  norm/.style={L, fill=lnorm}, fc/.style={L, fill=lfc}, inp/.style={L, fill=white},
+  archarr/.style={-{Stealth[length=1.3mm]}, line width=0.4pt, color=black!70},
+  archskip/.style={-{Stealth[length=1.3mm]}, line width=0.55pt, color=black!75},
+  archloop/.style={-{Stealth[length=1.6mm]}, line width=0.9pt, color=accent},
+  archdim/.style={font=\tiny, color=ink2, inner sep=0pt},
+}
+% \archcol{prefix}{x}{title}{\list}: list entries are style/label/output-size; boxes are named prefix1, prefix2, ...
+\newcommand{\archcol}[4]{%
+  \node[font=\small\bfseries, color=ink] at (#2,-0.05) {#3};
+  \foreach [count=\i] \sty/\lab/\ann in #4 {
+    \node[\sty] (#1\i) at (#2,{-0.56*\i}) {\lab};
+    \node[archdim, anchor=east] at ([xshift=-1.2mm]#1\i.west) {\ann};
+    \ifnum\i>1 \pgfmathtruncatemacro{\j}{\i-1}\draw[archarr] (#1\j.south) -- (#1\i.north);\fi
+  }%
+}
+% residual connection from the input of box #2 to the output of box #3 (drawn on the right)
+\newcommand{\archskip}[3]{\draw[archskip] ([yshift=0.9mm]#1#2.north east) to[out=0,in=0,looseness=1.5] ([yshift=-0.2mm]#1#3.south east);}
+% shared block: boxes #2..#3 are applied twice with the same weights
+\newcommand{\archloop}[3]{%
+  \draw[archloop] ([xshift=0.75cm]#1#3.south east) -- ([xshift=0.75cm]#1#2.north east)
+    node[midway, right=1pt, font=\tiny\bfseries, color=accent, align=left] {$\times 2$\\shared};}
+\newcommand{\arch}[2][0.78]{\adjustbox{max width=\linewidth, max totalheight=#1\textheight}{\begin{tikzpicture}#2\end{tikzpicture}}}
+
+\newcommand{\listOFI}{inp/{LOB window, 10 levels}/{$100{\times}40$},
+  pool/{CKS OFI increment per level}/{$99{\times}10$}, pool/{window sums, 7 lengths (1--99)}/{70},
+  norm/{divide by average depth}/{70}, norm/{z-score (days 1--7)}/{70}, fc/{logistic regression, 3}/{3}}
+\newcommand{\listMLP}{inp/{input}/{$100{\times}40$}, pool/{flatten}/{4000},
+  fc/{fc, 256, BN, ReLU, dropout 0.2}/{256}, fc/{fc, 128, BN, ReLU, dropout 0.2}/{128}, fc/{fc, 3}/{3}}
+\newcommand{\listCNN}{inp/{input}/{$100{\times}40$},
+  conv/{$1{\times}2$ conv, 32, stride 2}/{$100{\times}20$}, conv/{$4{\times}1$ conv, 32 \,($\times 2$)}/{$94{\times}20$},
+  conv/{$1{\times}2$ conv, 32, stride 2}/{$94{\times}10$}, conv/{$4{\times}1$ conv, 32 \,($\times 2$)}/{$88{\times}10$},
+  conv/{$1{\times}10$ conv, 32}/{$88{\times}1$}, conv/{$4{\times}1$ conv, 32 \,($\times 2$)}/{$82{\times}1$},
+  conv/{inception: $3{\times}1$, $5{\times}1$, pool; 64 each}/{82, 192 ch}, conv/{$3{\times}1$ conv, 64, dilation 1}/{82, 64 ch},
+  conv/{$3{\times}1$ conv, 64, dilation 2}/{}, conv/{$3{\times}1$ conv, 64, dilation 4}/{82, 64 ch},
+  pool/{[last step, time mean]}/{128}, fc/{fc, 3}/{3}}
+\newcommand{\listDeep}{inp/{input}/{$100{\times}40$},
+  conv/{$1{\times}2$ conv, 32, stride 2}/{$100{\times}20$}, conv/{$4{\times}1$ conv, 32 \,($\times 2$)}/{$94{\times}20$},
+  conv/{$1{\times}2$ conv, 32, stride 2}/{$94{\times}10$}, conv/{$4{\times}1$ conv, 32 \,($\times 2$)}/{$88{\times}10$},
+  conv/{$1{\times}10$ conv, 32}/{$88{\times}1$}, conv/{$4{\times}1$ conv, 32 \,($\times 2$)}/{$82{\times}1$},
+  conv/{inception: $3{\times}1$, $5{\times}1$, pool; 64 each}/{82, 192 ch}, seq/{LSTM, 64}/{64}, fc/{fc, 3}/{3}}
+\newcommand{\listTuned}{inp/{input + changes $\Delta x$}/{$100{\times}80$},
+  conv/{causal conv $k{=}2$, 32, dilation 1}/{$100{\times}32$}, conv/{causal conv $k{=}2$, 32, dilation 2}/{},
+  conv/{causal conv $k{=}2$, 32, dilation 4}/{}, conv/{causal conv $k{=}2$, 32, dilation 8}/{},
+  conv/{causal conv $k{=}2$, 32, dilation 16}/{$100{\times}32$}, norm/{layer norm + position}/{$100{\times}33$},
+  fc/{fc, 64 (projection)}/{$100{\times}64$}, norm/{layer norm}/{}, seq/{masked self-attention, 4 heads}/{},
+  norm/{layer norm}/{}, fc/{MLP $64{\to}256{\to}64$}/{}, norm/{layer norm}/{$100{\times}64$},
+  pool/{[last step, time mean]}/{128}, fc/{fc, 64, ReLU, dropout 0.1}/{64}, fc/{fc, 3}/{3}}
+

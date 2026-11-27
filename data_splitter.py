@@ -151,21 +151,28 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-root", type=Path, default=DEFAULT_INPUT_ROOT,
                         help="Folder containing daily Train/Test FI-2010 files")
-    parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT,
-                        help="Destination root for per-stock text files")
+    parser.add_argument("--output-root", type=Path, default=None,
+                        help="Destination root for per-stock text files (default: IndividualBenchmarkDatasets, "
+                             "or IndividualBenchmarkDatasetsComplete with --model-layout)")
     parser.add_argument("--no-overwrite", action="store_true",
                         help="Fail if any target stock file already exists")
+    parser.add_argument("--model-layout", action="store_true",
+                        help="Write the layout read by models/*.py: IndividualBenchmarkDatasetsComplete/<variant>/"
+                             "Training/Day 0 (day 1) and Testing/Day 0..8 (days 2-10), as in the release's CF folds")
     args = parser.parse_args()
 
+    default_root = REPO_ROOT / "IndividualBenchmarkDatasetsComplete" if args.model_layout else DEFAULT_OUTPUT_ROOT
     input_root = args.input_root.expanduser().resolve()
-    output_root = args.output_root.expanduser().resolve()
+    output_root = (args.output_root or default_root).expanduser().resolve()
     print(f"Input:  {input_root}")
     print(f"Output: {output_root}")
 
     files = identify_daily_files(input_root)
     count = 0
     for variant, split_name, day, path in files:
-        destination = output_root / variant / split_name / f"Day {day}"
+        # --model-layout numbers folders like the release: Train_CF_1 -> Training/Day 0, Test_CF_k -> Testing/Day k-1
+        folder_day = (day - 1 if split_name == "Training" else day - 2) if args.model_layout else day
+        destination = output_root / variant / split_name / f"Day {folder_day}"
         split_file(path, destination, overwrite=not args.no_overwrite)
         count += 1
 

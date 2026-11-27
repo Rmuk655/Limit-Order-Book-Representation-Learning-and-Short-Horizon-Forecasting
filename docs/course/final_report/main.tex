@@ -63,9 +63,12 @@ mid-price move, and does what a model learns carry over to stocks it has not
 seen? We study this on FI-2010 (five Nasdaq Helsinki stocks, ten trading days
 in June 2010), training on days 1--7, selecting on day 8 and testing on days
 9--10 with three seeds. We compare a no-learning last-move rule, order-flow
-features with logistic regression, an MLP, our own CNN, DeepLOB and TransLOB.
-The CNN and DeepLOB tie (test macro-F1 0.70 at 10 events, 0.75 at 100 events)
-and beat the MLP by about 0.17. Five book levels and 10--20 snapshots of
+features with logistic regression, an MLP, our own CNN, DeepLOB and TransLOB
+(paper settings and a tuned variant). The CNN and DeepLOB tie (test macro-F1
+0.70 at 10 events, 0.75 at 100 events) and beat the MLP by about 0.17; the
+tuned TransLOB is best at every horizon (0.79 at 10 events, 0.86 at 50), and
+order-flow regression with short windows comes within 0.04 of the CNN.
+For the convolutional models, five book levels and 10--20 snapshots of
 history capture most of the signal. Models trained on four stocks transfer to
 unseen stocks once each stock is normalised with its own statistics. The main
 qualification: the released 10-event label overlaps the input window, so the
@@ -84,5 +87,7 @@ falls to 0.44.\par
 \addcontentsline{toc}{section}{References}
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\input{appendix}
 
 \end{document}

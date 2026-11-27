@@ -1,0 +1,68 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\input{defs}
+% Paper TransLOB (Wallbridge 2020) next to the tuned TransLOB. Changed layers have an orange outline; the
+% numbered tags match the changes listed in the report (1 first differences, 2 pooled head, 3 width,
+% 4 pre-norm, 5 training recipe). Paper model: src/lobrl/translob.py; tuned: src/lobrl/translob_tuned.py.
+\definecolor{chgcol}{HTML}{C8590A}
+\tikzset{L/.append style={minimum width=5.7cm}}   % room for the change tags
+\tikzset{
+  chg/.style={draw=chgcol, line width=1.1pt, rounded corners=1.2pt},
+  tag/.style={circle, fill=chgcol, text=white, font=\tiny\bfseries, inner sep=0pt, minimum size=3.1mm},
+  recipe/.style={draw=black!45, line width=0.35pt, rounded corners=1.2pt, fill=black!3, text width=5.9cm,
+                 font=\scriptsize, align=left, inner sep=3pt, anchor=north},
+}
+% \marktag{node}{number}: number tag inside the right end of a box
+\newcommand{\marktag}[2]{\node[tag] at ([xshift=-2.2mm]#1.east) {#2};}
+% \markchg{node}: orange outline around a changed box
+\newcommand{\markchg}[1]{\draw[chg] (#1.south west) rectangle (#1.north east);}
+
+\newcommand{\listPaper}{inp/{input}/{$100{\times}40$},
+  conv/{causal conv $k{=}2$, 14, dilation 1}/{$100{\times}14$}, conv/{causal conv $k{=}2$, 14, dilation 2}/{},
+  conv/{causal conv $k{=}2$, 14, dilation 4}/{}, conv/{causal conv $k{=}2$, 14, dilation 8}/{},
+  conv/{causal conv $k{=}2$, 14, dilation 16}/{$100{\times}14$}, norm/{layer norm + position}/{$100{\times}15$},
+  seq/{masked self-attention, 3 heads}/{}, norm/{add \& layer norm}/{},
+  fc/{MLP $15{\to}60{\to}15$}/{}, norm/{add \& layer norm}/{$100{\times}15$},
+  pool/{flatten}/{1500}, fc/{fc, 64, ReLU (L2), dropout 0.1}/{64}, fc/{fc, 3}/{3}}
+
+\begin{document}
+\begin{tikzpicture}
+% ---------------- paper TransLOB (left)
+\archcol{p}{0}{TransLOB (paper)}{\listPaper}
+\draw[archskip] ([yshift=0.9mm]p8.north east) to[out=0,in=0,looseness=1.5] (p9.east);
+\draw[archskip] ([yshift=0.9mm]p10.north east) to[out=0,in=0,looseness=1.5] (p11.east);
+\archloop{p}{8}{11}
+\marktag{p1}{1}
+\foreach \i in {2,...,6} {\marktag{p\i}{3}}
+\marktag{p8}{3}
+\marktag{p9}{4}\marktag{p11}{4}
+\marktag{p12}{2}
+\node[recipe] (pr) at (0,{-0.56*14-0.55}) {%
+  \textbf{Training:} Adam, lr $10^{-4}$, batch 32, L2 0.01 on the fc-64 layer, up to 150 epochs\\[2pt]
+  \textbf{Parameters: 101,940}\\
+  conv + norm 2,786\; $\cdot$\; transformer 2,895\; $\cdot$\; head 96,259 (94\%)};
+
+% ---------------- tuned TransLOB (right)
+\archcol{u}{9.0}{TransLOB (tuned)}{\listTuned}
+\archskip{u}{9}{10}\archskip{u}{11}{12}\archloop{u}{9}{12}
+\markchg{u1}\marktag{u1}{1}
+\foreach \i in {2,...,6} {\markchg{u\i}\marktag{u\i}{3}}
+\markchg{u8}\marktag{u8}{3}
+\markchg{u10}\marktag{u10}{3}
+\markchg{u12}\marktag{u12}{3}
+\markchg{u9}\marktag{u9}{4}\markchg{u11}\marktag{u11}{4}\markchg{u13}\marktag{u13}{4}
+\markchg{u14}\marktag{u14}{2}
+\node[recipe] (ur) at (9.0,{-0.56*16-0.55}) {%
+  \textbf{Training:} AdamW, lr $10^{-3}$ with 1-epoch warm-up and cosine decay, weight decay 0.01, batch 256,
+  gradient clip 1, up to 30 epochs\\[2pt]
+  \textbf{Parameters: 74,275}\\
+  conv + norm 13,536\; $\cdot$\; transformer 52,288\; $\cdot$\; head 8,451 (11\%)};
+\draw[chg] (ur.south west) rectangle (ur.north east);
+\node[tag] at ([xshift=-2.2mm,yshift=-2.2mm]ur.north east) {5};
+\end{tikzpicture}
+\end{document}

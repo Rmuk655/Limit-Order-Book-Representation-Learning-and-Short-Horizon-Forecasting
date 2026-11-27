@@ -186,7 +186,8 @@ rows, while the move out of row $t$ matches in only 64.9\%. The first row of
 every stock-day is labelled flat in all five columns, as if the label needed
 row $t-1$. So at short horizons the label partly describes the last step of
 the input. When labels are shifted forward by one row, the last-move rule falls
-from macro-F1 0.80 to 0.49 at $h=10$ and OFI regression from 0.43 to 0.34; at
+from macro-F1 0.80 to 0.49 at $h=10$ and the long-window OFI regression from
+0.43 to 0.34; at
 $h\ge50$ the shift changes little. We do not know why the release is aligned
 this way and report it as a discrepancy with the stated definition.
 
@@ -224,21 +225,32 @@ RQ3 variant.
 Model & Representation & What it isolates & Params\\
 \midrule
 Last-move rule & sign of $m_t-m_{t-1}$ & label persistence & 0\\
-OFI + LR & rolling OFI, spread, depth imbalance & hand-crafted microstructure & 108\\
+OFI + LR, long & OFI (10--100 rows), spread, imbalance & hand-crafted microstructure & 108\\
+OFI + LR, short & depth-scaled OFI (1--99 rows) & recent order flow & 213\\
 MLP & flattened $100\times40$ window & no spatial or temporal prior & 1.06\,M\\
 CNN (ours) & window as level $\times$ time image & convolution without recurrence & 140\,k\\
 DeepLOB & CNN + Inception + LSTM & recurrence on top of the CNN & 144\,k\\
 TransLOB & dilated conv + transformer & self-attention over time & 102\,k\\
+TransLOB, tuned & modified TransLOB (see text) & attention, tuned recipe & 74\,k\\
 \bottomrule
 \end{tabular}
 \caption{Compared methods at $L=10$, $T=100$.}\label{tab:models}
 \end{table}
 
+Figure~\ref{fig:arch} shows the layer-by-layer architecture of the
+short-window OFI + LR, the MLP, the CNN, DeepLOB and the tuned TransLOB.
+
 \paragraph{Baselines.} The last-move rule has no parameters and reads only
-the last two rows of the window. OFI + LR uses rolling OFI per level over 10,
-50 and 100 events, the spread, the micro-price offset and depth imbalance over
-1, 5 and 10 levels, with a scaler and a multinomial logistic regression (L2,
-$C=1$, balanced class weights, lbfgs) fitted on days 1--7.
+the last two rows of the window. We fit two OFI + LR variants, both with a
+training-day scaler and a multinomial logistic regression (L2, balanced class
+weights, lbfgs) fitted on days 1--7. The \emph{long-window} variant uses
+rolling OFI per level summed over the last 10, 50 and 100 snapshots, the
+spread, the micro-price offset and depth imbalance over 1, 5 and 10 levels,
+with $C=1$. The \emph{short-window} variant uses the multi-level
+OFI~\citep{cont2014ofi} of each of the ten levels summed over the last 1, 2,
+5, 10, 20, 50 and 99 snapshots and divided by the average depth over the
+window (70 features), with $C$ chosen by day-8 macro-F1. The two differ mainly
+in whether the most recent flow (windows of 1--5 snapshots) is visible.
 
 \paragraph{MLP.} Two hidden layers (256 and 128) with BatchNorm, ReLU and
 dropout 0.2, chosen from nine candidate configurations by day-8 macro-F1.
@@ -258,28 +270,71 @@ units, no dropout.
 \paragraph{TransLOB.} Five dilated causal convolutions (kernel 2, dilation
 1--16, 14 channels), layer normalisation, a positional channel and two
 weight-shared transformer blocks with three heads, trained with the paper's
-settings. A tuned variant (first differences as extra input, 32 channels,
-$d=64$, four heads, pre-norm, AdamW with lr $10^{-3}$ and a cosine schedule)
-was trained for one seed only.
+settings. The tuned variant adds the first differences $x_t-x_{t-1}$ as extra
+input, uses 32 convolution channels, $d=64$, four heads and pre-norm blocks,
+and replaces the flattening head with the last step and the time mean of the
+transformer output. Its configuration was picked by short screening runs
+(8 epochs, seed 0, $h=10$ and 50) ranked on day-8 macro-F1 only; it was then
+trained with the same three seeds as the other models.
+
+\begin{figure}[p]
+\centering
+\begin{minipage}[b]{0.44\linewidth}
+\centering
+\begin{subfigure}{\linewidth}\centering
+\includegraphics[scale=1.0]{arch_ofi.pdf}
+\caption{OFI + LR (short-window CKS features)}\label{fig:arch-ofi}
+\end{subfigure}\\[8pt]
+\begin{subfigure}{\linewidth}\centering
+\includegraphics[scale=1.0]{arch_mlp.pdf}
+\caption{MLP}\label{fig:arch-mlp}
+\end{subfigure}
+\end{minipage}\hfill
+\begin{subfigure}[b]{0.48\linewidth}\centering
+\includegraphics[scale=1.0]{arch_cnn.pdf}
+\caption{CNN (our design)}\label{fig:arch-cnn}
+\end{subfigure}
+
+\bigskip
+\begin{subfigure}[b]{0.44\linewidth}\centering
+\includegraphics[scale=1.0]{arch_deeplob.pdf}
+\caption{DeepLOB}\label{fig:arch-deeplob}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.52\linewidth}\centering
+\includegraphics[scale=1.0]{arch_translob.pdf}
+\caption{TransLOB (tuned)}\label{fig:arch-translob}
+\end{subfigure}
+\caption{Architectures of the compared models at $L=10$, $T=100$, one box
+per layer, read top to bottom. The numbers on the left are each layer's
+output size (time steps $\times$ features, or features only). Colours mark
+the layer type: input (white), convolution (purple), pooling or feature
+computation (yellow), recurrence or attention (green), normalisation (grey)
+and fully connected (pink). ``($\times2$)'' marks two identical layers in
+sequence. In the tuned TransLOB the curved arrows are residual connections and
+the blue bar marks the transformer block, which is applied twice with shared
+weights.}\label{fig:arch}
+\end{figure}
 
 \begin{table}[htbp]
 \centering\small
-\begin{tabular}{@{}lllll@{}}
+\begin{tabular}{@{}llllll@{}}
 \toprule
-& MLP & CNN & DeepLOB & TransLOB (paper)\\
+& MLP & CNN & DeepLOB & TransLOB (paper) & TransLOB (tuned)\\
 \midrule
-Optimiser & AdamW & Adam & Adam & Adam\\
-Learning rate & $10^{-4}$ & $10^{-4}$ & $10^{-4}$ & $10^{-4}$\\
-Weight decay / L2 & $10^{-4}$ & -- & -- & 0.01\\
-Batch size & 256 & 64 & 64 & 32\\
-Max epochs, patience & 50, 8 & 50, 8 & 20, 5 & 150, 20\\
-Dropout & 0.2 & -- & -- & 0.1\\
-Seeds & 0, 1, 2 & 0, 1, 2 & 0, 1, 2 & 0, 1, 2\\
+Optimiser & AdamW & Adam & Adam & Adam & AdamW\\
+Learning rate & $10^{-4}$ & $10^{-4}$ & $10^{-4}$ & $10^{-4}$ & $10^{-3}$, warm-up + cosine\\
+Weight decay / L2 & $10^{-4}$ & -- & -- & 0.01 & 0.01\\
+Batch size & 256 & 64 & 64 & 32 & 256\\
+Max epochs, patience & 50, 8 & 50, 8 & 20, 5 & 150, 20 & 30, 8\\
+Dropout & 0.2 & -- & -- & 0.1 & 0.1 (head)\\
+Seeds & 0, 1, 2 & 0, 1, 2 & 0, 1, 2 & 0, 1, 2 & 0, 1, 2\\
 \bottomrule
 \end{tabular}
 \caption{Training settings. Early stopping uses day-8 macro-F1 and restores
-the best weights. Apart from the nine-configuration MLP search, hyperparameters
-follow the original papers and were not tuned on the test days.}\label{tab:hparams}
+the best weights; the tuned TransLOB also clips gradients at norm 1. Apart from
+the nine-configuration MLP search and the TransLOB screening, both ranked on
+day 8, hyperparameters follow the original papers. None were tuned on the test
+days.}\label{tab:hparams}
 \end{table}
 
 \paragraph{Software and hardware.} Python, PyTorch, scikit-learn and
@@ -293,9 +348,107 @@ boundaries, four seeds). It gives macro-F1 0.707, 0.623 and 0.760 at
 $h=10,20,50$, below the published figures; the protocols differ, so this is
 a check that the implementation trains, not a reproduction claim.
 
+\subsubsection{From the paper TransLOB to the tuned TransLOB}\label{sec:translob-tuning}
+
+With the paper's settings, TransLOB trails DeepLOB at every horizon
+(Table~\ref{tab:main}). Figure~\ref{fig:translob-compare} sets our
+re-implementation of the paper model next to the tuned variant, layer by layer,
+and Table~\ref{tab:translob-steps} shows what each change contributed. There
+are five changes:
+\begin{enumerate}\itemsep0pt
+\item \emph{First-difference inputs.} The changes $x_t-x_{t-1}$ of the 40
+  book columns are appended to the input, giving $100\times80$.
+\item \emph{Pooled head.} The paper flattens the $100\times15$ transformer
+  output into 1{,}500 features before the 64-unit layer. That one layer holds
+  96{,}259 of the model's 101{,}940 parameters (94\%), one weight per time step
+  and feature, while the transformer has only 2{,}895. We replace the flattening
+  with the last time step (which, through causal attention, has seen the whole
+  window) concatenated with the time mean, which gives 128 features.
+\item \emph{Width.} 32 convolution features, a projection to $d=64$, four
+  heads and a $64\to256\to64$ MLP, instead of 14 features, $d=15$ and three
+  heads. The transformer now holds 52{,}288 of 74{,}275 parameters.
+\item \emph{Pre-norm blocks} ($x+\mathrm{MHA}(\mathrm{LN}(x))$) with a final
+  layer norm, instead of the paper's post-norm blocks.
+\item \emph{Training recipe.} AdamW with learning rate $10^{-3}$, one epoch of
+  warm-up and cosine decay, weight decay 0.01 in place of the L2 penalty,
+  batch 256, gradient clipping at norm 1 and at most 30 epochs, instead of
+  Adam at $10^{-4}$ with batch 32.
+\end{enumerate}
+Every change was chosen in short screening runs (8 epochs, seed 0, $h=10$ and
+50), ranked on validation day 8 only (Appendix, Table~\ref{tab:translob-screen}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{arch_translob_compare.pdf}
+\caption{TransLOB with the paper's settings (left, our re-implementation of
+\citet{wallbridge2020translob}) and the tuned TransLOB (right). Orange
+outlines mark the layers that changed; the numbers give the change:
+1~first-difference inputs, 2~pooled [last step, time mean] head instead of
+flattening, 3~width, 4~pre-norm blocks, 5~training recipe. The numbers on the
+left are output sizes. The curved arrows are residual connections, and the
+blue bar marks the transformer block, which is applied twice with shared
+weights. The parameter counts are split into the convolutions with their
+layer norm, the transformer (including the projection) and the
+head.}\label{fig:translob-compare}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llccr@{}}
+\toprule
+& Step & Val $h{=}10$ & Val $h{=}50$ & Params\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Screening path: each row adds one change (8 epochs, seed 0, validation day 8)}}\\
+& Paper layers, pre-norm (4) and new recipe (5) & 0.474 & 0.544 & 101{,}970\\
+(2) & + pooled [last, mean] head & 0.612 \small(+0.138) & 0.645 \small(+0.101) & 7{,}890\\
+(1) & + first-difference inputs & 0.724 \small(+0.112) & 0.750 \small(+0.105) & 9{,}010\\
+(3) & + width (final model) & 0.733 \small(+0.009) & 0.773 \small(+0.023) & 74{,}275\\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{The same changes with the paper's flattening head}}\\
+(4) & post-norm $\to$ pre-norm & $-0.014$ & $+0.004$ & 101{,}970\\
+(1) & + first-difference inputs & $+0.044$ & $+0.019$ & 103{,}090\\
+(3) & + width & $-0.129$ & $-0.010$ & 473{,}123\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Fully trained, test macro-F1 & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
+\midrule
+TransLOB (paper) & 0.666 & 0.599 & 0.648 & 0.685 & 0.676\\
+TransLOB, tuned & 0.793 & 0.684 & 0.791 & 0.864 & 0.820\\
+Gain in macro-F1 & +0.127 & +0.085 & +0.143 & +0.179 & +0.144\\
+Gain in MCC & +0.173 & +0.113 & +0.197 & +0.255 & +0.218\\
+\bottomrule
+\end{tabular}
+\caption{Where the tuned TransLOB's gain comes from. Top: validation macro-F1
+of the screening runs (Appendix, Table~\ref{tab:translob-screen}), changes
+numbered as in Figure~\ref{fig:translob-compare}. Bottom: the fully trained
+models, three seeds, test days 9--10 (from Table~\ref{tab:main}).}\label{tab:translob-steps}
+\end{table}
+
+Most of the gain comes from two changes. The pooled head adds about 0.14
+validation macro-F1 at $h=10$ with a thirteenth of the parameters. With the
+flattening head most of the model's capacity sits in a position-specific
+linear read-out rather than in the attention layers. Width shows this
+directly: with the flattening head it inflates the model to 473k parameters
+and lowers the score, while after pooling it helps slightly. First-difference
+inputs add about another 0.11. Pre-norm blocks change little on their own
+($-0.014$ / $+0.004$). The recipe was not isolated. Under it the paper architecture scores 0.488 / 0.540 after
+8 epochs, below the fully trained paper model (0.668 / 0.697), so the screens
+do not show whether the recipe alone helps.
+
+One caveat applies to the first-difference inputs. They hand the model
+$x_t-x_{t-1}$, the quantity the last-move rule reads, so part of the gain at
+$h=10$ and $h=20$, where the released label overlaps the input window
+(Section~\ref{sec:audit}), may come from reading that overlap. The gain is
+largest at $h=50$ (+0.18), however, where the last-move rule scores only 0.465,
+so it is not explained by the overlap alone.
+
 \subsection{Experiments and metrics}
 
-\paragraph{Main comparison.} All six methods at $L=10$, $T=100$ and all five
+\paragraph{Main comparison.} All methods of Table~\ref{tab:models} at $L=10$, $T=100$ and all five
 horizons, same split and metric (Table~\ref{tab:main}).
 
 \paragraph{RQ1 ablations.} One factor at a time around the default ($h=10$):
@@ -313,7 +466,9 @@ the released DecPre files; the experiment is repeated with per-stock
 normalisation.
 (b) Train on one stock, test on all five. (c) FI-2010 to LOBSTER: freeze a
 DeepLOB encoder trained on FI-2010, fit a small MLP probe on LOBSTER and
-compare with the last-move rule on LOBSTER.
+compare with the last-move rule on LOBSTER. (d) LOSO at $h=10$ under the
+pooled protocol (training-only scaling, day-8 early stopping, three seeds per
+fold) for the CNN, DeepLOB and the tuned TransLOB.
 
 \paragraph{RQ3 robustness.} Weighted against plain cross-entropy; four
 normalisation schemes for the CNN; five class-prior settings through per-class
@@ -341,21 +496,22 @@ independent replicates or report row-level confidence intervals.
 & $h=10$ & $h=20$ & $h=30$ & $h=50$ & $h=100$\\
 \midrule
 Last-move rule & 0.795 / 0.716 & 0.684 / 0.583 & 0.572 / 0.455 & 0.465 / 0.332 & 0.355 / 0.210\\
-OFI + LR & 0.427 / 0.173 & 0.428 / 0.153 & 0.484 / 0.222 & 0.556 / 0.324 & 0.682 / 0.540\\
+OFI + LR, long windows & 0.427 / 0.173 & 0.428 / 0.153 & 0.484 / 0.222 & 0.556 / 0.324 & 0.682 / 0.540\\
+OFI + LR, short windows & 0.694 / 0.530 & 0.628 / 0.430 & 0.691 / 0.520 & 0.704 / 0.546 & 0.726 / 0.595\\
 MLP & 0.529 / 0.297 & 0.469 / 0.207 & 0.504 / 0.257 & 0.553 / 0.326 & 0.587 / 0.382\\
-CNN & \textbf{0.698} / \textbf{0.568} & \textbf{0.621} / \textbf{0.454} & \textbf{0.689} / \textbf{0.552} & \textbf{0.744} / \textbf{0.627} & \textbf{0.746} / \textbf{0.621}\\
-DeepLOB & \textbf{0.704} / \textbf{0.576} & \textbf{0.621} / \textbf{0.452} & \textbf{0.693} / \textbf{0.554} & \textbf{0.743} / \textbf{0.626} & \textbf{0.745} / \textbf{0.617}\\
-TransLOB & 0.666 / 0.516 & 0.599 / 0.417 & 0.648 / 0.488 & 0.685 / 0.539 & 0.676 / 0.512\\
-\midrule
-\textit{TransLOB tuned (1 seed)} & \textit{0.791 / 0.686} & \textit{0.688 / 0.535} & \textit{0.791 / 0.686} & \textit{0.863 / 0.792} & \textit{0.778 / 0.666}\\
+CNN & 0.698 / 0.568 & 0.621 / 0.454 & 0.689 / 0.552 & 0.744 / 0.627 & 0.746 / 0.621\\
+DeepLOB & 0.704 / 0.576 & 0.621 / 0.452 & 0.693 / 0.554 & 0.743 / 0.626 & 0.745 / 0.617\\
+TransLOB (paper) & 0.666 / 0.516 & 0.599 / 0.417 & 0.648 / 0.488 & 0.685 / 0.539 & 0.676 / 0.512\\
+TransLOB, tuned & \textbf{0.793} / \textbf{0.689} & \textbf{0.684} / \textbf{0.530} & \textbf{0.791} / \textbf{0.685} & \textbf{0.864} / \textbf{0.794} & \textbf{0.820} / \textbf{0.730}\\
 \bottomrule
 \end{tabular}
 \caption{Test macro-F1 / MCC (higher is better) on days 9--10 (the 84{,}109 test rows minus, in each stock-day, the rows
 without a full input window or a label), $L=10$, $T=100$. Learned models: mean
-of three seeds (seed std 0.001--0.013 macro-F1). CNN and TransLOB rows pool
-days 9 and 10; the RQ1 and RQ3 text averages the two days, so the CNN reads
-0.697 there at $h=10$. Bold: best learned model per
-column; values within one std are both bold.}\label{tab:main}
+of three seeds (seed std 0.001--0.013 macro-F1, except the tuned TransLOB at
+$h=100$: 0.055, seeds 0.801, 0.778, 0.881). OFI + LR is deterministic. CNN,
+TransLOB and short-window OFI rows pool days 9 and 10; the RQ1 and RQ3 text
+averages the two days, so the CNN reads 0.697 there at $h=10$. Bold: best
+learned model per column.}\label{tab:main}
 \end{table}
 
 Table~\ref{tab:main} and Figure~\ref{fig:horizon} give the main comparison.
@@ -365,30 +521,122 @@ horizon is 0.006 macro-F1, inside one seed standard deviation. Replacing the
 LSTM with three dilated convolutions costs nothing, so DeepLOB's performance
 does not come from its recurrence.
 
-\emph{The last-move rule beats every three-seed model at $h=10$ and $h=20$}
-(0.795 against 0.704 at $h=10$). This follows from the label audit: at short
-horizons the label partly encodes the last input step. From $h=30$ on, the
-CNN and DeepLOB are ahead by 0.12 to 0.39 macro-F1.
+\emph{No model beats the last-move rule at $h=10$ and $h=20$.} The tuned
+TransLOB ties it (0.793 against 0.795 at $h=10$, 0.684 against 0.684 at
+$h=20$); every other model is 0.09 to 0.37 below at $h=10$. This follows from
+the label audit: at short horizons the label partly encodes the last input
+step. From $h=30$ on, the CNN and DeepLOB are ahead of the rule by 0.12 to
+0.39 macro-F1.
 
-\emph{OFI with a linear model is weak at short horizons but close at
-$h=100$} (0.682 against 0.746). Hand-crafted flow features become competitive
-once the target averages over a longer future.
+\emph{The tuned TransLOB is the best learned model at every horizon}, 0.06 to
+0.12 macro-F1 above DeepLOB (three seeds; seed std at most 0.005 except at
+$h=100$). Its configuration was chosen on validation day 8 only, so the gain
+is not test-set tuning. Its seeds agree closely except at $h=100$, where one
+seed reaches 0.881 and the others 0.78--0.80. One of its changes, the
+first-difference input, hands the model $x_t-x_{t-1}$ directly, which is what
+the last-move rule reads; at $h=10$ and $h=20$ its score equals that rule's,
+so part of its short-horizon lead over the CNN and DeepLOB may come from
+reading the label overlap more efficiently. TransLOB with the paper's settings
+trails DeepLOB by 0.02 to 0.07.
 
-\emph{The MLP is 0.17 below the convolutional models at $h=10$} and below OFI
-at $h=100$. TransLOB with the paper's settings trails DeepLOB by 0.02 to 0.07.
-The tuned TransLOB is the highest row, but with one seed and a clear
-dependence on tuning we do not count it as a finding.
+\emph{How strong OFI + LR is depends on its windows.} With long windows only
+(10 to 100 snapshots) it is weak at short horizons (0.427 at $h=10$) and close
+to the deep models only at $h=100$ (0.682 against 0.746). With windows down to
+one snapshot, the 213-parameter linear model reaches 0.694 at $h=10$ and ties
+the CNN and DeepLOB on macro-F1 up to $h=30$ (0.628 and 0.691 at $h=20$ and
+30), then falls 0.02 to 0.04 behind at $h=50$ and 100. On MCC it trails them
+at every horizon, by 0.02 to 0.08. Integrated Gradients puts 47\% of its
+attribution on the one-snapshot window, so like the last-move rule it draws
+much of its short-horizon skill from the most recent change.
+
+\emph{The MLP is 0.17 below the convolutional models at $h=10$} and below
+both OFI variants at $h=100$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\linewidth]{model_comparison.png}
 \caption{Test macro-F1 (y-axis) against prediction horizon in events
 (x-axis). Learned models are means over three seeds; TransLOB uses the paper's
-settings. The CNN and DeepLOB curves overlap almost everywhere; the dip at
+settings (the tuned TransLOB and both OFI variants are in
+Table~\ref{tab:main}). The CNN and DeepLOB curves overlap almost everywhere; the dip at
 $h=20$ appears in every learned model.}\label{fig:horizon}
 \end{figure}
 
+\paragraph{Per-model analysis figures.} Figures~\ref{fig:scorecard}--\ref{fig:differences},
+\ref{fig:depth-all}--\ref{fig:ig-all}, \ref{fig:loso-all}--\ref{fig:transfer-costs},
+\ref{fig:imbalance} and~\ref{fig:normalisation}, and those in
+Appendix~\ref{app:extra}, come from our per-model analysis scripts.
+They score every model from its saved test predictions on days 9 and 10
+pooled, with training-only scaling for all neural models. The CNN and DeepLOB
+values there therefore differ from Table~\ref{tab:main}, which uses other run
+sets, by at most 0.005 macro-F1. In these figures \emph{TransLOB} is the tuned
+TransLOB and \emph{CKS OFI + LR} is the short-window OFI + LR. \emph{CKS+OBI +
+LR} adds the order-book (queue) imbalance of each level over the same windows
+(423 parameters), and \emph{OBI + LR} uses that imbalance alone. Depth,
+history, normalisation and plain-loss runs of TransLOB, DeepLOB and the CNN
+are single-seed; the MLP has three seeds everywhere.
+
 \subsection{RQ1: depth, history and what the models read}
+
+\paragraph{Every metric, stock and day.} Figure~\ref{fig:scorecard} gives all
+seven metrics at the default setting. ROC-AUC orders the models as macro-F1
+does. Directional AUC (up against down only) does not: both CKS-based OFI
+models (0.940 and 0.943) beat the CNN and DeepLOB (0.877 and 0.878) and trail
+only the tuned TransLOB (0.955). The linear flow model separates up from down
+well; where it loses macro-F1 is the flat class. The confusion matrices
+(Figure~\ref{fig:confusion}) show the same: the CNN and DeepLOB call an up move
+down (or the reverse) 12--13\% of the time, the OFI models and the tuned
+TransLOB 4--5\%. The last-move rule almost never makes that error (1\%) but
+calls 40\% of real moves flat. Per stock (Figure~\ref{fig:per-stock}), stock~1
+is the hard case for the CNN and DeepLOB (macro-F1 about 0.50, against
+0.74--0.76 on stocks 2--4), while the tuned TransLOB reaches 0.74 there. Test
+days 9 and 10 agree to within 0.008 macro-F1 for every model except OBI + LR
+(Figure~\ref{fig:per-day}).
+Figure~\ref{fig:differences} pairs the models stock by stock. The tuned
+TransLOB beats every other model on all five stocks. The CNN and DeepLOB are
+2.0--2.3 macro-F1 points below CKS+OBI + LR overall and win on only one or two
+stocks, but their MCC is the same ($\pm0.002$). With five test stocks the
+smallest possible Wilcoxon $p$ is 0.0625, so none of these differences is
+significant at 5\%. The stock-by-stock agreement is the stronger evidence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq1_scorecard.png}
+\caption{All metrics at the default setting ($h=10$, $L=10$, $T=100$), test
+days 9--10, mean $\pm$ std over three seeds (OFI deterministic). TransLOB is
+the tuned variant.}\label{fig:scorecard}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{rq1_confusion.png}
+\caption{Row-normalised test confusion matrices at the default setting, summed
+over seeds. Diagonal = recall of the class; the up/down corners are the
+costly errors.}\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq1_per_stock.png}
+\caption{Macro-F1 and MCC of the pooled models on each test stock (days
+9--10, mean over seeds).}\label{fig:per-stock}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{rq1_per_day.png}
+\caption{Macro-F1 and MCC on test day 9 against test day 10 at the default
+setting.}\label{fig:per-day}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq1_differences.png}
+\caption{Paired differences between models at the default setting. Grey: one
+test stock; blue: all stocks together. ``wins'' counts stocks on which the
+first model is ahead; $p$ is a Wilcoxon signed-rank test over the five
+stocks.}\label{fig:differences}
+\end{figure}
 
 \begin{table}[htbp]
 \centering\small
@@ -410,11 +658,15 @@ with diminishing returns: $L=1\to3$ adds about 0.07 macro-F1 and $L=5\to10$
 about 0.02 (Table~\ref{tab:rq1}, Figure~\ref{fig:rq1}a). Two different
 architectures give the same curve. The MLP gets worse with more levels: it has
 no weight sharing across levels, so each new level adds 400 inputs and little
-signal, and it overfits.
+signal, and it overfits. The tuned TransLOB does not need depth at all (single
+seed, pooled days): 0.807 at $L=1$, 0.808 at $L=2$ and 0.794 at $L=10$, so
+for this model the best quotes alone carry the signal at $h=10$.
 
 \paragraph{History.} Beyond 10 to 20 snapshots, extra history adds nothing
 measurable at $h=10$ (Figure~\ref{fig:rq1}b). A single snapshot ($T=1$) is
-close to chance for the CNN, so some time context is needed, but little.
+close to chance for the CNN, so some time context is needed, but little. The
+tuned TransLOB is flat as well: 0.791 at $T=10$ and 0.794 at $T=100$ (single
+seed).
 
 \begin{figure}[htbp]
 \centering
@@ -424,9 +676,40 @@ close to chance for the CNN, so some time context is needed, but little.
 \caption{RQ1 sweeps at $h=10$, mean and spread over seeds.}\label{fig:rq1}
 \end{figure}
 
+\paragraph{Sweeps for every model.} Figures~\ref{fig:depth-all}
+and~\ref{fig:history-all} repeat the sweeps for all models and all metrics.
+The short-window OFI model behaves like the convolutional models in depth
+but saturates earlier. It rises from 0.586 at $L=1$ to 0.694 at $L=5$ and
+gains nothing from levels 6--10, while the CNN and DeepLOB pass it only at
+$L=10$. In history it is flat (0.694 at every $T$ from 10 to 100). The tuned
+TransLOB is flat in both and the MLP gets worse in both. The last-move rule
+stays above every model on MCC; on macro-F1 only the tuned TransLOB at
+$L\le5$ passes it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq1_depth_sweep.png}
+\caption{Every metric against book depth $N$ (= $L$), $T=100$, $h=10$.
+TransLOB (tuned), DeepLOB and the CNN: seed 0; MLP: mean of three seeds with
+$\pm1$ std band; OFI deterministic. Dashed: last-move rule.}\label{fig:depth-all}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq1_history_sweep.png}
+\caption{Every metric against history $T$, $L=10$, $h=10$ (seeds as in
+Figure~\ref{fig:depth-all}).}\label{fig:history-all}
+\end{figure}
+
 \paragraph{Attributions.} Integrated Gradients on DeepLOB puts most of the
 attribution on the inner levels and the most recent events at all three
-horizons, which agrees with the sweeps. Occlusion on the CNN is sharper:
+horizons, which agrees with the sweeps. Figure~\ref{fig:ig-all} extends this
+to every model at $h=10$. The CNN and DeepLOB spread attribution over the
+levels (18--21\% on level 1, about 35\% on levels 6--10) and put 72\% of it on
+the last 10 snapshots. The tuned TransLOB puts 58\% on level 1 alone and about 80\%
+on the last 10 snapshots, which matches its flat depth sweep. The MLP spreads
+attribution over the whole window (28\% on the last 10 snapshots), and the OFI
+model puts 47\% on its one-snapshot window. Occlusion on the CNN is sharper:
 masking all volumes costs 29 to 43 macro-F1 points, masking all prices 5 to
 14. The model reads queue sizes far more than price levels, and the price share
 grows with the horizon. TransLOB's attention reaches further back as the
@@ -434,6 +717,15 @@ horizon grows: mean look-back rises from 23.9 events at $h=10$ to 35.0 at
 $h=100$, and the attention share on the last 10 events falls from 0.45 to
 0.26. These attributions describe what the models use, not what moves the
 market.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq1_integrated_gradients.png}
+\caption{Integrated Gradients at the default setting, test days. Left: share
+of the mean absolute attribution per book level. Right: cumulative share on
+the newest $t$ snapshots (for OFI + LR: on the OFI windows of the last $t$
+steps).}\label{fig:ig-all}
+\end{figure}
 
 \subsection{RQ2: transfer across instruments}
 
@@ -465,6 +757,82 @@ simple: without per-stock scaling the held-out stock's prices and volumes fall
 outside the range seen in training, and the model cannot tell. The MLP shows the same
 ordering under LOSO at $h=10$ (held-out stock 5 worst at 0.16, stock 1 next at 0.27).
 
+\paragraph{The tuned TransLOB transfers best.} Under LOSO at $h=10$ with the
+pooled protocol (training-only scaling, three seeds per fold, scored per
+held-out stock and averaged over days), the tuned TransLOB keeps 98\% of its
+seen-stock macro-F1 on an unseen stock (worst: stock 5, 94\%), against 87\%
+for DeepLOB and 88\% for the CNN (worst: stock 5, 48\% and 45\%). Its mean
+macro-F1 on held-out stocks is 0.748, against 0.586 for DeepLOB and 0.582 for
+the CNN. Even trained on a single stock (seed 0) it reaches 0.43 on the other
+stocks, where DeepLOB and the CNN stay near 0.23--0.24.
+
+\paragraph{LOSO for every model at $h=10$.} Figure~\ref{fig:loso-all}
+compares, for each stock, the LOSO models that saw it with the one that held
+it out. The failure is the same as at $h=100$: stock~5 drops from 0.636 to
+0.303 for DeepLOB, from 0.629 to 0.285 for the CNN and from 0.440 to 0.159
+for the MLP. The tuned TransLOB (0.812 to 0.764) and the OFI model (0.635 to
+0.574) lose much less. Stock~1 is low for the CNN and DeepLOB whether seen or
+not (0.43--0.48), so under this protocol it is hard rather than
+untransferable. The two models that hold up have inputs less tied to a
+stock's price and volume scale (depth-scaled OFI; first differences in the
+tuned TransLOB). That fits the scale-mismatch explanation, though we did not
+test it directly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{rq2_loso_per_stock.png}
+\caption{LOSO at $h=10$, training-only scaling: each stock scored by the
+LOSO models that trained on it (filled, mean of four) and by the one that held
+it out (hollow). TransLOB is the tuned variant; three seeds per fold for the
+neural models.}\label{fig:loso-all}
+\end{figure}
+
+\paragraph{Transfer matrices and the cost of an unseen stock.}
+Figures~\ref{fig:transfer-matrices} and~\ref{fig:conditions} give, for every
+model, the full train-stock $\times$ test-stock matrices and the four
+conditions averaged over test stocks: own stock only, one other stock, the
+other four (LOSO), and all five. The OFI model depends least on which stocks
+it saw. Trained on stock~1 alone it scores 0.66--0.71 on the others, and its
+own-stock, one-other, LOSO and pooled scores span only 0.669--0.717. Under
+training-only scaling, DeepLOB and the CNN trained on a single stock do not
+learn even their own stock (MCC 0.07 and 0.03). Under the DecPre protocol at
+$h=100$ above they did (0.547). The tuned TransLOB's single-stock transfer
+depends on the source: trained on stock~2 it scores 0.74--0.76 on stocks 3
+and 4; trained on stock~1, 0.29--0.35 everywhere else.
+Figure~\ref{fig:transfer-costs} tests these gaps stock by stock. At equal
+training data (four stocks), never having seen the test stock costs 1.7
+macro-F1 points for the tuned TransLOB (4/5 stocks), 1.9 for OFI (5/5), 6.8
+for the MLP and about 8 for DeepLOB and the CNN (4--5/5). The between-model
+differences in this cost are not significant with five stocks (all
+$p\ge0.19$), because they are driven by the single failing stock.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{rq2_transfer_matrices.png}
+\caption{Train on one set of stocks, test on each stock ($h=10$, test days
+9--10). Rows 1--5: trained on that stock only (outlined diagonal = seen);
+LOSO row: trained on the other four; pooled row: trained on all five.
+Single-stock runs are seed 0 for the neural models (MLP: three
+seeds).}\label{fig:transfer-matrices}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{rq2_conditions.png}
+\caption{Mean over the five test stocks for each training condition. Light:
+one training stock; dark: four or five; filled: test stock seen in training;
+hollow: not seen.}\label{fig:conditions}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq2_transfer_costs.png}
+\caption{Paired differences between training conditions per model (grey: one
+test stock; blue: mean) and, in the bottom block, one model's transfer cost
+minus another's. $p$: Wilcoxon signed-rank over the five stocks (smallest
+possible 0.0625).}\label{fig:transfer-costs}
+\end{figure}
+
 \paragraph{Single-stock training does not transfer.} DeepLOB trained on one
 stock scores 0.547 $\pm$ 0.021 on that stock and 0.238 $\pm$ 0.006 on the
 others ($h=100$, test days 8--10, four seeds). At $h=10$ the CNN gives
@@ -477,6 +845,24 @@ four are.
 trained on LOBSTER reaches macro-F1 0.308 $\pm$ 0.029 at $h=10$, below the
 last-move rule on the same data (0.378). FI-2010 features do not transfer
 zero-shot to US large caps in 2012, though one day per stock is a small test.
+Figure~\ref{fig:lobster} shows all LOBSTER variants (three seeds each). Used
+zero-shot on raw LOBSTER inputs, the FI-2010 DeepLOB scores 0.22--0.28.
+Rescaling the inputs to FI-2010's marginal distribution lifts this to
+0.30--0.35, about the level of the probe. At $h=50$ the probe's macro-F1
+($0.358\pm0.009$) edges above the last-move rule (0.340), but its MCC does not
+(0.070 against 0.079). On the all-past diagnostic label, the same zero-shot
+model reaches 0.49--0.62. What carries over to US data is the ability to read
+the move that has already happened, not a forecast of the next one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq2_lobster.png}
+\caption{FI-2010 $\to$ LOBSTER transfer (AAPL, AMZN, GOOG, INTC, MSFT, one
+day each), mean $\pm$ std over three seeds, macro-F1 and MCC averaged over
+tickers. ``Matched'': LOBSTER inputs rescaled to the FI-2010 marginals. Solid
+lines use the forward label; dotted: all-past diagnostic
+label.}\label{fig:lobster}
+\end{figure}
 
 \subsection{RQ3: robustness}
 
@@ -484,28 +870,74 @@ zero-shot to US large caps in 2012, though one day per stock is a small test.
 than one seed standard deviation in most cells: DeepLOB 0.704 against 0.708 at
 $h=10$ and 0.745 against 0.750 at $h=100$; CNN 0.697 against 0.694. Weighting
 lowers accuracy (DeepLOB at $L=1$: 0.696 against 0.747; MLP: 0.661 against
-0.728) without a consistent macro-F1 gain.
+0.728) without a consistent macro-F1 gain. Figure~\ref{fig:imbalance} shows
+where the trade happens. For every model, plain cross-entropy raises the
+recall of the flat class by 8--16 points and cuts up and down recall by 9--21
+points, while macro-F1 moves by about one point or less. Across the whole DeepLOB
+grid (Figure~\ref{fig:grid-loss}, three seeds per point), plain CE matches or
+beats the weighted loss on macro-F1 at every depth from $L=2$ (by up to 0.011
+at $L=5$). The weighted loss is ahead only at $L=1$ (0.581 against 0.569) and
+$T=20$ (0.709 against 0.703), and the two are within 0.005 at every horizon.
+Plain CE has 0.02--0.05 higher accuracy at every $h=10$ grid point, and the
+gap closes to 0.005 or less from $h=30$ on, where the classes are more
+balanced.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq3_imbalance.png}
+\caption{Class-weighted (dark) against plain (light) cross-entropy at the
+default setting: overall metrics and per-class recall (percent; MCC
+$\times100$). TransLOB (tuned), DeepLOB and the CNN: seed 0; MLP: three
+seeds.}\label{fig:imbalance}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq3_grid_loss.png}
+\caption{DeepLOB grid (released z-score inputs, three seeds per point, test
+days 9--10 pooled): class-weighted against plain cross-entropy across depth,
+history and horizon. Top: macro-F1; bottom: accuracy; bars: $\pm1$
+std.}\label{fig:grid-loss}
+\end{figure}
 
 \paragraph{Training class priors.} Changing each class's share in the loss
-through per-class weights (DeepLOB, one seed per setting, five epochs, on the
-all-past diagnostic label described below): natural, balanced, moderate and
-flat-rare mixes land between 0.772 and 0.799 macro-F1; a flat-dominant mix
-(90\% flat) drops to 0.695. Only an extreme prior matters.
+through per-class weights (DeepLOB, five epochs, on the all-past diagnostic
+label described below; four seeds per setting, one for the natural mix):
+balanced, moderate and flat-rare mixes reach $0.784\pm0.011$,
+$0.795\pm0.003$ and $0.793\pm0.005$ macro-F1 and the natural mix 0.792; a
+flat-dominant mix (90\% flat) drops to $0.699\pm0.017$. Only an extreme prior
+matters.
 
 \paragraph{Normalisation.} Within the pooled protocol the choice barely
 matters for the CNN: none 0.696, released min--max 0.696, training-only
 z-score 0.697, training-only global z-score 0.700 (single seeds except the
 z-score). For the MLP, released and training-only z-scores give 0.530 and
 0.529. Across stocks it is the most important choice we tested
-(Table~\ref{tab:loso}).
+(Table~\ref{tab:loso}). Figure~\ref{fig:normalisation} covers every model,
+measured against each model's training-only z-score default (single seeds).
+For the tuned TransLOB no option moves macro-F1 by more than 0.003. For
+DeepLOB the released z-score is slightly better (+0.007) and the released
+min--max worse ($-0.019$). The CNN shows the same min--max drop ($-0.016$) in
+this run set, against none in the run set quoted above, so differences of
+this size are within run-to-run variation. Removing depth scaling from the OFI
+features costs 0.025.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{rq3_normalisation.png}
+\caption{Effect of the normalisation choice at $h=10$ (dark: each model's
+default; brackets: change from it). Options other than the default are seed 0
+for the neural models; MLP: three seeds.}\label{fig:normalisation}
+\end{figure}
 
 \paragraph{Label construction.} Table~\ref{tab:qshift} shows DeepLOB on
 labels that differ only in where the 10-row interval sits. With the interval
 in the past the label is a function of the input, and the model reaches 0.79.
 With the interval entirely in the future, a true forecast, it reaches 0.44
-with MCC 0.16. Half past, half future gives 0.62, close to the level reported
-on the released labels. This uses one seed per condition, but the gaps are
-about 20 times the seed spread seen elsewhere.
+with MCC 0.17. Half past, half future gives 0.61, close to the level reported
+on the released labels. Each condition was run with four seeds; the gaps
+between conditions (0.17 to 0.18 macro-F1) are more than ten times the largest
+seed standard deviation (0.015).
 
 \begin{table}[htbp]
 \centering\small
@@ -513,17 +945,22 @@ about 20 times the seed spread seen elsewhere.
 \toprule
 Label interval & Macro-F1 & MCC & Accuracy\\
 \midrule
-all past ($q=10$, diagnostic only) & 0.788 & 0.681 & 0.787\\
-half past, half future ($q=5$) & 0.616 & 0.429 & 0.618\\
-all future ($q=0$, true forecast) & 0.436 & 0.162 & 0.438\\
+all past ($q=10$, diagnostic only) & $0.790\pm0.002$ & $0.684\pm0.003$ & $0.789\pm0.002$\\
+half past, half future ($q=5$) & $0.612\pm0.004$ & $0.426\pm0.006$ & $0.615\pm0.004$\\
+all future ($q=0$, true forecast) & $0.442\pm0.015$ & $0.166\pm0.020$ & $0.443\pm0.015$\\
 \bottomrule
 \end{tabular}
 \caption{DeepLOB on labels built from raw mid-prices over a 10-row interval,
-zero threshold, one seed, test days 9--10. Only the label position changes.}\label{tab:qshift}
+zero threshold, test days 9--10, mean $\pm$ std over four seeds. Only the
+label position changes.}\label{tab:qshift}
 \end{table}
 
 \paragraph{What this means for the comparison.} The ranking of learned models
-(CNN $\approx$ DeepLOB $>$ TransLOB $>$ MLP) is stable across every sweep, but
+(tuned TransLOB $>$ CNN $\approx$ DeepLOB $>$ TransLOB with paper settings
+$>$ MLP) is stable across every sweep. The tuned TransLOB stays ahead of the
+CNN and DeepLOB at every horizon and under plain cross-entropy and every
+normalisation we tried (those variants with one seed), while the CNN--DeepLOB
+gap changes sign in half of the settings. But
 the absolute short-horizon scores on FI-2010, ours and the literature's,
 include skill that comes from the label overlapping the input. Published
 FI-2010 scores should not be compared with ours, because both the split and
@@ -532,24 +969,32 @@ the effective label differ.
 \section{Conclusion and discussion}
 \label{sec:conclusion}
 
-\textbf{RQ1.} Depth helps up to about five levels, with diminishing returns
-after three; 10 to 20 snapshots of history are enough; the horizon changes
-results more than either. Volumes near the touch are what the models use.
-\textbf{RQ2.} Models pooled over four stocks transfer to unseen stocks once
-each stock is normalised with its own statistics (macro-F1 0.57--0.85 on
-held-out stocks). Single-stock models and FI-2010-to-LOBSTER transfer do not
-work. \textbf{RQ3.} Class weighting and within-stock normalisation move
+\textbf{RQ1.} For the convolutional models depth helps up to about five
+levels, with diminishing returns after three; the tuned TransLOB does as well
+with one level (single seed). 10 to 20 snapshots of history are enough; the
+horizon changes results more than either. Volumes near the touch are what the
+models use. \textbf{RQ2.} Models pooled over four stocks transfer to unseen
+stocks once each stock is normalised with its own statistics (macro-F1
+0.57--0.85 on held-out stocks); the tuned TransLOB transfers even with shared
+training-only scaling (98\% of its seen-stock score). Single-stock models and
+FI-2010-to-LOBSTER transfer do not work. \textbf{RQ3.} Class weighting and within-stock normalisation move
 macro-F1 by less than seed noise. Extreme class priors, cross-stock scaling
 and above all the label construction change the conclusions.
 
 The aspect that mattered most was the evaluation, not the architecture.
-Convolution over the book structure is the useful inductive bias: the CNN and
-DeepLOB agree on every sweep, while neither the LSTM nor attention with
-published settings adds to it. The strict protocol is what made the transfer
-failure diagnosable and the label overlap visible.
+Convolution over the book structure is a useful inductive bias, and the LSTM
+adds nothing to it: the CNN and DeepLOB agree on every sweep. Attention with
+the published settings adds nothing either. A tuned attention model is the
+strongest and most transferable model at every horizon. At $h=10$ and 20,
+though, it only matches the last-move rule, and its first-difference input
+exposes exactly what that rule reads. A 213-parameter linear model on recent
+order flow comes within 0.04 macro-F1 of the CNN and DeepLOB at every horizon.
+Much of the short-horizon skill on FI-2010 is therefore available without
+deep learning. The strict protocol is what made the transfer failure
+diagnosable and the label overlap visible.
 
 \paragraph{What the evidence does and does not establish.} On a strictly
-future label DeepLOB keeps a real but small signal (MCC 0.16). That residual
+future label DeepLOB keeps a real but small signal (MCC 0.17). That residual
 agrees with the microstructure view that queue sizes near the best quotes
 carry information about the next moves~\citep{cont2014ofi}, but it is an
 association measured on ten days of five stocks, not a causal mechanism. We
@@ -558,10 +1003,12 @@ a trading rule, a trader pays half the spread on entry and exit, and
 short-horizon mid-price moves are often smaller than the spread.
 
 \paragraph{Limitations.} No trading backtest, so no statement about profit
-after costs. The label-position and class-prior experiments use one seed per
-condition, and the class-prior runs use five epochs on the diagnostic label.
-The CNN depth points $L=1$--5, history points $T=10$--50 and normalisation
-variants, and the tuned TransLOB, are single-seed. FI-2010 covers five stocks over ten days in 2010, and the LOBSTER
+after costs. The class-prior runs use five epochs on the diagnostic label,
+and the natural-prior run has one seed. The CNN depth points $L=1$--5,
+history points $T=10$--50 and normalisation variants, and the tuned
+TransLOB's depth, history, normalisation and single-stock runs, are
+single-seed. The tuned TransLOB configuration was selected from a small
+screening on day 8, and its $h=100$ score varies by 0.10 across seeds. FI-2010 covers five stocks over ten days in 2010, and the LOBSTER
 test one day per stock. OFI is fitted with logistic regression only. Attention
 was compared descriptively, without a significance test.
 

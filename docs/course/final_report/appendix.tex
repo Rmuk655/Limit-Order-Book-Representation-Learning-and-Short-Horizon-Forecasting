@@ -1,0 +1,221 @@
+\appendix
+\section{Additional results}
+\label{app:extra}
+
+This appendix collects results that were run during the project but are not
+needed for the main argument. Unless stated otherwise the protocol is the one
+of Section~\ref{sec:methodology}: train on days 1--7, select on day 8, test on
+days 9--10. Model names in the figures follow the note on per-model analysis
+figures in Section~\ref{sec:results} (TransLOB = tuned TransLOB, CKS OFI + LR =
+short-window OFI + LR).
+
+\subsection{Every metric against the horizon}
+
+Figure~\ref{fig:horizon-all} extends Table~\ref{tab:main} to all seven
+metrics. The ordering of the models is the same for every metric except
+directional AUC. There the short-window OFI model sits above the CNN and
+DeepLOB at every horizon, and only the tuned TransLOB is above it. The
+last-move rule falls below the CNN, DeepLOB, the tuned TransLOB and the OFI
+model from $h=30$ on, and below the MLP from $h=50$ on.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq3_horizon_sweep.png}
+\caption{Every metric against the label horizon ($L=10$, $T=100$,
+class-weighted CE, training-only scaling). Learned models: mean of three seeds
+with $\pm1$ std band; OFI deterministic; grey dashed: last-move rule of each
+horizon.}\label{fig:horizon-all}
+\end{figure}
+
+\subsection{Do the comparisons survive every setting?}
+
+Figure~\ref{fig:robustness} recomputes each pairwise comparison under every
+horizon, the plain loss and every normalisation, with the number of stocks
+that agree. Three comparisons keep their sign in all eleven settings, on both
+macro-F1 and MCC:
+\begin{itemize}\itemsep0pt
+\item the tuned TransLOB above the CNN and above DeepLOB (by 6.6--12.6 macro-F1 points);
+\item the CNN above the MLP;
+\item the MLP below the short-window OFI model.
+\end{itemize}
+The DeepLOB--CNN gap changes sign in half of the settings and stays within one
+point except under plain CE (+2.0). The CNN and DeepLOB against the
+short-window OFI model change sign on macro-F1 (both at $h=20$ and under
+min--max scaling, DeepLOB also at $h=30$, the CNN also under plain CE), but
+they stay ahead on MCC in every setting (+0.016 to +0.089). The CNN, DeepLOB,
+the tuned TransLOB and the OFI model are behind the last-move rule at $h=10$
+and ahead of it from $h=30$ on.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rq3_robustness.png}
+\caption{Each comparison (columns, A $-$ B) under each setting (rows): gap on
+all stocks together and the number of test stocks on which A is ahead. Blue:
+A ahead; red: B ahead. Top: macro-F1 (points); bottom: MCC. Single-seed
+settings as in Section~\ref{sec:results}.}\label{fig:robustness}
+\end{figure}
+
+\subsection{Further label experiments}
+
+Table~\ref{tab:more-labels} lists three DeepLOB label experiments run with
+four seeds each (1234--1237) and not discussed in the main text.
+\begin{itemize}\itemsep0pt
+\item \emph{Released labels with released normalisation}, run through a
+separate script, reproduce the DeepLOB row of Table~\ref{tab:main} to within
+0.01 at every horizon.
+\item \emph{Gap forecasts} move the reference row of the label of
+Table~\ref{tab:qshift} 10 rows (100 events) past the end of the input. Every
+label interval then lies in the future, whatever $q$ is. Macro-F1 falls to
+0.39--0.42 (MCC 0.09--0.14), and $q$ matters little.
+\item \emph{Averaging window $k$} uses a target 50 rows (500 events) ahead,
+labelled by the mean mid-price over the $k$ rows ending there. It gives
+macro-F1 0.35--0.36 and MCC 0.02--0.05 for every $k$. Fifty rows ahead,
+DeepLOB has almost no signal.
+\end{itemize}
+Together with Table~\ref{tab:qshift}, these runs show that the skill falls
+quickly once the label no longer touches the input window.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Experiment & Setting & Macro-F1 & MCC & Accuracy\\
+\midrule
+Released labels, released & $h=10$ & $0.708\pm0.005$ & $0.581\pm0.008$ & $0.791\pm0.004$\\
+\quad normalisation & $h=20$ & $0.627\pm0.004$ & $0.458\pm0.006$ & $0.695\pm0.005$\\
+& $h=50$ & $0.745\pm0.005$ & $0.629\pm0.007$ & $0.761\pm0.005$\\
+& $h=100$ & $0.755\pm0.006$ & $0.632\pm0.009$ & $0.755\pm0.006$\\
+\midrule
+Gap forecast (reference 10 rows & $q=0$ & $0.389\pm0.010$ & $0.088\pm0.009$ & $0.389\pm0.008$\\
+\quad past the input; released & $q=5$ & $0.389\pm0.011$ & $0.094\pm0.017$ & $0.394\pm0.011$\\
+\quad normalisation) & $q=10$ & $0.419\pm0.010$ & $0.136\pm0.017$ & $0.421\pm0.011$\\
+\midrule
+Averaging window $k$ (target & $k=5$ & $0.355\pm0.006$ & $0.046\pm0.009$ & $0.413\pm0.011$\\
+\quad 50 rows ahead; training- & $k=10$ & $0.356\pm0.008$ & $0.044\pm0.017$ & $0.360\pm0.010$\\
+\quad only z-score) & $k=20$ & $0.349\pm0.010$ & $0.026\pm0.008$ & $0.374\pm0.021$\\
+& $k=50$ & $0.352\pm0.009$ & $0.023\pm0.012$ & $0.477\pm0.005$\\
+\bottomrule
+\end{tabular}
+\caption{Further DeepLOB label experiments, test days 9--10, mean $\pm$ std
+over four seeds.}\label{tab:more-labels}
+\end{table}
+
+\subsection{TransLOB screening}
+
+Table~\ref{tab:translob-screen} lists the short screening runs that selected
+the tuned TransLOB (8 epochs, seed 0, ranked on validation day 8 only; test
+scores, averaged over the two days, are shown for reference and were not used
+to choose). Two changes give most of the gain. Replacing the paper's
+flattening head ($T\times d\to64$, 96k weights) with the pooled
+[last step, time mean] head adds about 0.11 validation macro-F1 at a
+thirteenth of the parameters. First-difference inputs add about another 0.11.
+Pre-norm, dropout and a higher learning rate change little.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+Variant & Params & Val $h{=}10$ & Val $h{=}50$ & Test $h{=}10$ & Test $h{=}50$\\
+\midrule
+Paper TransLOB, fully trained (3 seeds) & 101{,}940 & 0.668 & 0.697 & 0.665 & 0.683\\
+Paper architecture, new recipe$^a$ & 101{,}940 & 0.488 & 0.540 & 0.481 & 0.528\\
+\quad + pre-norm blocks & 101{,}970 & 0.474 & 0.544 & 0.473 & 0.534\\
+\quad + pre-norm, dropout 0.1 & 101{,}970 & 0.465 & 0.551 & 0.456 & 0.540\\
+\quad + pre-norm, first differences & 103{,}090 & 0.518 & 0.563 & 0.511 & 0.545\\
+\quad + pre-norm, wider, flatten head & 473{,}123 & 0.345 & 0.534 & 0.332 & 0.523\\
+\quad + pre-norm, [last, mean] head & 7{,}890 & 0.612 & 0.645 & 0.603 & 0.623\\
+\quad + pre-norm, last-step head & 6{,}930 & 0.612 & 0.632 & 0.608 & 0.616\\
+{}[last, mean] head, lr $3\times10^{-3}$ & 7{,}890 & 0.621 & 0.661 & 0.615 & 0.646\\
+{}[last, mean] head, wider & 71{,}715 & 0.644 & 0.692 & 0.641 & 0.679\\
+{}[last, mean] head, first differences & 9{,}010 & 0.724 & 0.750 & 0.731 & 0.741\\
+\textbf{[last, mean] head, first differences, wider (final)} & 74{,}275 & \textbf{0.733} & \textbf{0.773} & 0.733 & 0.765\\
+\bottomrule
+\end{tabular}
+\caption{TransLOB screening, macro-F1. $^a$Batch 256, AdamW $10^{-3}$,
+warm-up and cosine decay, gradient clipping at 1. ``Wider'': 32 convolution
+features, $d=64$, four heads.}\label{tab:translob-screen}
+\end{table}
+
+\subsection{MLP configuration search}
+
+Table~\ref{tab:mlp-search} lists the nine MLP candidates behind the
+configuration of Table~\ref{tab:hparams} (default setting, seed 0, ranked by
+day-8 macro-F1 only). Early stopping, BatchNorm and the lower learning rate
+account for most of the 6.5-point gain over the starting notebook model;
+larger or deeper networks do not help.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Candidate & Day-8 macro-F1 (\%)\\
+\midrule
+Notebook MLP (128--64, Adam $10^{-3}$, 10 epochs, no early stopping) & 46.81\\
++ early stopping & 48.09\\
++ BatchNorm & 50.97\\
++ dropout 0.2 & 50.94\\
+256--128, dropout 0.2, weight decay $10^{-4}$ & 50.76\\
+\textbf{same, learning rate $10^{-4}$ (chosen)} & \textbf{53.36}\\
+512--256, dropout 0.3 & 53.04\\
+256--128, dropout 0.5, weight decay $10^{-3}$ & 52.94\\
+256--128--64, dropout 0.2 & 52.43\\
+\bottomrule
+\end{tabular}
+\caption{MLP configuration search, validation day 8.}\label{tab:mlp-search}
+\end{table}
+
+\subsection{CNN + TransLOB ensemble}
+
+We averaged the class probabilities of the CNN and the paper-setting TransLOB,
+$p=(1-w)\,p_{\text{CNN}}+w\,p_{\text{TransLOB}}$, over same-seed pairs, with
+$w=0.5$ or $w$ chosen on day 8 (0.30--0.40). Table~\ref{tab:ensemble} gives
+the results, averaged over the two test days. The ensemble gains 0.003--0.008
+macro-F1 over the CNN and ties DeepLOB at $h=10$ and $h=30$. With the tuned
+weight it edges ahead of DeepLOB at the other horizons by 0.004--0.005, inside
+the seed spread. It was
+not repeated with the tuned TransLOB.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$h$ & DeepLOB & CNN & TransLOB (paper) & Ensemble, $w=0.5$ & Ensemble, $w$ tuned\\
+\midrule
+10 & $0.704\pm0.008$ & $0.697\pm0.007$ & $0.665\pm0.010$ & $0.702\pm0.006$ & $0.704\pm0.007$\\
+20 & $0.621\pm0.004$ & $0.619\pm0.001$ & $0.598\pm0.004$ & $0.625\pm0.002$ & $0.626\pm0.001$\\
+30 & $0.693\pm0.004$ & $0.687\pm0.004$ & $0.646\pm0.001$ & $0.692\pm0.005$ & $0.694\pm0.004$\\
+50 & $0.743\pm0.002$ & $0.742\pm0.005$ & $0.683\pm0.004$ & $0.745\pm0.005$ & $0.748\pm0.005$\\
+100 & $0.745\pm0.006$ & $0.741\pm0.010$ & $0.672\pm0.013$ & $0.746\pm0.010$ & $0.749\pm0.009$\\
+\bottomrule
+\end{tabular}
+\caption{CNN + TransLOB ensemble, test macro-F1 (days 9 and 10 scored
+separately and averaged), mean $\pm$ std over three same-seed
+pairs.}\label{tab:ensemble}
+\end{table}
+
+\subsection{Model size and inference latency}
+
+Table~\ref{tab:latency} gives the parameter count and the single-window
+inference time of each neural model. Latency is the median of 200 forward
+passes on one $100\times40$ window (batch 1, after 20 warm-up passes) on an
+RTX 4050 laptop GPU. All models answer in 0.5--3 ms per window. The
+short-window OFI model has 213 parameters and needs about 9~\textmu s per
+sample to compute its features and 0.7~\textmu s for the regression.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & Parameters & Latency (ms)\\
+\midrule
+MLP & 1{,}058{,}307 & 0.46\\
+CNN & 140{,}067 & 3.08\\
+DeepLOB & 143{,}907 & 2.48\\
+TransLOB (paper) & 101{,}940 & 2.26\\
+TransLOB (tuned) & 74{,}275 & 2.57\\
+\bottomrule
+\end{tabular}
+\caption{Parameters and single-window GPU latency (batch 1, median of 200
+passes).}\label{tab:latency}
+\end{table}

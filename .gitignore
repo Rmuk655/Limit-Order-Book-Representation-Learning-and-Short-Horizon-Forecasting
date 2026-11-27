@@ -18,6 +18,7 @@ data/published/
 !docs/papers/*.pdf
 !docs/course/report.pdf
 !docs/course/midterm_report.pdf
+!docs/course/final_report/assets/*.pdf
 
 # Model artifacts / logs
 checkpoints/

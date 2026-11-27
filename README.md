@@ -37,6 +37,18 @@ Multi-seed reruns (DeepLOB, leave-one-stock-out, LOBSTER transfer, RQ3 sweeps) a
 `run_seeds_extra.sh` and aggregated into mean ± std tables with `python scripts/aggregate_seeds.py`
 (output: `results/tables/seed_aggregate/`, see [results/README.md](results/README.md)).
 
+Final report figures and extra analyses (no training; run from the repository root):
+
+```bash
+python analysis/rq1_analysis.py --root final_results/results --out final_results/rq1_results   # likewise rq2/rq3
+python analysis/report_extra_figures.py      # copies/derives the report figures into docs/course/final_report/assets/
+python scripts/compare_cnn_translob.py       # CNN vs TransLOB (paper settings) across horizons -> results/tables/cnn_vs_translob.*
+python scripts/ensemble_cnn_translob.py      # CNN + TransLOB probability ensemble -> results/tables/ensemble_cnn_translob.*
+```
+
+The model architecture diagrams in the report are TikZ sources in
+`docs/course/final_report/architecture_diagrams/` (compile each `arch_*.tex` with pdflatex; outputs go to `assets/`).
+
 ## Layout
 
 Follows the course handbook's suggested repository standard (Appendix A).
