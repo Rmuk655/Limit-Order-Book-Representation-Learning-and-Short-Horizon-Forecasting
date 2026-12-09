@@ -79,7 +79,7 @@ results_*.csv   mean +/- std over seeds, reported columns only, one block per
                 test stock (all five together, then stocks 1-5).
 confusion/      one confusion matrix per run and seed (all test stocks).
 
-Usage (run from the "AI in Finance" folder)
+Usage (run from the repository root)
 -----
     python mlp.py                                         # default setting
     python mlp.py --experiment depth history horizon

@@ -1,4 +1,4 @@
-"""Evaluation metrics shared by baselines and neural models (midterm §3.1.3)."""
+"""Evaluation metrics shared by baselines and neural models (progress report §3.1.3)."""
 from __future__ import annotations
 
 import numpy as np

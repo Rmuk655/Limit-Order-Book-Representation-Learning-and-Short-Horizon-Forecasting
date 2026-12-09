@@ -1,12 +1,13 @@
 # Limit-Order-Book Representation Learning and Short-Horizon Forecasting
 
-This is Project 13 for AI4403 AI in Finance at IIT Hyderabad (2026). We convert limit-order-book (LOB) snapshots into tensors and
+This is a team research project (IIT Hyderabad, 2026). We convert limit-order-book (LOB) snapshots into tensors and
 sequences and forecast short-horizon mid-price movement, spread and volatility. The focus is on **which
 representations, LOB levels and horizons carry stable predictive information**, and whether that information
 **transfers across instruments**.
 
 - FI-2010 data pipeline: [docs/DATA.md](docs/DATA.md); data audit: [results/data_audit.md](results/data_audit.md)
 - Papers: [docs/papers/](docs/papers/)
+- Reports and slides are kept locally (not in the repository); the LaTeX sources are in [docs/reports/](docs/reports/)
 - Plan: [docs/PLAN.md](docs/PLAN.md)
 - Datasets, papers and code links: [resources.txt](resources.txt)
 
@@ -39,7 +40,7 @@ Multi-seed reruns (DeepLOB, leave-one-stock-out, LOBSTER transfer, RQ3 sweeps) a
 
 ## Layout
 
-Follows the course handbook's suggested repository standard (Appendix A).
+Standard research-repository layout.
 
 ```
 README.md                    problem, setup, data instructions, headline results
@@ -59,7 +60,7 @@ tests/                       sanity checks for transformations and financial ide
 data/README.md               source, license, download/preparation instructions (data itself is git-ignored)
 results/                     machine-readable metrics and lightweight final figures/tables
 docs/                        plan, data pipeline (DATA.md), reference papers, architecture diagram;
-                             course/: final report (report.pdf, final_report/), midterm report, slides (presentation/)
+                             reports/: final report (final_report/), slides (presentation/); built PDFs and slides are kept locally
 final_results/               final metrics and RQ1-RQ3 figures/tables
 ```
 
@@ -67,7 +68,7 @@ final_results/               final metrics and RQ1-RQ3 figures/tables
 
 - Snapshot columns per level: `[ask_price, ask_volume, bid_price, bid_volume]`.
 - Labels: `0 = up, 1 = stationary, 2 = down`.
-- FI-2010 split (midterm): days 1-7 train, day 8 validation, days 9 and 10 test. Normalisation uses training days only,
+- FI-2010 split: days 1-7 train, day 8 validation, days 9 and 10 test. Normalisation uses training days only,
   and a window never crosses a (stock, day) boundary. See [docs/DATA.md](docs/DATA.md).
 
 ## Team
@@ -76,4 +77,4 @@ Krishnan, Karthikay, Adishesh
 
 ## LLM usage
 
-As the course requires, the reports declare where LLMs were used (e.g. literature summaries, code scaffolding, writing).
+The reports declare where LLMs were used (e.g. literature summaries, code scaffolding, writing).

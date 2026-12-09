@@ -66,7 +66,7 @@ We use the **released** labels (0 = up, 1 = stationary, 2 = down), as DeepLOB do
 - Column to horizon mapping: columns 144-148 = k 1, 2, 3, 5, 10 rows = 10, 20, 30, 50, 100 events (best agreement lies
   on the diagonal; column 146 is ambiguous between k = 2 and 3).
 
-## Split, normalisation, windows (midterm §3.1.1)
+## Split, normalisation, windows (progress report §3.1.1)
 
 - **Split by whole days:** days 1-7 train, day 8 validation (early stopping, model selection), days 9 and 10 test,
   reported separately. Same five stocks throughout, so this measures out-of-time generalisation 2-3 days after training,

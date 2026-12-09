@@ -42,7 +42,7 @@ What differs: input and output only
 * --experiment runs the report's one-factor sweeps (history 20 / 50 / 100: DeepLOB needs T >= 19), and
   --experiment transfer uses get_fi2010(train_stocks=...) to train and validate on one stock.
 
-Usage (run from the "AI in Finance" folder)
+Usage (run from the repository root)
 -----
     python deepLOB.py                                   # default: h=10, 10 levels, T=100, weighted CE
     python deepLOB.py --experiment horizon imbalance normalisation
@@ -202,7 +202,7 @@ def fi2010_arrays(norm: str = "train", split: dict = FI_SPLIT, fit_stocks=None):
 
 
 def class_weights(ds: LOBWindows) -> torch.Tensor:
-    """w_k = n / (3 n_k) over the windows of `ds` (midterm Eq. 5); call it on the training windows only."""
+    """w_k = n / (3 n_k) over the windows of `ds` (progress report Eq. 5); call it on the training windows only."""
     y = ds.y[ds.ends].numpy()
     return torch.tensor(len(y) / (3 * np.bincount(y, minlength=3)), dtype=torch.float32)
 

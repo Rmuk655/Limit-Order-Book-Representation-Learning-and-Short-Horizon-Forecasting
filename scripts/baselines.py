@@ -1,4 +1,4 @@
-"""Non-deep baselines on FI-2010 (midterm split: days 1-7 train, day 8 validation, days 9-10 test):
+"""Non-deep baselines on FI-2010 (standard split: days 1-7 train, day 8 validation, days 9-10 test):
   majority      always the most frequent training class
   last_move     sign of the last mid-price change, m_t - m_{t-1} (no learning; uses the last two rows only)
   logreg_ofi    class-weighted logistic regression on hand-crafted order-flow features (multi-level OFI,
@@ -45,7 +45,7 @@ for shift in SHIFTS:
 
         f_tr, _, y_tr = rows("train")
         majority = int(np.bincount(y_tr).argmax())
-        # class_weight="balanced" is w_c = n / (3 n_c), the midterm's weighted cross-entropy
+        # class_weight="balanced" is w_c = n / (3 n_c), the weighted cross-entropy
         clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced"))
         clf.fit(f_tr, y_tr)
         for split in ("val", "day9", "day10"):

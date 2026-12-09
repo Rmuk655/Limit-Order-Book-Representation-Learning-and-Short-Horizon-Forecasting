@@ -165,7 +165,7 @@ class LOBWindows(Dataset):
         return self.x[t - self.window + 1 : t + 1].unsqueeze(0), self.y[t]
 
 
-# ---------------------------------------------------------------- FI-2010 leakage-safe pipeline (midterm §3.1.1)
+# ---------------------------------------------------------------- FI-2010 leakage-safe pipeline (progress report §3.1.1)
 # All 10 days stacked day by day (stocks in file order inside a day), DecPre prices/volumes and the
 # released labels. Splits are by whole days; normalisation is fitted on the training days only; a window
 # never crosses a (stock, day) segment, because the files put different stocks and days side by side.
@@ -231,7 +231,7 @@ def fi2010_arrays(norm: str = "train", split: dict = FI_SPLIT, fit_stocks=None):
 
 
 def class_weights(ds: LOBWindows) -> torch.Tensor:
-    """w_k = n / (3 n_k) over the windows of `ds` (midterm Eq. 5); call it on the training windows only."""
+    """w_k = n / (3 n_k) over the windows of `ds` (progress report Eq. 5); call it on the training windows only."""
     y = ds.y[ds.ends].numpy()
     return torch.tensor(len(y) / (3 * np.bincount(y, minlength=3)), dtype=torch.float32)
 

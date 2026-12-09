@@ -1,4 +1,4 @@
-# DeepLOB on FI-2010 (train days 1-7, validate on day 8, test days 9-10; midterm §3.1.1).
+# DeepLOB on FI-2010 (train days 1-7, validate on day 8, test days 9-10; progress report §3.1.1).
 # python scripts/train.py --config configs/fi2010_deeplob.yaml [--set levels=5 window=50 ...]
 horizon: 10              # events ahead: 10, 20, 30, 50 or 100
 levels: 10               # LOB depth used (ablation: 1, 2, 5, 10)

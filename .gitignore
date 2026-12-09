@@ -13,11 +13,11 @@ data/processed/
 !data/README.md
 data/published/
 
-# Third-party PDFs (papers + course handouts) -- links are in resources.txt
+# Third-party PDFs (papers) -- links are in resources.txt
 *.pdf
 !docs/papers/*.pdf
-!docs/course/report.pdf
-!docs/course/midterm_report.pdf
+!docs/reports/*.pdf
+!docs/reports/final_report/main.pdf
 
 # Model artifacts / logs
 checkpoints/
@@ -93,3 +93,11 @@ logs/
 results/**/labels/
 results/server_backup_2026-11-08/
 results/old_experiments/
+
+# Packaged submission bundle (kept locally)
+13_Limit-Order-Book_Representation_Learning_and_Short-Horizon_Forecasting.zip
+
+# Built reports and slides stay local
+docs/reports/**/*.pdf
+docs/reports/*.pdf
+docs/reports/*.pptx

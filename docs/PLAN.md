@@ -1,12 +1,11 @@
 # Project Plan: LOB Representation Learning & Short-Horizon Forecasting
 
-AI4403 AI in Finance, IIT Hyderabad, 2026. Project 13. Team: Krishnan, Karthikay, Adishesh.
-The project is worth 25/100 of the course grade.
+Team research project, IIT Hyderabad, 2026. Team: Krishnan, Karthikay, Adishesh.
 
-## 1. Problem (from the handbook)
+## 1. Problem statement
 
 Convert limit-order-book (LOB) snapshots into structured tensors or sequences and forecast short-horizon
-**mid-price movement, spread or volatility**. The grade rewards the *study* of **representation, horizon,
+**mid-price movement, spread or volatility**. The emphasis is on the *study* of **representation, horizon,
 generalisation and interpretability**, not leaderboard accuracy.
 
 **Formulation.** Mid-price $m_t = (a_t^{(1)} + b_t^{(1)})/2$. Direction label at horizon $h$:
@@ -21,7 +20,7 @@ $$\mathcal{L}(\theta) = -\sum_t \sum_k w_k\, \mathbb{1}\{y_t = k\} \log p_\theta
 
 We compare the learned representation against **hand-crafted order-flow-imbalance (OFI)** features.
 
-**Research questions (handbook):**
+**Research questions:**
 
 1. **RQ1 (levels and history):** Which LOB levels $L$ and history lengths $T$ materially contribute to predictive performance?
 2. **RQ2 (transfer):** Do learned representations transfer across instruments, or do they only memorise instrument-specific microstructure?
@@ -112,21 +111,21 @@ The code is deliberately small (~450 lines). It is a starting point, not a frame
 | CNN single-stock training (`cnn_experiments`, e5/e6b/e7) | Done | Backed up in `results/server_backup_2026-11-10/` |
 | Final ~8-page report | Not in repo | Deadline 22 Nov 2026 |
 | Presentation | Not started in repo | Deadline 22 Nov 2026 |
-| LLM-use declaration | To write | Required by the course |
-| IITH server backup | Done 8 and 10 Nov | Account deleted 20 Nov 2026 |
+| LLM-use declaration | To write | Goes in the report |
+| Server backup | Done 8 and 10 Nov | Account deleted 20 Nov 2026 |
 
 ## 5a. Timeline
 
 | When | Milestone |
 |---|---|
-| Done | Midterm write-up and report, progress meeting, E1–E7 experiments |
+| Done | Progress write-up and report, progress meeting, E1–E7 experiments |
 | by 15 Nov | CNN multi-seed runs, CNN vs DeepLOB comparison at matched horizon, final tables and figures |
 | by 18 Nov | Final backup of everything still on the server (before 20 Nov account deletion) |
 | 22 Nov | Final ~8-page report, presentation, cleaned repo with reproduction instructions |
 
 ## 6. Work allocation (proposal, to agree as a team)
 
-Everyone must understand the whole pipeline (the handbook requires it), but each person owns one area:
+Everyone must understand the whole pipeline, but each person owns one area:
 
 | Member | Owns |
 |---|---|
@@ -140,12 +139,12 @@ Shared work: literature survey, report writing and the presentation.
 
 | Risk | Mitigation |
 |---|---|
-| LOB direction signal is weak, so accuracy may disappoint | The handbook prioritises analysis over accuracy; frame the results around RQ1–3 |
+| LOB direction signal is weak, so accuracy may disappoint | Prioritise analysis over accuracy; frame the results around RQ1–3 |
 | Laptop compute | FI-2010 plus samples are under 2 GB. Use `max_train_samples` for quick runs and the GPU for full runs |
 | Stock identity is not given in the FI-2010 files | Use LOBench (50 assets) and LOBSTER (5 tickers) for per-instrument transfer |
 | The LOBench panel is a "preview" release | Pin the download date and record checksums (`manifest.json`, `checksums.sha256`) |
 
 ## 8. LLM-use declaration
 
-The course requires us to declare LLM usage in the report. Log it as we go (literature summaries, code scaffolding,
+We declare LLM usage in the report. Log it as we go (literature summaries, code scaffolding,
 writing) so the final declaration is accurate.

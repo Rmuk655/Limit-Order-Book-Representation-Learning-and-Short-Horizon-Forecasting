@@ -1,5 +1,5 @@
 LIMIT-ORDER-BOOK REPRESENTATION LEARNING AND SHORT-HORIZON FORECASTING -- RESOURCES
-AI4403 AI in Finance, IIT Hyderabad, 2026 (Project 13)
+Team research project, IIT Hyderabad, 2026
 ==========================================================================================
 Legend:  [DL] = downloaded locally by scripts/download_data.py (git-ignored, not pushed)
          [LINK] = link only (too big, needs login, or not needed locally)
@@ -10,7 +10,7 @@ Legend:  [DL] = downloaded locally by scripts/download_data.py (git-ignored, not
 [DL]   FI-2010, preprocessed NoAuction/DecPre (56 MB zip, ~940 MB unzipped) -> data/raw/fi2010/
        https://raw.githubusercontent.com/zcakhaa/DeepLOB-Deep-Convolutional-Neural-Networks-for-Limit-Order-Books/master/data/data.zip
        5 Finnish stocks, 10 trading days, 10 levels, event-based; labels for k=10,20,30,50,100.
-       Primary benchmark named in the course handbook.
+       Primary benchmark.
 
 [LINK] FI-2010 full official release (all normalisations, with/without auction, ~1.9 GB) -- too big
        https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649
@@ -39,7 +39,7 @@ Legend:  [DL] = downloaded locally by scripts/download_data.py (git-ignored, not
 ------------------------------------------------------------------------------------------
 2. PAPERS  (PDFs in docs/papers/)
 ------------------------------------------------------------------------------------------
-Core (named in the course handbook)
+Core
 [DL]   Zhang, Zohren, Roberts (2019). DeepLOB: Deep Convolutional Neural Networks for Limit Order Books.
        https://arxiv.org/abs/1808.03668
 [DL]   Ntakaris et al. (2018). Benchmark Dataset for Mid-Price Forecasting of LOB Data with ML Methods (FI-2010).
@@ -107,8 +107,8 @@ scikit-learn  https://scikit-learn.org/stable/       (logistic / GBM baselines, 
 NumPy/Pandas, Matplotlib, PyYAML, pytest
 
 ------------------------------------------------------------------------------------------
-5. COURSE MATERIAL  (local only: docs/course/, git-ignored)
+5. PROJECT REPORTS  (docs/reports/)
 ------------------------------------------------------------------------------------------
-AI4403_Projects_descriptions_2026.pdf  -- Project 13 is on pp. 25-27; repo standard in Appendix A
-AI_in_Finance_Projects-1.pdf           -- handbook: deliverables, midterm/final structure, grading weights
-AI_in_Finance_Projects-2.pdf           -- list of 15 project titles
+final_report/main.pdf                  -- final report (LaTeX sources in final_report/)
+progress_report.pdf                    -- progress report
+final_presentation.pptx, presentation/ -- slides

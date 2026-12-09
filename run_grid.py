@@ -7,7 +7,7 @@ are skipped, so the script can be restarted any time. Failed runs are logged and
 Jobs are listed by priority (weighted seed 0 first, plain seed 2 last). --part splits them between machines:
 the laptop takes every 5th job, the server the rest.
 
-    python run_grid.py --part server --slots 3 --gpus 0 1      # IITH server
+    python run_grid.py --part server --slots 3 --gpus 0 1      # GPU server
     python run_grid.py --part laptop --slots 1                 # laptop
     python run_grid.py --dry-run                               # print the job list only
 """

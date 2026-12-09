@@ -1,5 +1,5 @@
 """2D CNN for FI-2010: DeepLOB's convolution + inception front end with a temporal-convolution head in place
-of the LSTM (the "CNN without recurrence" ablation of DeepLOB, midterm §3.1.2).
+of the LSTM (the "CNN without recurrence" ablation of DeepLOB, progress report §3.1.2).
 
 Data come from the shared leakage-safe loader `lobrl.data.get_fi2010` (train days 1-7, validation day 8, test
 days 9 and 10, the 40 raw LOB columns, z-score fitted on the training days), so every number is directly
@@ -91,7 +91,7 @@ class CNNConfig:
     horizon: int = 10            # events: 10, 20, 30, 50, 100
     levels: int = 10             # LOB depth 1..10
     history: int = 100           # window length T
-    weighted_loss: bool = True   # class-weighted CE (midterm Eq. 5) or plain CE
+    weighted_loss: bool = True   # class-weighted CE (progress report Eq. 5) or plain CE
     seed: int = 0
     lrs: tuple = (1e-4,)         # several values -> best on validation macro-F1
     batch_size: int = 64
@@ -130,7 +130,7 @@ def build_model(cfg):
 
 
 def grid(seeds=(0, 1, 2), base=CNNConfig()):
-    """One-factor-at-a-time sweeps around the default (midterm §3.1.3), both losses, seed-major order so every
+    """One-factor-at-a-time sweeps around the default (progress report §3.1.3), both losses, seed-major order so every
     condition has one seed before any condition gets a second."""
     conditions = ([replace(base, levels=v) for v in (10, 1, 2, 3, 5)]
                   + [replace(base, history=v) for v in (10, 20, 50)]

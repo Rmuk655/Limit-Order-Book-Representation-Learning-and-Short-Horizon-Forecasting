@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lobrl"
 version = "0.1.0"
-description = "Limit-order-book representation learning and short-horizon forecasting (AI4403 Project 13)"
+description = "Limit-order-book representation learning and short-horizon forecasting"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

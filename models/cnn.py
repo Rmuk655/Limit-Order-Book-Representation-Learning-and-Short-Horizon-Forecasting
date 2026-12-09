@@ -34,7 +34,7 @@ What differs: input and output only
 * --experiment runs the report's one-factor sweeps, which cover the team's grid() and experiments 5, 6b
   and 7. Finished runs (metrics.json present) are skipped, as before.
 
-Usage (run from the "AI in Finance" folder)
+Usage (run from the repository root)
 -----
     python cnn.py                                       # default: h=10, 10 levels, T=100, weighted CE
     python cnn.py --experiment horizon imbalance normalisation
@@ -195,7 +195,7 @@ def fi2010_arrays(norm: str = "train", split: dict = FI_SPLIT, fit_stocks=None):
 
 
 def class_weights(ds: LOBWindows) -> torch.Tensor:
-    """w_k = n / (3 n_k) over the windows of `ds` (midterm Eq. 5); call it on the training windows only."""
+    """w_k = n / (3 n_k) over the windows of `ds` (progress report Eq. 5); call it on the training windows only."""
     y = ds.y[ds.ends].numpy()
     return torch.tensor(len(y) / (3 * np.bincount(y, minlength=3)), dtype=torch.float32)
 
@@ -302,7 +302,7 @@ class CNNConfig:
     horizon: int = 10            # events: 10, 20, 30, 50, 100
     levels: int = 10             # LOB depth 1..10
     history: int = 100           # window length T
-    weighted_loss: bool = True   # class-weighted CE (midterm Eq. 5) or plain CE
+    weighted_loss: bool = True   # class-weighted CE (progress report Eq. 5) or plain CE
     seed: int = 0
     lrs: tuple = (1e-4,)         # several values -> best on validation macro-F1
     batch_size: int = 64
