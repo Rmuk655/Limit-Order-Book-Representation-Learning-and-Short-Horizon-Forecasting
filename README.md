@@ -6,6 +6,7 @@ representations, LOB levels and horizons carry stable predictive information**, 
 **transfers across instruments**.
 
 - FI-2010 data pipeline: [docs/DATA.md](docs/DATA.md); data audit: [results/data_audit.md](results/data_audit.md)
+- Headline result: at h=50, tuned TransLOB reaches 86.4% macro-F1 (0.8643 ± 0.0015, 3 seeds) against 46.2% for the last-move rule and 74.3% for DeepLOB (row 27 of [final_results/results/translob_results/summary.csv](final_results/results/translob_results/summary.csv)). At h=10 it ties the last-move rule (79.3% against 79.5%, row 13), because at short horizons the label partly encodes the last input step. Full table in [docs/reports/final_report/body.tex](docs/reports/final_report/body.tex)
 - Papers: [docs/papers/](docs/papers/)
 - Reports and slides are kept locally (not in the repository); the LaTeX sources are in [docs/reports/](docs/reports/)
 - Plan: [docs/PLAN.md](docs/PLAN.md)
@@ -73,7 +74,9 @@ final_results/               final metrics and RQ1-RQ3 figures/tables
 
 ## Team
 
-Krishnan, Karthikay, Adishesh
+- **Krishnan:** FI-2010 data pipeline (leakage-safe split, training-only normalisation, labels, windows), DeepLOB experiments (66-run sensitivity grid, leave-one-stock-out, per-stock normalisation), multi-seed and LOBSTER transfer runs, Captum attributions, RQ3 label-composition and threshold study, tuned TransLOB runs, analysis scripts, report.
+- **Adishesh:** CNN model and lookback/horizon grid, TransLOB model and attention-map analysis.
+- **Karthikay:** MLP and order-flow (OFI) baselines.
 
 ## LLM usage
 
