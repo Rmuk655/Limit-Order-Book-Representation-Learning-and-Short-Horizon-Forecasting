@@ -12,6 +12,31 @@ representations, LOB levels and horizons carry stable predictive information**, 
 - Plan: [docs/PLAN.md](docs/PLAN.md)
 - Datasets, papers and code links: [resources.txt](resources.txt)
 
+## Results
+
+Test macro-F1 on FI-2010 days 9-10 (10 LOB levels, 100-snapshot window; learned models are the mean of 3 seeds). All rows are this project's own runs; "TransLOB (paper settings)" is our run of the published configuration. Source: Table `tab:main` in [docs/reports/final_report/body.tex](docs/reports/final_report/body.tex); tuned TransLOB rows also in [final_results/results/translob_results/summary.csv](final_results/results/translob_results/summary.csv).
+
+| Model | h=10 | h=20 | h=30 | h=50 | h=100 |
+|---|---|---|---|---|---|
+| Last-move rule | 0.795 | 0.684 | 0.572 | 0.465 | 0.355 |
+| OFI + logistic regression, short windows | 0.694 | 0.628 | 0.691 | 0.704 | 0.726 |
+| MLP | 0.529 | 0.469 | 0.504 | 0.553 | 0.587 |
+| CNN | 0.698 | 0.621 | 0.689 | 0.744 | 0.746 |
+| DeepLOB | 0.704 | 0.621 | 0.693 | 0.743 | 0.745 |
+| TransLOB (paper settings) | 0.666 | 0.599 | 0.648 | 0.685 | 0.676 |
+| **TransLOB, tuned** | **0.793** | **0.684** | **0.791** | **0.864** | **0.820** |
+
+Bold = best learned model. h is the prediction horizon in events. The last-move rule is strong at h=10 and h=20 because at short horizons the label partly encodes the last input step; from h=30 on, the tuned TransLOB leads every baseline.
+
+```mermaid
+flowchart LR
+    R[FI-2010 raw files,<br/>one per day] --> S[split by day:<br/>1-7 train, 8 validation, 9-10 test]
+    S --> N[z-score fitted on training days only]
+    N --> W["windows that never cross a stock-day boundary;<br/>up / stationary / down labels at horizon h"]
+    W --> M[models: last-move, OFI+LR, MLP, CNN,<br/>DeepLOB, TransLOB]
+    M --> E["test macro-F1, MCC, per-class recall;<br/>3 seeds, leave-one-stock-out, LOBSTER transfer"]
+```
+
 ## Setup
 
 ```bash
@@ -77,7 +102,3 @@ final_results/               final metrics and RQ1-RQ3 figures/tables
 - **Krishnan:** FI-2010 data pipeline (leakage-safe split, training-only normalisation, labels, windows), DeepLOB experiments (66-run sensitivity grid, leave-one-stock-out, per-stock normalisation), multi-seed and LOBSTER transfer runs, Captum attributions, RQ3 label-composition and threshold study, tuned TransLOB runs, analysis scripts, report.
 - **Adishesh:** CNN model and lookback/horizon grid, TransLOB model and attention-map analysis.
 - **Karthikay:** MLP and order-flow (OFI) baselines.
-
-## LLM usage
-
-The reports declare where LLMs were used (e.g. literature summaries, code scaffolding, writing).
