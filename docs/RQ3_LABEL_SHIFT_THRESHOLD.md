@@ -1,6 +1,6 @@
 # RQ3: Label temporal composition and threshold
 
-The GitHub Actions workflow `.github/workflows/rq3-label-shift-threshold.yml` runs six DeepLOB conditions: q = 0, 5, 10 crossed with flat thresholds of 0 and 1 tick.
+`scripts/experiment_rq3_labels.py` runs one of six DeepLOB conditions per call (`--q 0|5|10`, `--threshold-ticks 0|1`): q = 0, 5, 10 crossed with flat thresholds of 0 and 1 tick. These runs first went through a GitHub Actions workflow (`rq3-label-shift-threshold.yml`), which was later removed from the repository; the script now runs locally.
 
 ## Target definition
 
@@ -18,9 +18,9 @@ DeepLOB always receives the preceding 100 LOB rows ending at e. The input defini
 
 ## Tick-size caveat
 
-The workflow defaults to one tick = 0.01 raw FI-2010 price units. Verify this convention against the specific FI-2010 instrument-price units before treating the 1-tick variant as exchange-calibrated. The threshold is configurable via `--tick-size` in the script and is recorded in each run configuration.
+The script defaults to one tick = 0.01 raw FI-2010 price units. Verify this convention against the specific FI-2010 instrument-price units before treating the 1-tick variant as exchange-calibrated. The threshold is configurable via `--tick-size` in the script and is recorded in each run configuration.
 
-The aggregate step checks a required invariant: widening a symmetric flat band from zero to one tick cannot reduce the flat-class proportion for the same q. This catches a label-generation or plotting error.
+The removed workflow's aggregate step checked a required invariant: widening a symmetric flat band from zero to one tick cannot reduce the flat-class proportion for the same q. This catches a label-generation or plotting error.
 
 ## Protocol
 
@@ -29,6 +29,6 @@ The aggregate step checks a required invariant: widening a symmetric flat band f
 - Feature-wise z-score is fit on training-day rows only.
 - DeepLOB: 10 levels, 100-row input, batch 128, Adam 1e-4, seed 1234, weighted cross-entropy.
 - Best checkpoint: highest validation macro-F1.
-- GitHub Actions defaults to 30,000 stratified training references per condition for CPU-runner feasibility. Dispatch with `max_train_samples=0` to use all valid training references; this may take considerably longer.
+- The script defaults to 30,000 stratified training references per condition (`--max-train-samples`), chosen for CPU-runner feasibility. Pass `--max-train-samples 0` to use all valid training references; this takes considerably longer.
 
-Download the final artifact `rq3-label-shift-threshold-final` from the Actions run. It contains the combined result CSV, training/test class proportions, and plots of macro-F1/MCC against q.
+Per-condition results go to `results/rq3_label_shift_jobs/` (`--out-dir`). The removed workflow also published a combined artifact (`rq3-label-shift-threshold-final`) with the result CSV, class proportions and macro-F1/MCC plots against q.

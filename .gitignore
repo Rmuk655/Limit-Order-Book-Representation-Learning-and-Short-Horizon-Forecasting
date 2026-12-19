@@ -15,7 +15,6 @@ data/published/
 
 # Third-party PDFs (papers) -- links are in resources.txt
 *.pdf
-!docs/papers/*.pdf
 !docs/reports/*.pdf
 !docs/reports/final_report/main.pdf
 
@@ -101,3 +100,5 @@ results/old_experiments/
 docs/reports/**/*.pdf
 docs/reports/*.pdf
 docs/reports/*.pptx
+summary_partial.csv
+gpu_queue.txt*

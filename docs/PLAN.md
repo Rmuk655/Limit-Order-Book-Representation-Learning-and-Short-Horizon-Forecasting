@@ -41,7 +41,7 @@ levels and horizons hold stable predictive information. The `src/lobrl` package 
 ### Known pitfalls to document
 
 1. **FI-2010 labels are smoothed.** Accuracy on them overstates tradeable signal. Re-label with the "point" definition too.
-2. **Random shuffling of overlapping windows leaks future data.** Use chronological splits with a purge gap of $T + h$ (see `splits.py`).
+2. **Random shuffling of overlapping windows leaks future data.** Use chronological splits with a purge gap of $T + h$ (see `chronological_split` in `src/lobrl/data.py`).
 3. **Feature-wise z-score breaks the price ordering across levels** (LOBench §3.2.3). Compare it with a global z-score.
 4. **The stationary class dominates at short horizons.** Report macro-F1 and MCC, not just accuracy.
 
@@ -95,7 +95,7 @@ The code is deliberately small (~450 lines). It is a starting point, not a frame
 - `run_grid.py`, `aggregate_grid.py`, `scripts/build_grid_tables.py`: DeepLOB sensitivity grid (66 runs, 3 seeds); tables in `results/grid_summary.csv`.
 - `deeplob_captum_bundle/`: Setup 2 reproduction, leave-one-stock-out (`run_loso.py`, `run_loso_norm.py`, `loso_diagnose.py`), LOBSTER transfer, Captum code and `captum_visualizations/`.
 - `run_rq3_*.py`, `run_class_balance_sensitivity.py`, `scripts/experiment_rq3_labels.py`: RQ3 sweeps (label shift, threshold, horizon, class balance).
-- `cnn_rq1_results/`, `cnn_results_all_stocks/`: CNN RQ1 sweep on the 5 FI-2010 stocks (h=10; levels L=1,2,5,10 at T=100; history T=1,10,20,50,100 at L=10; standard vs weighted CE; seed 42 only).
+- `cnn_rq1_results/`, `cnn_results_all_stocks/` (later removed from the repository): CNN RQ1 sweep on the 5 FI-2010 stocks (h=10; levels L=1,2,5,10 at T=100; history T=1,10,20,50,100 at L=10; standard vs weighted CE; seed 42 only). Current CNN runs: `results/cnn_aiganesh/` and `final_results/results/cnn_results/`.
 
 ## 5. Status (updated 10 Nov 2026)
 
@@ -108,9 +108,9 @@ The code is deliberately small (~450 lines). It is a starting point, not a frame
 | E6 transfer: leave-one-stock-out | Done | Folds 0 and 4 collapse under the original normalisation; diagnosed, per-stock-normalised rerun added |
 | E6 transfer: LOBSTER | Done | Combined, calibrated and pairwise variants |
 | E7 interpretability (Captum) | Code and output folder present | Check figures against the report |
-| CNN single-stock training (`cnn_experiments`, e5/e6b/e7) | Done | Backed up in `results/server_backup_2026-11-10/` |
-| Final ~8-page report | Not in repo | Deadline 22 Nov 2026 |
-| Presentation | Not started in repo | Deadline 22 Nov 2026 |
+| CNN single-stock training (`cnn_experiments`, e5/e6b/e7) | Done | Results in `results/cnn_experiments/` |
+| Final ~8-page report | Not in repo | Target date 22 Nov 2026 |
+| Presentation | Not started in repo | Target date 22 Nov 2026 |
 | LLM-use declaration | To write | Goes in the report |
 | Server backup | Done 8 and 10 Nov | Account deleted 20 Nov 2026 |
 

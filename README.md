@@ -7,7 +7,7 @@ representations, LOB levels and horizons carry stable predictive information**, 
 
 - FI-2010 data pipeline: [docs/DATA.md](docs/DATA.md); data audit: [results/data_audit.md](results/data_audit.md)
 - Headline result: at h=50, tuned TransLOB reaches 86.4% macro-F1 (0.8643 ± 0.0015, 3 seeds) against 46.2% for the last-move rule and 74.3% for DeepLOB (row 27 of [final_results/results/translob_results/summary.csv](final_results/results/translob_results/summary.csv)). At h=10 it ties the last-move rule (79.3% against 79.5%, row 13), because at short horizons the label partly encodes the last input step. Full table in [docs/reports/final_report/body.tex](docs/reports/final_report/body.tex)
-- Papers: [docs/papers/](docs/papers/)
+- Papers: links in [resources.txt](resources.txt) (section 2); `python scripts/download_data.py papers` downloads the arXiv ones
 - Reports and slides are kept locally (not in the repository); the LaTeX sources are in [docs/reports/](docs/reports/)
 - Plan: [docs/PLAN.md](docs/PLAN.md)
 - Datasets, papers and code links: [resources.txt](resources.txt)
